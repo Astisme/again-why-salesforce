@@ -51,6 +51,10 @@
 		"message": "Available",
 		"description": "Section header for items that can be added"
 	},
+	"back": {
+		"message": "Back",
+		"description": "Button label to return to previous modal step"
+	},
 	"bold": {
 		"message": "Bold",
 		"description": "Font style option for bold text"
@@ -791,9 +795,17 @@
 		"message": "Two $tabs are considered duplicates if they have the same $url and the same $org",
 		"description": "[import] description of what the import process does part 1"
 	},
+	"import_duplicate_files": {
+		"message": "Duplicate files were ignored:",
+		"description": "[import] warning shown when selected files duplicate pending files"
+	},
 	"import_invalid_file": {
 		"message": "Invalid file type.\nOnly JSON files are supported.",
 		"description": "[error] the file used for import is not a JSON"
+	},
+	"import_invalid_files": {
+		"message": "These files contain invalid or empty tab data:",
+		"description": "[import] error shown when any selected JSON file cannot be imported"
 	},
 	"import_metadata": {
 		"message": "Import $tab metadata (\"Click Count\", \"Click Date\" etc.).",
@@ -1082,6 +1094,10 @@
 	"remove_tab": {
 		"message": "Remove $tab",
 		"description": "[alt] alternative text when pictures do not work"
+	},
+	"remove_file": {
+		"message": "Remove file",
+		"description": "[import] accessible label for removing a pending file"
 	},
 	"reports_and_dashboards_settings": {
 		"message": "Reports and Dashboards Settings",

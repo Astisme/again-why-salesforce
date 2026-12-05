@@ -48,8 +48,8 @@ import {
  * @param {(id: string, i18nKey: string, checked: boolean) => Promise<unknown>} [overrides.generateCheckboxWithLabel=generateCheckboxWithLabel] Checkbox generator.
  * @param {() => Promise<{ section: unknown; divParent: unknown }>} [overrides.generateSection=generateSection] Section generator.
  * @param {(importId: string, fileInputId: string, accept: string) => Promise<{ fileInputWrapper: unknown; inputContainer: unknown }>} [overrides.generateSldsFileInput=generateSldsFileInput] File input generator.
- * @param {(options: { modalTitle: string }) => Promise<{ modalParent: unknown; article: unknown; saveButton: unknown; closeButton: unknown }>} [overrides.generateSldsModal=generateSldsModal] Modal generator.
- * @param {(tabContainer: unknown, options: Record<string, string>) => Promise<{ modalParent: unknown; saveButton: unknown; closeButton: unknown; getSelectedTabs: () => { tabs: unknown[]; selectedAll: boolean } }>} [overrides.generateSldsModalWithTabList=generateSldsModalWithTabList] Tab-picker modal generator.
+ * @param {(options: { modalTitle: string; saveButtonLabel?: string; cancelButtonLabel?: string }) => Promise<{ modalParent: unknown; article: unknown; saveButton: unknown; closeButton: unknown; cancelButton: unknown; buttonContainer: unknown }>} [overrides.generateSldsModal=generateSldsModal] Modal generator.
+ * @param {(tabContainer: unknown, options: { title: string; saveButtonLabel: string; explainer: string; tabGroups?: Array<{ fileName: string; tabs: unknown[] }>; backButtonLabel?: string }) => Promise<{ modalParent: unknown; saveButton: unknown; closeButton: unknown; cancelButton: unknown; getSelectedTabs: () => { tabs: unknown[]; selectedAll: boolean } }>} [overrides.generateSldsModalWithTabList=generateSldsModalWithTabList] Tab-picker modal generator.
  * @param {(id: string, options: { css?: string; link?: string }) => unknown} [overrides.injectStyle=injectStyle] Style injector.
  * @param {(options: {
  *   shouldReload?: boolean;
@@ -67,6 +67,7 @@ import {
  * @param {() => unknown} [overrides.getSetupTabUl=getSetupTabUl] Setup-tab UL resolver.
  * @param {{
  *   createElement: (tagName: string) => HTMLElement;
+ *   createElementNS: (namespace: string, tagName: string) => HTMLElement;
  *   getElementById: (id: string) => HTMLElement | null;
  * }} [overrides.documentRef=globalThis.document] Document-like object.
  * @return {{
@@ -88,6 +89,7 @@ import {
  *   readFile: (files: FileList | File[] | File) => Promise<void>;
  *   showFileImport: () => Promise<void>;
  *   showTabSelectThenImport: (files?: File[], importConfig?: Record<string, boolean | string | null>) => Promise<void>;
+ *   getPendingFiles: () => File[];
  * }} Import module API.
  */
 export function createImportModule(overrides = {}) {
