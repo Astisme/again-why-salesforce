@@ -1091,13 +1091,13 @@
 		"message": "Product2",
 		"description": "The page related to ObjectManager/Product2/FieldsAndRelationships/view"
 	},
-	"remove_tab": {
-		"message": "Remove $tab",
-		"description": "[alt] alternative text when pictures do not work"
-	},
 	"remove_file": {
 		"message": "Remove file",
 		"description": "[import] accessible label for removing a pending file"
+	},
+	"remove_tab": {
+		"message": "Remove $tab",
+		"description": "[alt] alternative text when pictures do not work"
 	},
 	"reports_and_dashboards_settings": {
 		"message": "Reports and Dashboards Settings",
