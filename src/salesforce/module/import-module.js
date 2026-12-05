@@ -991,11 +991,9 @@ export function createImportPureModule({
 				invalidFiles.push(file);
 			}
 		}
-		await Promise.all(
-			invalidFiles.map(() =>
-				showToast("import_invalid_file", toastError),
-			),
-		);
+		for (const _file of invalidFiles) {
+			await showToast("import_invalid_file", toastError);
+		}
 		await showDuplicateFilesToast(duplicateFileNames);
 		if (validFileArray.length === 0) {
 			return;
