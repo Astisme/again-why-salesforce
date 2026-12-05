@@ -2433,7 +2433,10 @@ async function generateTableWithCheckboxes(
 			);
 			tabIndex += 1;
 			tr.addEventListener("click", (e) => {
-				if (e.target.tagName !== "INPUT" || e.target.type !== "checkbox") {
+				if (
+					e.target.tagName !== "INPUT" ||
+					e.target.type !== "checkbox"
+				) {
 					checkbox.checked = !checkbox.checked;
 					changeListener();
 				}

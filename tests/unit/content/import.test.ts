@@ -281,7 +281,9 @@ function loadImportModule({
 		querySelector: (selector: string) => MockElement | null;
 	};
 	const article = new MockElement("article");
-	const saveButton = createRenderedElement("button") as RenderedMockElement & {
+	const saveButton = createRenderedElement(
+		"button",
+	) as RenderedMockElement & {
 		remove: () => void;
 	};
 	const closeButton = new MockElement("button");
@@ -564,7 +566,7 @@ function loadImportModule({
 			const fileList = createdElements.find(
 				(element) => element.id === importElementId("file-list"),
 			);
-			return fileList?.children as RenderedMockElement[] ?? [];
+			return (fileList?.children as RenderedMockElement[]) ?? [];
 		},
 		getFileSummary: () => {
 			const fileError = createdElements.find(
@@ -574,12 +576,12 @@ function loadImportModule({
 				(element) => element.id === importElementId("file-list"),
 			);
 			return (
-				createdElements.find(
+				(createdElements.find(
 					(element) =>
 						element.children.includes(fileError as MockElement) &&
 						element.children.includes(fileList as MockElement),
-				) as RenderedMockElement | undefined
-			) ?? null;
+				) as RenderedMockElement | undefined) ?? null
+			);
 		},
 		hangerChildren,
 		inputContainer,
@@ -1116,7 +1118,9 @@ test("import reads every queued file and imports valid files after a read failur
 				type: "application/json",
 				text: () => {
 					reads.push("first");
-					return Promise.resolve('[{"label":"First","url":"/first"}]');
+					return Promise.resolve(
+						'[{"label":"First","url":"/first"}]',
+					);
 				},
 			},
 			{
@@ -1132,9 +1136,10 @@ test("import reads every queued file and imports valid files after a read failur
 		await fixture.saveButton.click();
 
 		assertEquals(reads, ["first", "broken"]);
-		assertEquals(fixture.importCalls.map(({ json }) => json), [
-			'[{"label":"First","url":"/first"}]',
-		]);
+		assertEquals(
+			fixture.importCalls.map(({ json }) => json),
+			['[{"label":"First","url":"/first"}]'],
+		);
 		assertEquals(fixture.closeClicks.value, 1);
 		assertEquals(fixture.toasts, [
 			{
@@ -1402,7 +1407,7 @@ test("import closes the open file modal before showing the tab picker", async ()
 				],
 			},
 			type: "change",
-			} as unknown as Event);
+		} as unknown as Event);
 		await fixture.saveButton.click();
 
 		assertEquals(fixture.closeClicks.value, 1);
@@ -1438,21 +1443,27 @@ test("import surfaces unknown file structures through the drop handler", async (
 		await fixture.saveButton.click();
 
 		assertEquals(fixture.toasts, []);
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"unsupported.json",
-		]);
-		assertEquals(fixture.getFileRows()[0].getAttribute("aria-invalid"), "true");
 		assertEquals(
-			fixture.getFileRows()[0].classList.contains(
-				"salesforce-import-file-row-error",
-			),
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["unsupported.json"],
+		);
+		assertEquals(
+			fixture.getFileRows()[0].getAttribute("aria-invalid"),
+			"true",
+		);
+		assertEquals(
+			fixture
+				.getFileRows()[0]
+				.classList.contains("salesforce-import-file-row-error"),
 			true,
 		);
 		assertEquals(fixture.saveButton.disabled, true);
 		assertEquals(
-			fixture.getFileError()?.children[1]?.children.map(
-				(file) => (file as RenderedMockElement).textContent,
-			),
+			fixture
+				.getFileError()
+				?.children[1]?.children.map(
+					(file) => (file as RenderedMockElement).textContent,
+				),
 			["unsupported.json"],
 		);
 		assertEquals(fixture.modalListCalls, []);
@@ -1723,7 +1734,8 @@ test("import accumulates picker and drop files, rejects duplicate identities, an
 		const pathDuplicate = {
 			...first,
 			name: "renamed.json",
-			text: () => Promise.resolve('[{"label":"Duplicate","url":"/duplicate"}]'),
+			text: () =>
+				Promise.resolve('[{"label":"Duplicate","url":"/duplicate"}]'),
 		};
 		const fallback = createFile(
 			"application/json",
@@ -1793,14 +1805,18 @@ test("import accumulates picker and drop files, rejects duplicate identities, an
 
 		await fixture.getFileRows()[0].children[1].click();
 		await waitForNextTask();
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"fallback.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["fallback.json"],
+		);
 		assertEquals(fixture.getFileCount()?.textContent, "1 translated:file");
 		await fixture.getFileRows()[0].children[1].click();
 		assertEquals(fixture.module.getPendingFiles(), []);
 		assertEquals(fixture.saveButton.disabled, true);
-		assertEquals(fixture.getFileCount()?.classList.contains("hidden"), true);
+		assertEquals(
+			fixture.getFileCount()?.classList.contains("hidden"),
+			true,
+		);
 		assertEquals(fixture.getFileRows(), []);
 	} finally {
 		fixture.cleanup();
@@ -1836,9 +1852,10 @@ test("import filters invalid files and directories and resets file input", async
 		} as unknown as Event);
 
 		assertEquals(fixture.inputContainer.value, "");
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"valid.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json"],
+		);
 		assertEquals(fixture.toasts, [
 			{ message: "import_invalid_file", status: "error" },
 			{ message: "import_invalid_file", status: "error" },
@@ -1897,11 +1914,10 @@ test("import prevalidation blocks every queued file when one structure is malfor
 		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, []);
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"valid.json",
-			"malformed.json",
-			"empty.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json", "malformed.json", "empty.json"],
+		);
 		assertEquals(fixture.toasts, []);
 		assertEquals(
 			fixture.getFileSummary()?.children.map(({ id }) => id),
@@ -1912,9 +1928,11 @@ test("import prevalidation blocks every queued file when one structure is malfor
 			],
 		);
 		assertEquals(
-			fixture.getFileError()?.children[1]?.children.map(
-				(file) => (file as RenderedMockElement).textContent,
-			),
+			fixture
+				.getFileError()
+				?.children[1]?.children.map(
+					(file) => (file as RenderedMockElement).textContent,
+				),
 			["malformed.json", "empty.json"],
 		);
 		const rows = fixture.getFileRows();
@@ -1931,18 +1949,22 @@ test("import prevalidation blocks every queued file when one structure is malfor
 		assertEquals(fixture.saveButton.disabled, true);
 
 		await rows[1].children[1].click();
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"valid.json",
-			"empty.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json", "empty.json"],
+		);
 		assertEquals(fixture.saveButton.disabled, true);
 
 		await fixture.getFileRows()[1].children[1].click();
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"valid.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json"],
+		);
 		assertEquals(fixture.saveButton.disabled, false);
-		assertEquals(fixture.getFileError()?.classList.contains("hidden"), true);
+		assertEquals(
+			fixture.getFileError()?.classList.contains("hidden"),
+			true,
+		);
 	} finally {
 		fixture.cleanup();
 	}
@@ -2005,23 +2027,27 @@ test("import Back and X restore pending modal state", async () => {
 		await fixture.module.readFile(
 			createFile(
 				"application/json",
-				JSON.stringify({ tabs: [{ label: "Pending", url: "/pending" }] }),
+				JSON.stringify({
+					tabs: [{ label: "Pending", url: "/pending" }],
+				}),
 				"pending.json",
 			),
 		);
 		await fixture.saveButton.click();
 		await fixture.selectedCancelButton.click();
 
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"pending.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["pending.json"],
+		);
 		assertEquals(fixture.saveButton.disabled, false);
 		await fixture.saveButton.click();
 		await fixture.selectedCloseButton.click();
 
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"pending.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["pending.json"],
+		);
 		assertEquals(fixture.saveButton.disabled, false);
 	} finally {
 		fixture.cleanup();
@@ -2048,9 +2074,10 @@ test("import retains pending files after runtime failure", async () => {
 		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls.length, 1);
-		assertEquals(fixture.module.getPendingFiles().map((file) => file.name), [
-			"retain.json",
-		]);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["retain.json"],
+		);
 		assertEquals(fixture.saveButton.disabled, false);
 		assertEquals(fixture.closeClicks.value, 0);
 		assertEquals(fixture.toasts, [

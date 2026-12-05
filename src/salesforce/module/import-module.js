@@ -123,7 +123,10 @@ function isJsonFile(file) {
  * @return {string} File identity.
  */
 function getFileIdentity(file) {
-	const fileWithPath = /** @type {{ fullPath?: string; path?: string; webkitRelativePath?: string }} */ (file);
+	const fileWithPath =
+		/** @type {{ fullPath?: string; path?: string; webkitRelativePath?: string }} */ (
+			file
+		);
 	const path =
 		fileWithPath.path ??
 		fileWithPath.fullPath ??
@@ -356,7 +359,9 @@ export function createImportPureModule({
 		} else {
 			fileCountElement.classList.remove(hiddenClass);
 			fileListElement.classList.remove(hiddenClass);
-			void getTranslations(pendingFiles.length === 1 ? "file" : "files").then(
+			void getTranslations(
+				pendingFiles.length === 1 ? "file" : "files",
+			).then(
 				(fileLabel) => {
 					if (
 						renderVersion === pendingRenderVersion &&
@@ -474,13 +479,7 @@ export function createImportPureModule({
 		]);
 		removeFileLabel = translatedRemoveFile;
 		invalidFilesMessage = translatedInvalidFilesMessage;
-		const {
-			modalParent,
-			article,
-			saveButton,
-			closeButton,
-			cancelButton,
-		} =
+		const { modalParent, article, saveButton, closeButton, cancelButton } =
 			await generateSldsModal({
 				modalTitle,
 				saveButtonLabel: "import",
@@ -508,10 +507,7 @@ export function createImportPureModule({
 		divParent.id = ids.importContainerId;
 		divParent.classList.add("salesforce-import-container");
 		article.appendChild(section);
-		const {
-			fileInputWrapper,
-			inputContainer: generatedInputContainer,
-		} =
+		const { fileInputWrapper, inputContainer: generatedInputContainer } =
 			await generateSldsFileInput(
 				ids.importId,
 				ids.importFileId,
@@ -623,26 +619,29 @@ export function createImportPureModule({
 				importConfig,
 			);
 		} else {
-			importedNum = await tabs.reduce(async (previous, preparedFile, index) => {
-				// Each import mutates shared tabs; finish it before reading the next file.
-				const count = await previous;
-				const fileImportConfig =
-					index === 0
-						? importConfig
-						: {
-								...importConfig,
-								currentOrg: null,
-								preserveOtherOrg: true,
-								resetTabs: false,
-							};
-				return (
-					count +
-					(await allTabs.importTabs(
-						preparedFile.normalizedJson,
-						fileImportConfig,
-					))
-				);
-			}, Promise.resolve(0));
+			importedNum = await tabs.reduce(
+				async (previous, preparedFile, index) => {
+					// Each import mutates shared tabs; finish it before reading the next file.
+					const count = await previous;
+					const fileImportConfig =
+						index === 0
+							? importConfig
+							: {
+									...importConfig,
+									currentOrg: null,
+									preserveOtherOrg: true,
+									resetTabs: false,
+								};
+					return (
+						count +
+						(await allTabs.importTabs(
+							preparedFile.normalizedJson,
+							fileImportConfig,
+						))
+					);
+				},
+				Promise.resolve(0),
+			);
 		}
 		isImporting = false;
 		pendingFiles = [];
@@ -878,14 +877,13 @@ export function createImportPureModule({
 			closeButton,
 			cancelButton,
 			getSelectedTabs,
-		} =
-			await generateSldsModalWithTabList(importTabs, {
-				backButtonLabel: "back",
-				tabGroups,
-				title: "import_tabs",
-				saveButtonLabel: "import",
-				explainer: "select_tabs_import",
-			});
+		} = await generateSldsModalWithTabList(importTabs, {
+			backButtonLabel: "back",
+			tabGroups,
+			title: "import_tabs",
+			saveButtonLabel: "import",
+			explainer: "select_tabs_import",
+		});
 		getModalHanger().appendChild(modalParent);
 		let pickerRestored = false;
 		const restoreImportModal = () => {
