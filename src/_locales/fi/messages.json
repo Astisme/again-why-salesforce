@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Takaisin",
+"description": "Painikkeen nimi edelliseen modaalivaiheeseen palaamiseksi"
+},
+"import_duplicate_files": {
+"message": "Kaksoiskappaletiedostot jätettiin huomiotta:",
+"description": "[tuonti] varoitus, joka näytetään, kun valitut tiedostot ovat päällekkäisiä odottavien tiedostojen kanssa"
+},
+"import_invalid_files": {
+"message": "Nämä tiedostot sisältävät virheellisiä tai tyhjiä Tab-tietoja:",
+"description": "[tuonti] virhe, joka näytetään, kun valittua JSON-tiedostoa ei voida tuoda"
+},
+"remove_file": {
+"message": "Poista tiedosto",
+"description": "[tuonti] saavutettava nimi odottavan tiedoston poistamiseksi"
+},
 	"account": {
 		"message": "Tili",
 		"description": "Sivu, joka liittyy kohteeseen ObjectManager/Account/FieldsAndRelationships/view"

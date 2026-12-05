@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "ย้อนกลับ",
+"description": "ป้ายกำกับปุ่มสำหรับกลับไปยังขั้นตอนโมดอลก่อนหน้า"
+},
+"import_duplicate_files": {
+"message": "ไฟล์ที่ซ้ำกันถูกเพิกเฉย:",
+"description": "[นำเข้า] คำเตือนที่แสดงเมื่อไฟล์ที่เลือกซ้ำกับไฟล์ที่รอดำเนินการ"
+},
+"import_invalid_files": {
+"message": "ไฟล์เหล่านี้มีข้อมูล Tab ที่ไม่ถูกต้องหรือว่างเปล่า:",
+"description": "[นำเข้า] ข้อผิดพลาดที่แสดงเมื่อไม่สามารถนำเข้าไฟล์ JSON ที่เลือกได้"
+},
+"remove_file": {
+"message": "ลบไฟล์",
+"description": "[นำเข้า] ป้ายกำกับที่เข้าถึงได้สำหรับการลบไฟล์ที่รอดำเนินการ"
+},
 	"account": {
 		"message": "บัญชี",
 		"description": "หน้าเว็บที่เกี่ยวข้องกับ ObjectManager/Account/FieldsAndRelationships/view"

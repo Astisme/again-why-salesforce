@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Atrás",
+"description": "Etiqueta de botón para volver al paso modal anterior"
+},
+"import_duplicate_files": {
+"message": "Se ignoraron los archivos duplicados:",
+"description": "[importar] advertencia que se muestra cuando los archivos seleccionados duplican archivos pendientes"
+},
+"import_invalid_files": {
+"message": "Estos archivos contienen datos de Tab no válidos o vacíos:",
+"description": "[importar] error que se muestra cuando no se puede importar ningún archivo JSON seleccionado"
+},
+"remove_file": {
+"message": "Eliminar archivo",
+"description": "[importar] etiqueta accesible para eliminar un archivo pendiente"
+},
 	"account": {
 		"message": "Cuenta",
 		"description": "La página relacionada con ObjectManager/Account/FieldsAndRelationships/view"

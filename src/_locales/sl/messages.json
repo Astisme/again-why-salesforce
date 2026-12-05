@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Nazaj",
+"description": "Oznaka gumba za vrnitev na prejšnji modalni korak"
+},
+"import_duplicate_files": {
+"message": "Podvojene datoteke so bile prezrte:",
+"description": "[uvoz] opozorilo, prikazano, ko izbrane datoteke podvajajo čakajoče datoteke"
+},
+"import_invalid_files": {
+"message": "Te datoteke vsebujejo neveljavne ali prazne podatke Tab:",
+"description": "[uvoz] napaka, prikazana, ko izbrane datoteke JSON ni mogoče uvoziti"
+},
+"remove_file": {
+"message": "Odstrani datoteko",
+"description": "[uvoz] dostopna oznaka za odstranitev čakajoče datoteke"
+},
 	"account": {
 		"message": "Račun",
 		"description": "Stran, povezana z ObjectManager/Account/FieldsAndRelationships/view"

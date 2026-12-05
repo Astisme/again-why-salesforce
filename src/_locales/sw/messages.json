@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Nyuma",
+"description": "Lebo ya kitufe cha kurudi kwenye hatua iliyotangulia ya modali"
+},
+"import_duplicate_files": {
+"message": "Faili zilizorudiwa zilipuuzwa:",
+"description": "[leta] onyo linaloonyeshwa wakati faili zilizochaguliwa zinarudia faili zinazosubiri"
+},
+"import_invalid_files": {
+"message": "Faili hizi zina data ya Tab isiyo sahihi au tupu:",
+"description": "[leta] hitilafu inayoonyeshwa wakati faili yoyote ya JSON iliyochaguliwa haiwezi kuingizwa"
+},
+"remove_file": {
+"message": "Ondoa faili",
+"description": "[leta] lebo inayoweza kufikiwa ya kuondoa faili inayosubiri"
+},
 	"account": {
 		"message": "Akaunti",
 		"description": "Ukurasa unaohusiana na ObjectManager/Account/FieldsAndRelationships/view"

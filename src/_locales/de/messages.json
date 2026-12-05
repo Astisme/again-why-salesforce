@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Zurück",
+"description": "Schaltflächenbeschriftung zum Zurückkehren zum vorherigen Modalschritt"
+},
+"import_duplicate_files": {
+"message": "Doppelte Dateien wurden ignoriert:",
+"description": "[Import] Warnung, die angezeigt wird, wenn ausgewählte Dateien ausstehende Dateien duplizieren"
+},
+"import_invalid_files": {
+"message": "Diese Dateien enthalten ungültige oder leere Tab-Daten:",
+"description": "[Import] Fehler, der angezeigt wird, wenn eine ausgewählte JSON-Datei nicht importiert werden kann"
+},
+"remove_file": {
+"message": "Datei entfernen",
+"description": "[Import] Barrierefreie Beschriftung zum Entfernen einer ausstehenden Datei"
+},
 	"account": {
 		"message": "Account",
 		"description": "Die Seite bezogen auf ObjectManager/Account/FieldsAndRelationships/view"

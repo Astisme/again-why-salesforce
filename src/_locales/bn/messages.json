@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "পেছনে",
+"description": "পূর্ববর্তী মোডাল ধাপে ফিরে যাওয়ার বোতামের লেবেল"
+},
+"import_duplicate_files": {
+"message": "ডুপ্লিকেট ফাইলগুলো উপেক্ষা করা হয়েছে:",
+"description": "[আমদানি] নির্বাচিত ফাইলগুলো অপেক্ষমাণ ফাইলগুলোর সাথে মিলে গেলে দেখানো সতর্কতা"
+},
+"import_invalid_files": {
+"message": "এই ফাইলগুলোতে অবৈধ বা খালি Tab ডেটা রয়েছে:",
+"description": "[আমদানি] কোনো নির্বাচিত JSON ফাইল আমদানি করা না গেলে দেখানো ত্রুটি"
+},
+"remove_file": {
+"message": "ফাইল সরান",
+"description": "[আমদানি] একটি অপেক্ষমাণ ফাইল সরানোর অ্যাক্সেসযোগ্য লেবেল"
+},
 	"account": {
 		"message": "অ্যাকাউন্ট",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view সংক্রান্ত পাতা"

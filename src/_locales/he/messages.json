@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "חזור",
+"description": "תווית כפתור לחזרה לשלב המודאלי הקודם"
+},
+"import_duplicate_files": {
+"message": "קבצים כפולים התעלמו:",
+"description": "[ייבוא] אזהרה המוצגת כאשר קבצים נבחרים משכפלים קבצים ממתינים"
+},
+"import_invalid_files": {
+"message": "קבצים אלה מכילים נתוני Tab לא תקינים או ריקים:",
+"description": "[ייבוא] שגיאה המוצגת כאשר לא ניתן לייבא קובץ JSON נבחר כלשהו"
+},
+"remove_file": {
+"message": "הסר קובץ",
+"description": "[ייבוא] תווית נגישה להסרת קובץ ממתין"
+},
 	"account": {
 		"message": "חשבון",
 		"description": "הדף הקשור ל-ObjectManager/Account/FieldsAndRelationships/view"

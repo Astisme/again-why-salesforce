@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Назад",
+"description": "Ознака дугмета за повратак на претходни модални корак"
+},
+"import_duplicate_files": {
+"message": "Дуплиране датотеке су занемарене:",
+"description": "[увоз] упозорење које се приказује када изабране датотеке дуплирају датотеке на чекању"
+},
+"import_invalid_files": {
+"message": "Ове датотеке садрже неважеће или празне Tab податке:",
+"description": "[увоз] грешка која се приказује када није могуће увести било коју изабрану JSON датотеку"
+},
+"remove_file": {
+"message": "Уклони датотеку",
+"description": "[увоз] приступачна ознака за уклањање датотеке на чекању"
+},
 	"account": {
 		"message": "Nalog",
 		"description": "Stranica povezana sa ObjectManager/Account/FieldsAndRelationships/view"

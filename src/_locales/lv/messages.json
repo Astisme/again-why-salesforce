@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Atpakaļ",
+"description": "Pogas etiķete, lai atgrieztos iepriekšējā modālajā solī"
+},
+"import_duplicate_files": {
+"message": "Dublētie faili tika ignorēti:",
+"description": "[importēšana] brīdinājums, kas tiek rādīts, kad atlasītie faili dublē gaidošos failus"
+},
+"import_invalid_files": {
+"message": "Šajos failos ir nederīgi vai tukši Tab dati:",
+"description": "[importēšana] kļūda, kas tiek rādīta, ja atlasīto JSON failu nevar importēt"
+},
+"remove_file": {
+"message": "Noņemt failu",
+"description": "[importēšana] pieejama etiķete gaidoša faila noņemšanai"
+},
 	"account": {
 		"message": "Konts",
 		"description": "Lapa, kas saistīta ar ObjectManager/Account/FieldsAndRelationships/view"

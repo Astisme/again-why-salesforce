@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Bumalik",
+"description": "Label ng button para bumalik sa nakaraang modal na hakbang"
+},
+"import_duplicate_files": {
+"message": "Binalewala ang mga duplicate na file:",
+"description": "[i-import] babalang ipinapakita kapag ang mga napiling file ay kapareho ng mga nakabinbing file"
+},
+"import_invalid_files": {
+"message": "Ang mga file na ito ay naglalaman ng hindi wasto o walang laman na data ng Tab:",
+"description": "[i-import] error na ipinapakita kapag hindi ma-import ang alinmang napiling JSON file"
+},
+"remove_file": {
+"message": "Alisin ang file",
+"description": "[i-import] accessible na label para sa pag-alis ng nakabinbing file"
+},
 	"account": {
 		"message": "Account",
 		"description": "Ang pahinang may kaugnayan sa ObjectManager/Account/FieldsAndRelationships/view"

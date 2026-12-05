@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "वापस",
+"description": "पिछले मोडल चरण पर लौटने के लिए बटन लेबल"
+},
+"import_duplicate_files": {
+"message": "डुप्लिकेट फ़ाइलों को अनदेखा किया गया:",
+"description": "[आयात करें] चेतावनी जो तब दिखती है जब चुनी गई फ़ाइलें लंबित फ़ाइलों से मेल खाती हैं"
+},
+"import_invalid_files": {
+"message": "इन फ़ाइलों में अमान्य या खाली Tab डेटा है:",
+"description": "[आयात करें] त्रुटि जो तब दिखती है जब कोई चुनी गई JSON फ़ाइल आयात नहीं की जा सकती"
+},
+"remove_file": {
+"message": "फ़ाइल हटाएं",
+"description": "[आयात करें] लंबित फ़ाइल हटाने के लिए सुलभ लेबल"
+},
 	"account": {
 		"message": "खाता (Account)",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view से संबंधित पृष्ठ"

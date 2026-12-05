@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Natrag",
+"description": "Oznaka gumba za povratak na prethodni modalni korak"
+},
+"import_duplicate_files": {
+"message": "Duplicirane datoteke su zanemarene:",
+"description": "[uvoz] upozorenje koje se prikazuje kada odabrane datoteke dupliciraju datoteke na čekanju"
+},
+"import_invalid_files": {
+"message": "Ove datoteke sadrže nevažeće ili prazne Tab podatke:",
+"description": "[uvoz] pogreška koja se prikazuje kada se bilo koja odabrana JSON datoteka ne može uvesti"
+},
+"remove_file": {
+"message": "Ukloni datoteku",
+"description": "[uvoz] pristupačna oznaka za uklanjanje datoteke na čekanju"
+},
 	"account": {
 		"message": "Račun",
 		"description": "Stranica koja se odnosi na ObjectManager/Account/FieldsAndRelationships/view"

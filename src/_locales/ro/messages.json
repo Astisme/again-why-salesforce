@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Înapoi",
+"description": "Eticheta butonului pentru a reveni la pasul modal anterior"
+},
+"import_duplicate_files": {
+"message": "Fișierele duplicate au fost ignorate:",
+"description": "[import] avertisment afișat când fișierele selectate duplică fișierele în așteptare"
+},
+"import_invalid_files": {
+"message": "Aceste fișiere conțin date Tab nevalide sau goale:",
+"description": "[import] eroare afișată atunci când un fișier JSON selectat nu poate fi importat"
+},
+"remove_file": {
+"message": "Elimină fișierul",
+"description": "[import] etichetă accesibilă pentru eliminarea unui fișier în așteptare"
+},
 	"account": {
 		"message": "Cont",
 		"description": "Pagina legată de ObjectManager/Account/FieldsAndRelationships/view"

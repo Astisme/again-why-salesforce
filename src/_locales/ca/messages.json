@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Enrere",
+"description": "Etiqueta del botó per tornar al pas anterior del modal"
+},
+"import_duplicate_files": {
+"message": "S'han ignorat els fitxers duplicats:",
+"description": "[importa] avís que es mostra quan els fitxers seleccionats dupliquen fitxers pendents"
+},
+"import_invalid_files": {
+"message": "Aquests fitxers contenen dades de Tab no vàlides o buides:",
+"description": "[importa] error que es mostra quan no es pot importar cap fitxer JSON seleccionat"
+},
+"remove_file": {
+"message": "Elimina el fitxer",
+"description": "[importa] etiqueta accessible per eliminar un fitxer pendent"
+},
 	"account": {
 		"message": "Compte",
 		"description": "La pàgina relacionada amb ObjectManager/Account/FieldsAndRelationships/view"

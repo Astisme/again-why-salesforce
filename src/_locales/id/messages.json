@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Kembali",
+"description": "Label tombol untuk kembali ke langkah modal sebelumnya"
+},
+"import_duplicate_files": {
+"message": "File duplikat diabaikan:",
+"description": "[impor] peringatan yang ditampilkan saat file yang dipilih menduplikasi file yang tertunda"
+},
+"import_invalid_files": {
+"message": "File ini berisi data Tab yang tidak valid atau kosong:",
+"description": "[impor] kesalahan yang ditampilkan saat file JSON yang dipilih tidak dapat diimpor"
+},
+"remove_file": {
+"message": "Hapus file",
+"description": "[impor] label yang dapat diakses untuk menghapus file yang tertunda"
+},
 	"account": {
 		"message": "Akun",
 		"description": "Halaman yang terkait dengan ObjectManager/Account/FieldsAndRelationships/view"

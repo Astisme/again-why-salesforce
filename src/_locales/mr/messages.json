@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "मागे",
+"description": "मागील मोडल पायरीवर परत जाण्यासाठी बटण लेबल"
+},
+"import_duplicate_files": {
+"message": "डुप्लिकेट फायलींकडे दुर्लक्ष केले गेले:",
+"description": "[आयात करा] निवडलेल्या फायली प्रलंबित फायलींशी जुळत असल्यास दिसणारा इशारा"
+},
+"import_invalid_files": {
+"message": "या फायलींमध्ये अवैध किंवा रिकामा Tab डेटा आहे:",
+"description": "[आयात करा] कोणतीही निवडलेली JSON फाइल आयात करता येत नसल्यास दिसणारी त्रुटी"
+},
+"remove_file": {
+"message": "फाइल काढून टाका",
+"description": "[आयात करा] प्रलंबित फाइल काढून टाकण्यासाठी सुलभ लेबल"
+},
 	"account": {
 		"message": "खाते (Account)",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view शी संबंधित पृष्ठ"

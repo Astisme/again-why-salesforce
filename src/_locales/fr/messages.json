@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Retour",
+"description": "Libellé du bouton pour revenir à l'étape modale précédente"
+},
+"import_duplicate_files": {
+"message": "Les fichiers en double ont été ignorés :",
+"description": "[importer] avertissement affiché lorsque les fichiers sélectionnés dupliquent des fichiers en attente"
+},
+"import_invalid_files": {
+"message": "Ces fichiers contiennent des données Tab non valides ou vides :",
+"description": "[importer] erreur affichée lorsqu'un fichier JSON sélectionné ne peut pas être importé"
+},
+"remove_file": {
+"message": "Supprimer le fichier",
+"description": "[importer] libellé accessible pour supprimer un fichier en attente"
+},
 	"account": {
 		"message": "Compte",
 		"description": "La page relative à ObjectManager/Account/FieldsAndRelationships/view"

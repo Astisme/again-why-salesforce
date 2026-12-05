@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Zpět",
+"description": "Popisek tlačítka pro návrat na předchozí krok modálního okna"
+},
+"import_duplicate_files": {
+"message": "Duplicitní soubory byly ignorovány:",
+"description": "[import] varování zobrazené, když vybrané soubory duplikují čekající soubory"
+},
+"import_invalid_files": {
+"message": "Tyto soubory obsahují neplatná nebo prázdná data Tab:",
+"description": "[import] chyba zobrazená, když nelze importovat žádný vybraný soubor JSON"
+},
+"remove_file": {
+"message": "Odebrat soubor",
+"description": "[import] přístupný popisek pro odebrání čekajícího souboru"
+},
 	"account": {
 		"message": "Účet",
 		"description": "Stránka související s ObjectManager/Account/FieldsAndRelationships/view"

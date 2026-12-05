@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "بازگشت",
+"description": "برچسب دکمه برای بازگشت به مرحله قبلی مودال"
+},
+"import_duplicate_files": {
+"message": "فایل‌های تکراری نادیده گرفته شدند:",
+"description": "[درون‌ریزی] هشداری که وقتی فایل‌های انتخاب‌شده با فایل‌های در انتظار تکراری باشند نمایش داده می‌شود"
+},
+"import_invalid_files": {
+"message": "این فایل‌ها حاوی داده‌های Tab نامعتبر یا خالی هستند:",
+"description": "[درون‌ریزی] خطایی که وقتی فایل JSON انتخاب‌شده قابل درون‌ریزی نباشد نمایش داده می‌شود"
+},
+"remove_file": {
+"message": "حذف فایل",
+"description": "[درون‌ریزی] برچسب قابل دسترس برای حذف یک فایل در انتظار"
+},
 	"account": {
 		"message": "حساب",
 		"description": "صفحه مربوط به ObjectManager/Account/FieldsAndRelationships/view"

@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Geri",
+"description": "Önceki modal adıma dönmek için düğme etiketi"
+},
+"import_duplicate_files": {
+"message": "Yinelenen dosyalar yok sayıldı:",
+"description": "[içe aktar] seçilen dosyalar bekleyen dosyaları yinelediğinde gösterilen uyarı"
+},
+"import_invalid_files": {
+"message": "Bu dosyalar geçersiz veya boş Tab verileri içeriyor:",
+"description": "[içe aktar] seçilen herhangi bir JSON dosyası içe aktarılamadığında gösterilen hata"
+},
+"remove_file": {
+"message": "Dosyayı kaldır",
+"description": "[içe aktar] bekleyen bir dosyayı kaldırmak için erişilebilir etiket"
+},
 	"account": {
 		"message": "Hesap",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view ile ilgili sayfa"

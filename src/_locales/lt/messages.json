@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Atgal",
+"description": "Mygtuko etiketė, skirta grįžti į ankstesnį modalinio lango žingsnį"
+},
+"import_duplicate_files": {
+"message": "Pasikartojantys failai buvo praleisti:",
+"description": "[importavimas] įspėjimas, rodomas, kai pasirinkti failai dubliuoja laukiančius failus"
+},
+"import_invalid_files": {
+"message": "Šiuose failuose yra netinkamų arba tuščių Tab duomenų:",
+"description": "[importavimas] klaida, rodoma, kai pasirinkto JSON failo negalima importuoti"
+},
+"remove_file": {
+"message": "Pašalinti failą",
+"description": "[importavimas] prieinama etiketė laukiančiam failui pašalinti"
+},
 	"account": {
 		"message": "Paskyra",
 		"description": "Puslapis, susijęs su ObjectManager/Account/FieldsAndRelationships/view"

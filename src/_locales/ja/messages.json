@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "戻る",
+"description": "前のモーダルステップに戻るためのボタンラベル"
+},
+"import_duplicate_files": {
+"message": "重複ファイルは無視されました:",
+"description": "[インポート] 選択したファイルが保留中のファイルと重複する場合に表示される警告"
+},
+"import_invalid_files": {
+"message": "これらのファイルには無効または空のTabデータが含まれています:",
+"description": "[インポート] 選択したJSONファイルをインポートできない場合に表示されるエラー"
+},
+"remove_file": {
+"message": "ファイルを削除",
+"description": "[インポート] 保留中のファイルを削除するためのアクセシブルなラベル"
+},
 	"account": {
 		"message": "取引先",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view に関連するページ"

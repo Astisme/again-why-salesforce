@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "ተመለስ",
+"description": "ወደ ቀዳሚው የሞዳል ደረጃ ለመመለስ የአዝራር መለያ"
+},
+"import_duplicate_files": {
+"message": "የተባዙ ፋይሎች ተዘልለዋል፦",
+"description": "[ማስመጣት] የተመረጡ ፋይሎች በመጠባበቅ ላይ ያሉ ፋይሎችን ሲያባዙ የሚታይ ማስጠንቀቂያ"
+},
+"import_invalid_files": {
+"message": "እነዚህ ፋይሎች ልክ ያልሆነ ወይም ባዶ የTab ውሂብ ይዘዋል፦",
+"description": "[ማስመጣት] ማንኛውም የተመረጠ የJSON ፋይል ማስመጣት ሳይቻል ሲቀር የሚታይ ስህተት"
+},
+"remove_file": {
+"message": "ፋይል አስወግድ",
+"description": "[ማስመጣት] በመጠባበቅ ላይ ያለ ፋይል ለማስወገድ ተደራሽ መለያ"
+},
 	"account": {
 		"message": "አካውንት",
 		"description": "ከ ObjectManager/Account/FieldsAndRelationships/view ጋር የተያያዘ ገጽ"

@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Quay lại",
+"description": "Nhãn nút để quay lại bước modal trước đó"
+},
+"import_duplicate_files": {
+"message": "Các tệp trùng lặp đã bị bỏ qua:",
+"description": "[nhập] cảnh báo hiển thị khi các tệp đã chọn trùng lặp với các tệp đang chờ"
+},
+"import_invalid_files": {
+"message": "Các tệp này chứa dữ liệu Tab không hợp lệ hoặc trống:",
+"description": "[nhập] lỗi hiển thị khi không thể nhập bất kỳ tệp JSON đã chọn nào"
+},
+"remove_file": {
+"message": "Xóa tệp",
+"description": "[nhập] nhãn dễ tiếp cận để xóa một tệp đang chờ"
+},
 	"account": {
 		"message": "Tài khoản",
 		"description": "Trang liên quan đến ObjectManager/Account/FieldsAndRelationships/view"

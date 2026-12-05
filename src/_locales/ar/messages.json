@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "رجوع",
+"description": "تسمية زر للعودة إلى الخطوة السابقة في النافذة المنبثقة"
+},
+"import_duplicate_files": {
+"message": "تم تجاهل الملفات المكررة:",
+"description": "[استيراد] تحذير يظهر عندما تكرر الملفات المحددة الملفات المعلقة"
+},
+"import_invalid_files": {
+"message": "تحتوي هذه الملفات على بيانات Tab غير صالحة أو فارغة:",
+"description": "[استيراد] خطأ يظهر عندما يتعذر استيراد أي ملف JSON محدد"
+},
+"remove_file": {
+"message": "إزالة الملف",
+"description": "[استيراد] تسمية يسهل الوصول إليها لإزالة ملف معلق"
+},
 	"account": {
 		"message": "الحساب",
 		"description": "الصفحة المتعلقة بـ ObjectManager/Account/FieldsAndRelationships/view"

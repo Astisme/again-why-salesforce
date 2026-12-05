@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "返回",
+"description": "返回上一個模式步驟的按鈕標籤"
+},
+"import_duplicate_files": {
+"message": "已忽略重複的檔案：",
+"description": "[匯入] 當所選檔案與待處理檔案重複時顯示的警告"
+},
+"import_invalid_files": {
+"message": "這些檔案包含無效或空的 Tab 資料：",
+"description": "[匯入] 當任何所選 JSON 檔案無法匯入時顯示的錯誤"
+},
+"remove_file": {
+"message": "移除檔案",
+"description": "[匯入] 用於移除待處理檔案的無障礙標籤"
+},
 	"account": {
 		"message": "帳戶",
 		"description": "與 ObjectManager/Account/FieldsAndRelationships/view 相關的頁面"

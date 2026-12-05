@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "ಹಿಂದಕ್ಕೆ",
+"description": "ಹಿಂದಿನ ಮೋಡಲ್ ಹಂತಕ್ಕೆ ಹಿಂತಿರುಗಲು ಬಟನ್ ಲೇಬಲ್"
+},
+"import_duplicate_files": {
+"message": "ನಕಲಿ ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗಿದೆ:",
+"description": "[ಆಮದು] ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್‌ಗಳು ಬಾಕಿ ಇರುವ ಫೈಲ್‌ಗಳನ್ನು ನಕಲು ಮಾಡಿದಾಗ ತೋರಿಸುವ ಎಚ್ಚರಿಕೆ"
+},
+"import_invalid_files": {
+"message": "ಈ ಫೈಲ್‌ಗಳು ಅಮಾನ್ಯವಾದ ಅಥವಾ ಖಾಲಿ Tab ಡೇಟಾವನ್ನು ಹೊಂದಿವೆ:",
+"description": "[ಆಮದು] ಯಾವುದೇ ಆಯ್ಕೆಮಾಡಿದ JSON ಫೈಲ್ ಅನ್ನು ಆಮದು ಮಾಡಲು ಸಾಧ್ಯವಾಗದಿದ್ದಾಗ ತೋರಿಸುವ ದೋಷ"
+},
+"remove_file": {
+"message": "ಫೈಲ್ ತೆಗೆದುಹಾಕಿ",
+"description": "[ಆಮದು] ಬಾಕಿ ಇರುವ ಫೈಲ್ ಅನ್ನು ತೆಗೆದುಹಾಕಲು ಪ್ರವೇಶಿಸಬಹುದಾದ ಲೇಬಲ್"
+},
 	"account": {
 		"message": "ಖಾತೆ",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view ಗೆ ಸಂಬಂಧಿಸಿದ ಪುಟ"

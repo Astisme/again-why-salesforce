@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Tillbaka",
+"description": "Knappetikett för att återgå till föregående modalsteg"
+},
+"import_duplicate_files": {
+"message": "Dubblettfiler ignorerades:",
+"description": "[importera] varning som visas när valda filer duplicerar väntande filer"
+},
+"import_invalid_files": {
+"message": "Dessa filer innehåller ogiltiga eller tomma Tab-data:",
+"description": "[importera] fel som visas när en vald JSON-fil inte kan importeras"
+},
+"remove_file": {
+"message": "Ta bort fil",
+"description": "[importera] tillgänglig etikett för att ta bort en väntande fil"
+},
 	"account": {
 		"message": "Konto",
 		"description": "Sida relaterad till ObjectManager/Account/FieldsAndRelationships/view"

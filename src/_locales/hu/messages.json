@@ -1,4 +1,19 @@
-{
+{"back": {
+"message": "Vissza",
+"description": "Gombcímke az előző modális lépésre való visszatéréshez"
+},
+"import_duplicate_files": {
+"message": "A duplikált fájlok figyelmen kívül lettek hagyva:",
+"description": "[importálás] figyelmeztetés, amely akkor jelenik meg, ha a kiválasztott fájlok megegyeznek a függőben lévő fájlokkal"
+},
+"import_invalid_files": {
+"message": "Ezek a fájlok érvénytelen vagy üres Tab adatokat tartalmaznak:",
+"description": "[importálás] hiba, amely akkor jelenik meg, ha egy kiválasztott JSON-fájl nem importálható"
+},
+"remove_file": {
+"message": "Fájl eltávolítása",
+"description": "[importálás] akadálymentes címke a függőben lévő fájl eltávolításához"
+},
 	"account": {
 		"message": "Fiók",
 		"description": "Az ObjectManager/Account/FieldsAndRelationships/view oldallal kapcsolatos"
