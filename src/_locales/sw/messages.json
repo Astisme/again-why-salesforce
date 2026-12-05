@@ -1,19 +1,4 @@
-{"back": {
-"message": "Nyuma",
-"description": "Lebo ya kitufe cha kurudi kwenye hatua iliyotangulia ya modali"
-},
-"import_duplicate_files": {
-"message": "Faili zilizorudiwa zilipuuzwa:",
-"description": "[leta] onyo linaloonyeshwa wakati faili zilizochaguliwa zinarudia faili zinazosubiri"
-},
-"import_invalid_files": {
-"message": "Faili hizi zina data ya Tab isiyo sahihi au tupu:",
-"description": "[leta] hitilafu inayoonyeshwa wakati faili yoyote ya JSON iliyochaguliwa haiwezi kuingizwa"
-},
-"remove_file": {
-"message": "Ondoa faili",
-"description": "[leta] lebo inayoweza kufikiwa ya kuondoa faili inayosubiri"
-},
+{
 	"account": {
 		"message": "Akaunti",
 		"description": "Ukurasa unaohusiana na ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Zinazopatikana",
 		"description": "Kichwa cha sehemu ya vipengee vinavyoweza kuongezwa"
+	},
+	"back": {
+		"message": "Nyuma",
+		"description": "Lebo ya kitufe cha kurudi kwenye hatua iliyotangulia ya modali"
 	},
 	"bold": {
 		"message": "Nzito",
@@ -806,9 +795,17 @@
 		"message": "Tab mbili zinachukuliwa kuwa nakala rudufu ikiwa zina URL sawa.",
 		"description": "[ingiza] maelezo ya kile mchakato wa kuingiza unafanya sehemu ya 1"
 	},
+	"import_duplicate_files": {
+		"message": "Faili zilizorudiwa zilipuuzwa:",
+		"description": "[leta] onyo linaloonyeshwa wakati faili zilizochaguliwa zinarudia faili zinazosubiri"
+	},
 	"import_invalid_file": {
 		"message": "Aina ya faili si sahihi.\nFaili za JSON pekee ndizo zinazotumika.",
 		"description": "[hitilafu] faili iliyotumika kuingiza si JSON"
+	},
+	"import_invalid_files": {
+		"message": "Faili hizi zina data ya Tab isiyo sahihi au tupu:",
+		"description": "[leta] hitilafu inayoonyeshwa wakati faili yoyote ya JSON iliyochaguliwa haiwezi kuingizwa"
 	},
 	"import_metadata": {
 		"message": "Ingiza metadata ya Tab (\"Idadi ya Mibofyo\", \"Tarehe ya Kubofya\" n.k.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Product2",
 		"description": "Ukurasa unaohusiana na ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Ondoa faili",
+		"description": "[leta] lebo inayoweza kufikiwa ya kuondoa faili inayosubiri"
 	},
 	"remove_tab": {
 		"message": "Ondoa Tab",

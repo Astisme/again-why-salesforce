@@ -1,19 +1,4 @@
-{"back": {
-"message": "返回",
-"description": "返回上一个模态步骤的按钮标签"
-},
-"import_duplicate_files": {
-"message": "已忽略重复文件：",
-"description": "[导入] 当所选文件与待处理文件重复时显示的警告"
-},
-"import_invalid_files": {
-"message": "这些文件包含无效或空的 Tab 数据：",
-"description": "[导入] 当任何所选 JSON 文件无法导入时显示的错误"
-},
-"remove_file": {
-"message": "移除文件",
-"description": "[导入] 用于移除待处理文件的无障碍标签"
-},
+{
 	"account": {
 		"message": "账户",
 		"description": "与 ObjectManager/Account/FieldsAndRelationships/view 相关的页面"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "可用",
 		"description": "可添加项目的部分标题"
+	},
+	"back": {
+		"message": "返回",
+		"description": "返回上一个模态步骤的按钮标签"
 	},
 	"bold": {
 		"message": "加粗",
@@ -806,9 +795,17 @@
 		"message": "如果两个 Tab 的网址相同，则它们被视为重复项。",
 		"description": "[导入] 关于导入流程作用的说明，第1部分"
 	},
+	"import_duplicate_files": {
+		"message": "已忽略重复文件：",
+		"description": "[导入] 当所选文件与待处理文件重复时显示的警告"
+	},
 	"import_invalid_file": {
 		"message": "无效的文件类型。\n仅支持 JSON 文件。",
 		"description": "[错误] 用于导入的文件不是 JSON"
+	},
+	"import_invalid_files": {
+		"message": "这些文件包含无效或空的 Tab 数据：",
+		"description": "[导入] 当任何所选 JSON 文件无法导入时显示的错误"
 	},
 	"import_metadata": {
 		"message": "导入 Tab 元数据（“点击次数”、“点击日期”等）。",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "产品2",
 		"description": "与 ObjectManager/Product2/FieldsAndRelationships/view 相关的页面"
+	},
+	"remove_file": {
+		"message": "移除文件",
+		"description": "[导入] 用于移除待处理文件的无障碍标签"
 	},
 	"remove_tab": {
 		"message": "移除 Tab",

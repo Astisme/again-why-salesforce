@@ -1,19 +1,4 @@
-{"back": {
-"message": "Kembali",
-"description": "Label tombol untuk kembali ke langkah modal sebelumnya"
-},
-"import_duplicate_files": {
-"message": "File duplikat diabaikan:",
-"description": "[impor] peringatan yang ditampilkan saat file yang dipilih menduplikasi file yang tertunda"
-},
-"import_invalid_files": {
-"message": "File ini berisi data Tab yang tidak valid atau kosong:",
-"description": "[impor] kesalahan yang ditampilkan saat file JSON yang dipilih tidak dapat diimpor"
-},
-"remove_file": {
-"message": "Hapus file",
-"description": "[impor] label yang dapat diakses untuk menghapus file yang tertunda"
-},
+{
 	"account": {
 		"message": "Akun",
 		"description": "Halaman yang terkait dengan ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Tersedia",
 		"description": "Judul bagian untuk item yang dapat ditambahkan"
+	},
+	"back": {
+		"message": "Kembali",
+		"description": "Label tombol untuk kembali ke langkah modal sebelumnya"
 	},
 	"bold": {
 		"message": "Tebal",
@@ -806,9 +795,17 @@
 		"message": "Dua tab dianggap duplikat jika memiliki URL yang sama.",
 		"description": "[impor] deskripsi tentang apa yang dilakukan proses impor bagian 1"
 	},
+	"import_duplicate_files": {
+		"message": "File duplikat diabaikan:",
+		"description": "[impor] peringatan yang ditampilkan saat file yang dipilih menduplikasi file yang tertunda"
+	},
 	"import_invalid_file": {
 		"message": "Tipe file tidak valid.\nHanya file JSON yang didukung.",
 		"description": "[error] File yang digunakan untuk impor bukan JSON."
+	},
+	"import_invalid_files": {
+		"message": "File ini berisi data Tab yang tidak valid atau kosong:",
+		"description": "[impor] kesalahan yang ditampilkan saat file JSON yang dipilih tidak dapat diimpor"
 	},
 	"import_metadata": {
 		"message": "Impor metadata Tab (\"Jumlah Klik\", \"Tanggal Klik\", dll.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Produk 2",
 		"description": "Halaman yang terkait with ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Hapus file",
+		"description": "[impor] label yang dapat diakses untuk menghapus file yang tertunda"
 	},
 	"remove_tab": {
 		"message": "Hapus Tab",

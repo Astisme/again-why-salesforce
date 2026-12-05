@@ -1,19 +1,4 @@
-{"back": {
-"message": "Nazaj",
-"description": "Oznaka gumba za vrnitev na prejšnji modalni korak"
-},
-"import_duplicate_files": {
-"message": "Podvojene datoteke so bile prezrte:",
-"description": "[uvoz] opozorilo, prikazano, ko izbrane datoteke podvajajo čakajoče datoteke"
-},
-"import_invalid_files": {
-"message": "Te datoteke vsebujejo neveljavne ali prazne podatke Tab:",
-"description": "[uvoz] napaka, prikazana, ko izbrane datoteke JSON ni mogoče uvoziti"
-},
-"remove_file": {
-"message": "Odstrani datoteko",
-"description": "[uvoz] dostopna oznaka za odstranitev čakajoče datoteke"
-},
+{
 	"account": {
 		"message": "Račun",
 		"description": "Stran, povezana z ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Na voljo",
 		"description": "Naslov razdelka za elemente, ki jih je mogoče dodati"
+	},
+	"back": {
+		"message": "Nazaj",
+		"description": "Oznaka gumba za vrnitev na prejšnji modalni korak"
 	},
 	"bold": {
 		"message": "Krepko",
@@ -806,9 +795,17 @@
 		"message": "Dva zavihka Tab se štejeta za dvojnika, če imata isti URL.",
 		"description": "[uvoz] opis postopka uvoza, 1. del"
 	},
+	"import_duplicate_files": {
+		"message": "Podvojene datoteke so bile prezrte:",
+		"description": "[uvoz] opozorilo, prikazano, ko izbrane datoteke podvajajo čakajoče datoteke"
+	},
 	"import_invalid_file": {
 		"message": "Neveljavna vrsta datoteke.\nPodprte so samo datoteke JSON.",
 		"description": "[napaka] datoteka, uporabljena za uvoz, ni JSON"
+	},
+	"import_invalid_files": {
+		"message": "Te datoteke vsebujejo neveljavne ali prazne podatke Tab:",
+		"description": "[uvoz] napaka, prikazana, ko izbrane datoteke JSON ni mogoče uvoziti"
 	},
 	"import_metadata": {
 		"message": "Uvozi metapodatke Tab-a (\"Število Klikov\", \"Datum Klika\" itd.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Izdelek 2",
 		"description": "Stran, povezana z ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Odstrani datoteko",
+		"description": "[uvoz] dostopna oznaka za odstranitev čakajoče datoteke"
 	},
 	"remove_tab": {
 		"message": "Odstrani Tab",

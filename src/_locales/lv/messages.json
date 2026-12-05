@@ -1,19 +1,4 @@
-{"back": {
-"message": "Atpakaļ",
-"description": "Pogas etiķete, lai atgrieztos iepriekšējā modālajā solī"
-},
-"import_duplicate_files": {
-"message": "Dublētie faili tika ignorēti:",
-"description": "[importēšana] brīdinājums, kas tiek rādīts, kad atlasītie faili dublē gaidošos failus"
-},
-"import_invalid_files": {
-"message": "Šajos failos ir nederīgi vai tukši Tab dati:",
-"description": "[importēšana] kļūda, kas tiek rādīta, ja atlasīto JSON failu nevar importēt"
-},
-"remove_file": {
-"message": "Noņemt failu",
-"description": "[importēšana] pieejama etiķete gaidoša faila noņemšanai"
-},
+{
 	"account": {
 		"message": "Konts",
 		"description": "Lapa, kas saistīta ar ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Pieejams",
 		"description": "Sadaļas virsraksts vienumiem, kurus var pievienot"
+	},
+	"back": {
+		"message": "Atpakaļ",
+		"description": "Pogas etiķete, lai atgrieztos iepriekšējā modālajā solī"
 	},
 	"bold": {
 		"message": "Treknraksts",
@@ -806,9 +795,17 @@
 		"message": "Divas Tab tiek uzskatītas par dublikātiem, ja tām ir viens un tas pats vietrādis URL.",
 		"description": "[importēt] apraksts par importēšanas procesa darbību, 1. daļa"
 	},
+	"import_duplicate_files": {
+		"message": "Dublētie faili tika ignorēti:",
+		"description": "[importēšana] brīdinājums, kas tiek rādīts, kad atlasītie faili dublē gaidošos failus"
+	},
 	"import_invalid_file": {
 		"message": "Nederīgs faila tips.\nTiek atbalstīti tikai JSON faili.",
 		"description": "[kļūda] importēšanai izmantotais fails nav JSON"
+	},
+	"import_invalid_files": {
+		"message": "Šajos failos ir nederīgi vai tukši Tab dati:",
+		"description": "[importēšana] kļūda, kas tiek rādīta, ja atlasīto JSON failu nevar importēt"
 	},
 	"import_metadata": {
 		"message": "Importēt Tab metadatus (\"Klikšķu Skaits\", \"Klikšķināšanas Datums\" utt.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Produkts 2",
 		"description": "Lapa, kas saistīta ar ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Noņemt failu",
+		"description": "[importēšana] pieejama etiķete gaidoša faila noņemšanai"
 	},
 	"remove_tab": {
 		"message": "Noņemt Tab",

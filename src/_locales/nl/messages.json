@@ -1,19 +1,4 @@
-{"back": {
-"message": "Terug",
-"description": "Knoptekst om terug te keren naar de vorige modale stap"
-},
-"import_duplicate_files": {
-"message": "Dubbele bestanden zijn genegeerd:",
-"description": "[importeren] waarschuwing die wordt weergegeven wanneer geselecteerde bestanden duplicaten zijn van wachtende bestanden"
-},
-"import_invalid_files": {
-"message": "Deze bestanden bevatten ongeldige of lege Tab-gegevens:",
-"description": "[importeren] fout die wordt weergegeven wanneer een geselecteerd JSON-bestand niet kan worden geïmporteerd"
-},
-"remove_file": {
-"message": "Bestand verwijderen",
-"description": "[importeren] toegankelijk label voor het verwijderen van een wachtend bestand"
-},
+{
 	"account": {
 		"message": "Account",
 		"description": "Pagina gerelateerd aan ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Beschikbaar",
 		"description": "Sectiekop voor items die kunnen worden toegevoegd"
+	},
+	"back": {
+		"message": "Terug",
+		"description": "Knoptekst om terug te keren naar de vorige modale stap"
 	},
 	"bold": {
 		"message": "Vet",
@@ -806,9 +795,17 @@
 		"message": "Twee tabbladen worden als duplicaten beschouwd als ze dezelfde URL hebben.",
 		"description": "[importeren] beschrijving van wat het importproces doet deel 1"
 	},
+	"import_duplicate_files": {
+		"message": "Dubbele bestanden zijn genegeerd:",
+		"description": "[importeren] waarschuwing die wordt weergegeven wanneer geselecteerde bestanden duplicaten zijn van wachtende bestanden"
+	},
 	"import_invalid_file": {
 		"message": "Ongeldig bestandstype.\nAlleen JSON-bestanden worden ondersteund.",
 		"description": "[fout] het bestand dat voor importeren is gebruikt, is geen JSON"
+	},
+	"import_invalid_files": {
+		"message": "Deze bestanden bevatten ongeldige of lege Tab-gegevens:",
+		"description": "[importeren] fout die wordt weergegeven wanneer een geselecteerd JSON-bestand niet kan worden geïmporteerd"
 	},
 	"import_metadata": {
 		"message": "Tabblad metadata importeren (\"Kliktelling\", \"Klikdatum\" enz.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Product 2",
 		"description": "Pagina gerelateerd aan ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Bestand verwijderen",
+		"description": "[importeren] toegankelijk label voor het verwijderen van een wachtend bestand"
 	},
 	"remove_tab": {
 		"message": "Tab verwijderen",

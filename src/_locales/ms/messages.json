@@ -1,19 +1,4 @@
-{"back": {
-"message": "Kembali",
-"description": "Label butang untuk kembali ke langkah modal sebelumnya"
-},
-"import_duplicate_files": {
-"message": "Fail pendua diabaikan:",
-"description": "[import] amaran yang dipaparkan apabila fail yang dipilih menduplikasi fail yang belum selesai"
-},
-"import_invalid_files": {
-"message": "Fail ini mengandungi data Tab yang tidak sah atau kosong:",
-"description": "[import] ralat yang dipaparkan apabila mana-mana fail JSON yang dipilih tidak dapat diimport"
-},
-"remove_file": {
-"message": "Buang fail",
-"description": "[import] label boleh diakses untuk membuang fail yang belum selesai"
-},
+{
 	"account": {
 		"message": "Akaun",
 		"description": "Halaman yang berkaitan dengan ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Tersedia",
 		"description": "Tajuk bahagian untuk item yang boleh ditambah"
+	},
+	"back": {
+		"message": "Kembali",
+		"description": "Label butang untuk kembali ke langkah modal sebelumnya"
 	},
 	"bold": {
 		"message": "Tebal",
@@ -806,9 +795,17 @@
 		"message": "Dua tab dianggap pendua jika mempunyai URL yang sama.",
 		"description": "[import] perihalan tentang perkara yang dilakukan oleh proses import bahagian 1"
 	},
+	"import_duplicate_files": {
+		"message": "Fail pendua diabaikan:",
+		"description": "[import] amaran yang dipaparkan apabila fail yang dipilih menduplikasi fail yang belum selesai"
+	},
 	"import_invalid_file": {
 		"message": "Jenis fail tidak sah.\nHanya fail JSON disokong.",
 		"description": "[ralat] fail yang digunakan untuk import bukan JSON"
+	},
+	"import_invalid_files": {
+		"message": "Fail ini mengandungi data Tab yang tidak sah atau kosong:",
+		"description": "[import] ralat yang dipaparkan apabila mana-mana fail JSON yang dipilih tidak dapat diimport"
 	},
 	"import_metadata": {
 		"message": "Import metadata Tab (\"Kiraan Klik\", \"Tarikh Klik\" dsb.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Produk 2",
 		"description": "Halaman yang berkaitan dengan ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Buang fail",
+		"description": "[import] label boleh diakses untuk membuang fail yang belum selesai"
 	},
 	"remove_tab": {
 		"message": "Buang Tab",

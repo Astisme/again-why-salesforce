@@ -1,19 +1,4 @@
-{"back": {
-"message": "পেছনে",
-"description": "পূর্ববর্তী মোডাল ধাপে ফিরে যাওয়ার বোতামের লেবেল"
-},
-"import_duplicate_files": {
-"message": "ডুপ্লিকেট ফাইলগুলো উপেক্ষা করা হয়েছে:",
-"description": "[আমদানি] নির্বাচিত ফাইলগুলো অপেক্ষমাণ ফাইলগুলোর সাথে মিলে গেলে দেখানো সতর্কতা"
-},
-"import_invalid_files": {
-"message": "এই ফাইলগুলোতে অবৈধ বা খালি Tab ডেটা রয়েছে:",
-"description": "[আমদানি] কোনো নির্বাচিত JSON ফাইল আমদানি করা না গেলে দেখানো ত্রুটি"
-},
-"remove_file": {
-"message": "ফাইল সরান",
-"description": "[আমদানি] একটি অপেক্ষমাণ ফাইল সরানোর অ্যাক্সেসযোগ্য লেবেল"
-},
+{
 	"account": {
 		"message": "অ্যাকাউন্ট",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view সংক্রান্ত পাতা"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "প্রাপ্য",
 		"description": "যেসব আইটেম যোগ করা যাবে সেগুলির জন্য সেকশন হেডার"
+	},
+	"back": {
+		"message": "পেছনে",
+		"description": "পূর্ববর্তী মোডাল ধাপে ফিরে যাওয়ার বোতামের লেবেল"
 	},
 	"bold": {
 		"message": "বোল্ড",
@@ -806,9 +795,17 @@
 		"message": "দুটি Tab ডুপ্লিকেট হিসেবে বিবেচিত হবে যদি তাদের URL এক থাকে।",
 		"description": "[আমদানি] আমদানি প্রক্রিয়া যা করে তার বর্ণনা পর্ব ১"
 	},
+	"import_duplicate_files": {
+		"message": "ডুপ্লিকেট ফাইলগুলো উপেক্ষা করা হয়েছে:",
+		"description": "[আমদানি] নির্বাচিত ফাইলগুলো অপেক্ষমাণ ফাইলগুলোর সাথে মিলে গেলে দেখানো সতর্কতা"
+	},
 	"import_invalid_file": {
 		"message": "অবৈধ ফাইল ধরন।\nশুধু JSON ফাইল সমর্থিত।",
 		"description": "[error] আমদানের জন্য ব্যবহৃত ফাইলটি JSON নয়"
+	},
+	"import_invalid_files": {
+		"message": "এই ফাইলগুলোতে অবৈধ বা খালি Tab ডেটা রয়েছে:",
+		"description": "[আমদানি] কোনো নির্বাচিত JSON ফাইল আমদানি করা না গেলে দেখানো ত্রুটি"
 	},
 	"import_metadata": {
 		"message": "Tab মেটাডেটা আমদানি করুন (\"ক্লিক গণনা\", \"ক্লিক তারিখ\" ইত্যাদি)।",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "প্রোডাক্ট ২",
 		"description": "ObjectManager/Product2/FieldsAndRelationships/view সংক্রান্ত পাতা"
+	},
+	"remove_file": {
+		"message": "ফাইল সরান",
+		"description": "[আমদানি] একটি অপেক্ষমাণ ফাইল সরানোর অ্যাক্সেসযোগ্য লেবেল"
 	},
 	"remove_tab": {
 		"message": "Tab মুছে ফেলুন",

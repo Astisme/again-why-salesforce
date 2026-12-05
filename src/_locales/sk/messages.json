@@ -1,19 +1,4 @@
-{"back": {
-"message": "Späť",
-"description": "Popis tlačidla na návrat na predchádzajúci modálny krok"
-},
-"import_duplicate_files": {
-"message": "Duplicitné súbory boli ignorované:",
-"description": "[import] upozornenie zobrazené, keď vybrané súbory duplikujú čakajúce súbory"
-},
-"import_invalid_files": {
-"message": "Tieto súbory obsahujú neplatné alebo prázdne údaje Tab:",
-"description": "[import] chyba zobrazená, keď nemožno importovať žiadny vybraný súbor JSON"
-},
-"remove_file": {
-"message": "Odstrániť súbor",
-"description": "[import] prístupný popis na odstránenie čakajúceho súboru"
-},
+{
 	"account": {
 		"message": "Účet",
 		"description": "Stránka súvisiaca s ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Dostupné",
 		"description": "Hlavička sekcie pre položky, ktoré možno pridať"
+	},
+	"back": {
+		"message": "Späť",
+		"description": "Popis tlačidla na návrat na predchádzajúci modálny krok"
 	},
 	"bold": {
 		"message": "Tučné",
@@ -806,9 +795,17 @@
 		"message": "Dve karty Tab sa považujú za duplikáty, ak majú rovnakú adresu URL.",
 		"description": "[importovať] popis toho, čo robí proces importu, časť 1"
 	},
+	"import_duplicate_files": {
+		"message": "Duplicitné súbory boli ignorované:",
+		"description": "[import] upozornenie zobrazené, keď vybrané súbory duplikujú čakajúce súbory"
+	},
 	"import_invalid_file": {
 		"message": "Neplatný typ súboru.\nPodporované sú iba JSON súbory.",
 		"description": "[error] Súbor použitý na import nie je typu JSON"
+	},
+	"import_invalid_files": {
+		"message": "Tieto súbory obsahujú neplatné alebo prázdne údaje Tab:",
+		"description": "[import] chyba zobrazená, keď nemožno importovať žiadny vybraný súbor JSON"
 	},
 	"import_metadata": {
 		"message": "Importovať metadáta Tab-u (\"Počet Kliknutí\", \"Dátum Kliknutia\" atď.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Produkt 2",
 		"description": "Stránka súvisiaca s ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Odstrániť súbor",
+		"description": "[import] prístupný popis na odstránenie čakajúceho súboru"
 	},
 	"remove_tab": {
 		"message": "Odstrániť Tab",

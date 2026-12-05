@@ -1,19 +1,4 @@
-{"back": {
-"message": "ย้อนกลับ",
-"description": "ป้ายกำกับปุ่มสำหรับกลับไปยังขั้นตอนโมดอลก่อนหน้า"
-},
-"import_duplicate_files": {
-"message": "ไฟล์ที่ซ้ำกันถูกเพิกเฉย:",
-"description": "[นำเข้า] คำเตือนที่แสดงเมื่อไฟล์ที่เลือกซ้ำกับไฟล์ที่รอดำเนินการ"
-},
-"import_invalid_files": {
-"message": "ไฟล์เหล่านี้มีข้อมูล Tab ที่ไม่ถูกต้องหรือว่างเปล่า:",
-"description": "[นำเข้า] ข้อผิดพลาดที่แสดงเมื่อไม่สามารถนำเข้าไฟล์ JSON ที่เลือกได้"
-},
-"remove_file": {
-"message": "ลบไฟล์",
-"description": "[นำเข้า] ป้ายกำกับที่เข้าถึงได้สำหรับการลบไฟล์ที่รอดำเนินการ"
-},
+{
 	"account": {
 		"message": "บัญชี",
 		"description": "หน้าเว็บที่เกี่ยวข้องกับ ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "มีให้ใช้งาน",
 		"description": "หัวข้อส่วนสำหรับรายการที่สามารถเพิ่มได้"
+	},
+	"back": {
+		"message": "ย้อนกลับ",
+		"description": "ป้ายกำกับปุ่มสำหรับกลับไปยังขั้นตอนโมดอลก่อนหน้า"
 	},
 	"bold": {
 		"message": "ตัวหนา",
@@ -806,9 +795,17 @@
 		"message": "Tab สองอันจะถือว่าเป็นรายการที่ซ้ำกันหากมี URL เดียวกัน",
 		"description": "[นำเข้า] คำอธิบายเกี่ยวกับสิ่งที่กระบวนการนำเข้าทำ ส่วนที่ 1"
 	},
+	"import_duplicate_files": {
+		"message": "ไฟล์ที่ซ้ำกันถูกเพิกเฉย:",
+		"description": "[นำเข้า] คำเตือนที่แสดงเมื่อไฟล์ที่เลือกซ้ำกับไฟล์ที่รอดำเนินการ"
+	},
 	"import_invalid_file": {
 		"message": "Invalid file type.\nOnly JSON files are supported.",
 		"description": "[error] ไฟล์ที่ใช้สำหรับนำเข้าไม่ใช่ JSON"
+	},
+	"import_invalid_files": {
+		"message": "ไฟล์เหล่านี้มีข้อมูล Tab ที่ไม่ถูกต้องหรือว่างเปล่า:",
+		"description": "[นำเข้า] ข้อผิดพลาดที่แสดงเมื่อไม่สามารถนำเข้าไฟล์ JSON ที่เลือกได้"
 	},
 	"import_metadata": {
 		"message": "นำเข้าข้อมูลเมตา Tab (\"จำนวนคลิก\", \"วันที่คลิก\" ฯลฯ)",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "สินค้า 2",
 		"description": "หน้าเว็บที่เกี่ยวข้องกับ ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "ลบไฟล์",
+		"description": "[นำเข้า] ป้ายกำกับที่เข้าถึงได้สำหรับการลบไฟล์ที่รอดำเนินการ"
 	},
 	"remove_tab": {
 		"message": "Remove Tab",

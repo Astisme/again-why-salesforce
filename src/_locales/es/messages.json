@@ -1,19 +1,4 @@
-{"back": {
-"message": "Atrás",
-"description": "Etiqueta de botón para volver al paso modal anterior"
-},
-"import_duplicate_files": {
-"message": "Se ignoraron los archivos duplicados:",
-"description": "[importar] advertencia que se muestra cuando los archivos seleccionados duplican archivos pendientes"
-},
-"import_invalid_files": {
-"message": "Estos archivos contienen datos de Tab no válidos o vacíos:",
-"description": "[importar] error que se muestra cuando no se puede importar ningún archivo JSON seleccionado"
-},
-"remove_file": {
-"message": "Eliminar archivo",
-"description": "[importar] etiqueta accesible para eliminar un archivo pendiente"
-},
+{
 	"account": {
 		"message": "Cuenta",
 		"description": "La página relacionada con ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Disponible",
 		"description": "Encabezado de sección para elementos que se pueden agregar"
+	},
+	"back": {
+		"message": "Atrás",
+		"description": "Etiqueta de botón para volver al paso modal anterior"
 	},
 	"bold": {
 		"message": "Negrita",
@@ -806,9 +795,17 @@
 		"message": "Dos Tab se consideran duplicados si tienen la misma URL.",
 		"description": "[importar] descripción de lo que hace el proceso de importación parte 1"
 	},
+	"import_duplicate_files": {
+		"message": "Se ignoraron los archivos duplicados:",
+		"description": "[importar] advertencia que se muestra cuando los archivos seleccionados duplican archivos pendientes"
+	},
 	"import_invalid_file": {
 		"message": "Tipo de archivo no válido.\nSolo se admiten archivos JSON.",
 		"description": "[error] La archivo utilizado para la importación no es un JSON."
+	},
+	"import_invalid_files": {
+		"message": "Estos archivos contienen datos de Tab no válidos o vacíos:",
+		"description": "[importar] error que se muestra cuando no se puede importar ningún archivo JSON seleccionado"
 	},
 	"import_metadata": {
 		"message": "Importar metadatos de Tab (\"Recuento de Clics\", \"Fecha de Clic\" etc.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Producto 2",
 		"description": "La página relacionada con ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Eliminar archivo",
+		"description": "[importar] etiqueta accesible para eliminar un archivo pendiente"
 	},
 	"remove_tab": {
 		"message": "Eliminar Tab",

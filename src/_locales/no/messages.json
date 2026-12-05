@@ -1,19 +1,4 @@
-{"back": {
-"message": "Tilbake",
-"description": "Knappetikett for å gå tilbake til forrige modaltrinn"
-},
-"import_duplicate_files": {
-"message": "Dupliserte filer ble ignorert:",
-"description": "[importer] advarsel som vises når valgte filer dupliserer ventende filer"
-},
-"import_invalid_files": {
-"message": "Disse filene inneholder ugyldige eller tomme Tab-data:",
-"description": "[importer] feil som vises når en valgt JSON-fil ikke kan importeres"
-},
-"remove_file": {
-"message": "Fjern fil",
-"description": "[importer] tilgjengelig etikett for å fjerne en ventende fil"
-},
+{
 	"account": {
 		"message": "Konto",
 		"description": "Side relatert til ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Tilgjengelig",
 		"description": "Seksjonshode for elementer som kan legges til"
+	},
+	"back": {
+		"message": "Tilbake",
+		"description": "Knappetikett for å gå tilbake til forrige modaltrinn"
 	},
 	"bold": {
 		"message": "Fet",
@@ -806,9 +795,17 @@
 		"message": "To Tab regnes som duplikater hvis de har samme URL.",
 		"description": "[importer] beskrivelse av hva importprosessen gjør del 1"
 	},
+	"import_duplicate_files": {
+		"message": "Dupliserte filer ble ignorert:",
+		"description": "[importer] advarsel som vises når valgte filer dupliserer ventende filer"
+	},
 	"import_invalid_file": {
 		"message": "Ugyldig filtype.\nKun JSON-filer støttes.",
 		"description": "[error] filen som ble brukt til import er ikke JSON"
+	},
+	"import_invalid_files": {
+		"message": "Disse filene inneholder ugyldige eller tomme Tab-data:",
+		"description": "[importer] feil som vises når en valgt JSON-fil ikke kan importeres"
 	},
 	"import_metadata": {
 		"message": "Importer Tab metadata (\"Klikktelling\", \"Klikkdato\" osv.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Produkt 2",
 		"description": "Side relatert til ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Fjern fil",
+		"description": "[importer] tilgjengelig etikett for å fjerne en ventende fil"
 	},
 	"remove_tab": {
 		"message": "Fjern Tab",

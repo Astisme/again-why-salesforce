@@ -1,19 +1,4 @@
-{"back": {
-"message": "Takaisin",
-"description": "Painikkeen nimi edelliseen modaalivaiheeseen palaamiseksi"
-},
-"import_duplicate_files": {
-"message": "Kaksoiskappaletiedostot jätettiin huomiotta:",
-"description": "[tuonti] varoitus, joka näytetään, kun valitut tiedostot ovat päällekkäisiä odottavien tiedostojen kanssa"
-},
-"import_invalid_files": {
-"message": "Nämä tiedostot sisältävät virheellisiä tai tyhjiä Tab-tietoja:",
-"description": "[tuonti] virhe, joka näytetään, kun valittua JSON-tiedostoa ei voida tuoda"
-},
-"remove_file": {
-"message": "Poista tiedosto",
-"description": "[tuonti] saavutettava nimi odottavan tiedoston poistamiseksi"
-},
+{
 	"account": {
 		"message": "Tili",
 		"description": "Sivu, joka liittyy kohteeseen ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Saatavilla",
 		"description": "Osionotsikko kohteille, jotka voidaan lisätä"
+	},
+	"back": {
+		"message": "Takaisin",
+		"description": "Painikkeen nimi edelliseen modaalivaiheeseen palaamiseksi"
 	},
 	"bold": {
 		"message": "Lihavoitu",
@@ -806,9 +795,17 @@
 		"message": "Kaksi Tab-välilehteä pidetään kaksoiskappaleina, jos niillä on sama URL-osoite.",
 		"description": "[tuonti] kuvaus siitä, mitä tuontiprosessi tekee, osa 1"
 	},
+	"import_duplicate_files": {
+		"message": "Kaksoiskappaletiedostot jätettiin huomiotta:",
+		"description": "[tuonti] varoitus, joka näytetään, kun valitut tiedostot ovat päällekkäisiä odottavien tiedostojen kanssa"
+	},
 	"import_invalid_file": {
 		"message": "Virheellinen tiedostotyyppi.\nVain JSON-tiedostot ovat tuettuja.",
 		"description": "[error] tuontiin käytetty tiedosto ei ole JSON"
+	},
+	"import_invalid_files": {
+		"message": "Nämä tiedostot sisältävät virheellisiä tai tyhjiä Tab-tietoja:",
+		"description": "[tuonti] virhe, joka näytetään, kun valittua JSON-tiedostoa ei voida tuoda"
 	},
 	"import_metadata": {
 		"message": "Tuo Tab-välilehden metatiedot (\"Klikkausmäärä\", \"Klikkauspäivämäärä\" jne.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Tuote 2",
 		"description": "Sivu, joka liittyy kohteeseen ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Poista tiedosto",
+		"description": "[tuonti] saavutettava nimi odottavan tiedoston poistamiseksi"
 	},
 	"remove_tab": {
 		"message": "Poista Tab",

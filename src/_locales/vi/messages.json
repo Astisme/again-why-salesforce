@@ -1,19 +1,4 @@
-{"back": {
-"message": "Quay lại",
-"description": "Nhãn nút để quay lại bước modal trước đó"
-},
-"import_duplicate_files": {
-"message": "Các tệp trùng lặp đã bị bỏ qua:",
-"description": "[nhập] cảnh báo hiển thị khi các tệp đã chọn trùng lặp với các tệp đang chờ"
-},
-"import_invalid_files": {
-"message": "Các tệp này chứa dữ liệu Tab không hợp lệ hoặc trống:",
-"description": "[nhập] lỗi hiển thị khi không thể nhập bất kỳ tệp JSON đã chọn nào"
-},
-"remove_file": {
-"message": "Xóa tệp",
-"description": "[nhập] nhãn dễ tiếp cận để xóa một tệp đang chờ"
-},
+{
 	"account": {
 		"message": "Tài khoản",
 		"description": "Trang liên quan đến ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Có sẵn",
 		"description": "Tiêu đề phần cho các mục có thể thêm"
+	},
+	"back": {
+		"message": "Quay lại",
+		"description": "Nhãn nút để quay lại bước modal trước đó"
 	},
 	"bold": {
 		"message": "Đậm",
@@ -806,9 +795,17 @@
 		"message": "Hai Tab được coi là trùng lặp nếu chúng có cùng một URL.",
 		"description": "[nhập] mô tả về những gì quy trình nhập thực hiện phần 1"
 	},
+	"import_duplicate_files": {
+		"message": "Các tệp trùng lặp đã bị bỏ qua:",
+		"description": "[nhập] cảnh báo hiển thị khi các tệp đã chọn trùng lặp với các tệp đang chờ"
+	},
 	"import_invalid_file": {
 		"message": "Loại file không hợp lệ.\nChỉ hỗ trợ các file JSON.",
 		"description": "[error] File sử dụng để nhập khẩu không phải là JSON."
+	},
+	"import_invalid_files": {
+		"message": "Các tệp này chứa dữ liệu Tab không hợp lệ hoặc trống:",
+		"description": "[nhập] lỗi hiển thị khi không thể nhập bất kỳ tệp JSON đã chọn nào"
 	},
 	"import_metadata": {
 		"message": "Nhập siêu dữ liệu Tab (\"Số Lần Nhấp\", \"Ngày Nhấp\" v.v.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Sản phẩm 2",
 		"description": "Trang liên quan đến ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Xóa tệp",
+		"description": "[nhập] nhãn dễ tiếp cận để xóa một tệp đang chờ"
 	},
 	"remove_tab": {
 		"message": "Xóa Tab",

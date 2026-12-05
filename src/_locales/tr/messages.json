@@ -1,19 +1,4 @@
-{"back": {
-"message": "Geri",
-"description": "Önceki modal adıma dönmek için düğme etiketi"
-},
-"import_duplicate_files": {
-"message": "Yinelenen dosyalar yok sayıldı:",
-"description": "[içe aktar] seçilen dosyalar bekleyen dosyaları yinelediğinde gösterilen uyarı"
-},
-"import_invalid_files": {
-"message": "Bu dosyalar geçersiz veya boş Tab verileri içeriyor:",
-"description": "[içe aktar] seçilen herhangi bir JSON dosyası içe aktarılamadığında gösterilen hata"
-},
-"remove_file": {
-"message": "Dosyayı kaldır",
-"description": "[içe aktar] bekleyen bir dosyayı kaldırmak için erişilebilir etiket"
-},
+{
 	"account": {
 		"message": "Hesap",
 		"description": "ObjectManager/Account/FieldsAndRelationships/view ile ilgili sayfa"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Mevcut",
 		"description": "Eklenebilecek öğeler için bölüm başlığı"
+	},
+	"back": {
+		"message": "Geri",
+		"description": "Önceki modal adıma dönmek için düğme etiketi"
 	},
 	"bold": {
 		"message": "Kalın",
@@ -806,9 +795,17 @@
 		"message": "İki sekme aynı URL'ye sahipse kopya olarak kabul edilir.",
 		"description": "[içe aktar] içe aktarma işleminin ne yaptığının açıklaması bölüm 1"
 	},
+	"import_duplicate_files": {
+		"message": "Yinelenen dosyalar yok sayıldı:",
+		"description": "[içe aktar] seçilen dosyalar bekleyen dosyaları yinelediğinde gösterilen uyarı"
+	},
 	"import_invalid_file": {
 		"message": "Geçersiz dosya türü.\nYalnızca JSON dosyaları desteklenir.",
 		"description": "[hata] içe aktarma için kullanılan dosya bir JSON değil"
+	},
+	"import_invalid_files": {
+		"message": "Bu dosyalar geçersiz veya boş Tab verileri içeriyor:",
+		"description": "[içe aktar] seçilen herhangi bir JSON dosyası içe aktarılamadığında gösterilen hata"
 	},
 	"import_metadata": {
 		"message": "Tab meta verilerini (\"Tıklama Sayısı\", \"Tıklama Tarihi\" vb.) İçe Aktar.",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Ürün 2",
 		"description": "ObjectManager/Product2/FieldsAndRelationships/view ile ilgili sayfa"
+	},
+	"remove_file": {
+		"message": "Dosyayı kaldır",
+		"description": "[içe aktar] bekleyen bir dosyayı kaldırmak için erişilebilir etiket"
 	},
 	"remove_tab": {
 		"message": "Tab Kaldır",

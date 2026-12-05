@@ -1,19 +1,4 @@
-{"back": {
-"message": "חזור",
-"description": "תווית כפתור לחזרה לשלב המודאלי הקודם"
-},
-"import_duplicate_files": {
-"message": "קבצים כפולים התעלמו:",
-"description": "[ייבוא] אזהרה המוצגת כאשר קבצים נבחרים משכפלים קבצים ממתינים"
-},
-"import_invalid_files": {
-"message": "קבצים אלה מכילים נתוני Tab לא תקינים או ריקים:",
-"description": "[ייבוא] שגיאה המוצגת כאשר לא ניתן לייבא קובץ JSON נבחר כלשהו"
-},
-"remove_file": {
-"message": "הסר קובץ",
-"description": "[ייבוא] תווית נגישה להסרת קובץ ממתין"
-},
+{
 	"account": {
 		"message": "חשבון",
 		"description": "הדף הקשור ל-ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "זמין",
 		"description": "כותרת מקטע לפריטים שניתן להוסיף"
+	},
+	"back": {
+		"message": "חזור",
+		"description": "תווית כפתור לחזרה לשלב המודאלי הקודם"
 	},
 	"bold": {
 		"message": "מודגש",
@@ -806,9 +795,17 @@
 		"message": "שני Tab נחשבים כפולים אם יש להם את אותה כתובת אתר.",
 		"description": "[ייבוא] תיאור של מה שתהליך הייבוא עושה חלק 1"
 	},
+	"import_duplicate_files": {
+		"message": "קבצים כפולים התעלמו:",
+		"description": "[ייבוא] אזהרה המוצגת כאשר קבצים נבחרים משכפלים קבצים ממתינים"
+	},
 	"import_invalid_file": {
 		"message": "סוג קובץ לא תקין.\nרק קבצי JSON נתמכים.",
 		"description": "[error] הקובץ לשימוש בייבוא אינו JSON"
+	},
+	"import_invalid_files": {
+		"message": "קבצים אלה מכילים נתוני Tab לא תקינים או ריקים:",
+		"description": "[ייבוא] שגיאה המוצגת כאשר לא ניתן לייבא קובץ JSON נבחר כלשהו"
 	},
 	"import_metadata": {
 		"message": "ייבא מטא-נתונים של Tab (\"ספירת לחיצות\", \"תאריך לחיצה\" וכו').",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "מוצר 2",
 		"description": "הדף הקשור ל-ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "הסר קובץ",
+		"description": "[ייבוא] תווית נגישה להסרת קובץ ממתין"
 	},
 	"remove_tab": {
 		"message": "הסר Tab",

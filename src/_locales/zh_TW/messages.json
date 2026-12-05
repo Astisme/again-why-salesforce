@@ -1,19 +1,4 @@
-{"back": {
-"message": "返回",
-"description": "返回上一個模式步驟的按鈕標籤"
-},
-"import_duplicate_files": {
-"message": "已忽略重複的檔案：",
-"description": "[匯入] 當所選檔案與待處理檔案重複時顯示的警告"
-},
-"import_invalid_files": {
-"message": "這些檔案包含無效或空的 Tab 資料：",
-"description": "[匯入] 當任何所選 JSON 檔案無法匯入時顯示的錯誤"
-},
-"remove_file": {
-"message": "移除檔案",
-"description": "[匯入] 用於移除待處理檔案的無障礙標籤"
-},
+{
 	"account": {
 		"message": "帳戶",
 		"description": "與 ObjectManager/Account/FieldsAndRelationships/view 相關的頁面"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "可用",
 		"description": "可添加項目的區段標題"
+	},
+	"back": {
+		"message": "返回",
+		"description": "返回上一個模式步驟的按鈕標籤"
 	},
 	"bold": {
 		"message": "粗體",
@@ -806,9 +795,17 @@
 		"message": "如果兩個 Tab 的網址相同，則它們會被視為重複項。",
 		"description": "[匯入] 關於匯入程序作用的說明，第 1 部分"
 	},
+	"import_duplicate_files": {
+		"message": "已忽略重複的檔案：",
+		"description": "[匯入] 當所選檔案與待處理檔案重複時顯示的警告"
+	},
 	"import_invalid_file": {
 		"message": "Invalid file type.\nOnly JSON files are supported.",
 		"description": "[error] 用於匯入的檔案不是 JSON 格式"
+	},
+	"import_invalid_files": {
+		"message": "這些檔案包含無效或空的 Tab 資料：",
+		"description": "[匯入] 當任何所選 JSON 檔案無法匯入時顯示的錯誤"
 	},
 	"import_metadata": {
 		"message": "匯入 Tab 後設資料（「點擊次數」、「點擊日期」等）。",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "產品2",
 		"description": "與 ObjectManager/Product2/FieldsAndRelationships/view 相關的頁面"
+	},
+	"remove_file": {
+		"message": "移除檔案",
+		"description": "[匯入] 用於移除待處理檔案的無障礙標籤"
 	},
 	"remove_tab": {
 		"message": "Remove Tab",

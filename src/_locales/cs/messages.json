@@ -1,19 +1,4 @@
-{"back": {
-"message": "Zpět",
-"description": "Popisek tlačítka pro návrat na předchozí krok modálního okna"
-},
-"import_duplicate_files": {
-"message": "Duplicitní soubory byly ignorovány:",
-"description": "[import] varování zobrazené, když vybrané soubory duplikují čekající soubory"
-},
-"import_invalid_files": {
-"message": "Tyto soubory obsahují neplatná nebo prázdná data Tab:",
-"description": "[import] chyba zobrazená, když nelze importovat žádný vybraný soubor JSON"
-},
-"remove_file": {
-"message": "Odebrat soubor",
-"description": "[import] přístupný popisek pro odebrání čekajícího souboru"
-},
+{
 	"account": {
 		"message": "Účet",
 		"description": "Stránka související s ObjectManager/Account/FieldsAndRelationships/view"
@@ -65,6 +50,10 @@
 	"available": {
 		"message": "Dostupné",
 		"description": "Záhlaví sekce pro položky, které lze přidat"
+	},
+	"back": {
+		"message": "Zpět",
+		"description": "Popisek tlačítka pro návrat na předchozí krok modálního okna"
 	},
 	"bold": {
 		"message": "Tučné",
@@ -806,9 +795,17 @@
 		"message": "Dvě karty Tab se považují za duplikáty, pokud mají stejnou adresu URL.",
 		"description": "[import] popis toho, co proces importu dělá, část 1"
 	},
+	"import_duplicate_files": {
+		"message": "Duplicitní soubory byly ignorovány:",
+		"description": "[import] varování zobrazené, když vybrané soubory duplikují čekající soubory"
+	},
 	"import_invalid_file": {
 		"message": "Neplatný typ souboru.\nPodporovány jsou pouze JSON soubory.",
 		"description": "[error] soubor použitý pro import není JSON"
+	},
+	"import_invalid_files": {
+		"message": "Tyto soubory obsahují neplatná nebo prázdná data Tab:",
+		"description": "[import] chyba zobrazená, když nelze importovat žádný vybraný soubor JSON"
 	},
 	"import_metadata": {
 		"message": "Importovat metadata Tab karty (\"Počet kliknutí\", \"Datum kliknutí\" atd.).",
@@ -1093,6 +1090,10 @@
 	"product2": {
 		"message": "Produkt 2",
 		"description": "Stránka související s ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Odebrat soubor",
+		"description": "[import] přístupný popisek pro odebrání čekajícího souboru"
 	},
 	"remove_tab": {
 		"message": "Odebrat Tab",
