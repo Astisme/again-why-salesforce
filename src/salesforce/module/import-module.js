@@ -185,6 +185,19 @@ function getFilesFromChangeOrDropEvent(event) {
 }
 
 /**
+ * Resets file input value so reselecting same file emits change.
+ *
+ * @param {Event} event File input event.
+ * @return {void}
+ */
+function resetFileInput(event) {
+	const target = event.target;
+	if (target != null && "value" in target) {
+		target.value = "";
+	}
+}
+
+/**
  * Creates the import module API with injected dependencies.
  *
  * @param {Object} [options={}] Runtime options and dependencies.
@@ -302,7 +315,6 @@ export function createImportPureModule({
 } = {}) {
 	const ids = buildImportIds(extensionName);
 	let inputModalParent;
-	let inputContainer;
 	let importButton;
 	let fileCountElement;
 	let fileErrorElement;
@@ -422,19 +434,6 @@ export function createImportPureModule({
 	}
 
 	/**
-	 * Resets file input value so reselecting same file emits change.
-	 *
-	 * @param {Event} event File input event.
-	 * @return {void}
-	 */
-	function resetFileInput(event) {
-		const target = event.target;
-		if (target != null && "value" in target) {
-			target.value = "";
-		}
-	}
-
-	/**
 	 * Shows one aggregated toast for duplicate files.
 	 *
 	 * @param {string[]} fileNames Duplicate filenames.
@@ -519,7 +518,6 @@ export function createImportPureModule({
 			);
 		divParent.appendChild(fileInputWrapper);
 		fileInputWrapper.classList.add("salesforce-import-drop-area");
-		inputContainer = generatedInputContainer;
 		const fileSummary = documentRef.createElement("div");
 		fileSummary.classList.add("salesforce-import-file-summary");
 		fileErrorElement = documentRef.createElement("div");
@@ -704,47 +702,51 @@ export function createImportPureModule({
 	 * @return {Promise<Array<{ file: File; parsed: unknown; json: string; normalizedJson: string; tabs: unknown[] }> | null>} Prepared files or null on validation failure.
 	 */
 	async function prepareImportFiles(files) {
-		const preparedFiles = [];
-		const invalidFiles = [];
-		for (const file of files) {
-			let json;
-			try {
-				json = await file.text();
-			} catch (error) {
-				await showToast(
-					["error_import", error?.message ?? String(error)],
-					toastError,
-				);
-				continue;
-			}
-			let parsed;
-			try {
-				parsed = JSON.parse(json);
-			} catch {
-				invalidFiles.push(file);
-				continue;
-			}
-			try {
-				const tabs = Array.isArray(parsed)
-					? getTabsFromJSON({ [tabContainerRef.keyTabs]: parsed })
-					: getTabsFromJSON(parsed);
-				if (tabs.length === 0) {
-					invalidFiles.push(file);
-					continue;
+		const results = await Promise.all(
+			files.map(async (file) => {
+				let json;
+				try {
+					json = await file.text();
+				} catch (error) {
+					await showToast(
+						["error_import", error?.message ?? String(error)],
+						toastError,
+					);
+					return null;
 				}
-				preparedFiles.push({
-					file,
-					json,
-					normalizedJson: normalizeParsedImportJson(parsed, json),
-					parsed,
-					tabs,
-				});
-			} catch {
-				invalidFiles.push(file);
-			}
-		}
+				let parsed;
+				try {
+					parsed = JSON.parse(json);
+				} catch {
+					return { file };
+				}
+				try {
+					const tabs = Array.isArray(parsed)
+						? getTabsFromJSON({ [tabContainerRef.keyTabs]: parsed })
+						: getTabsFromJSON(parsed);
+					if (tabs.length === 0) {
+						return { file };
+					}
+					return {
+						file,
+						json,
+						normalizedJson: normalizeParsedImportJson(parsed, json),
+						parsed,
+						tabs,
+					};
+				} catch {
+					return { file };
+				}
+			}),
+		);
+		const invalidFiles = results.filter(
+			(result) => result != null && !("tabs" in result),
+		);
+		const preparedFiles = results.filter(
+			(result) => result != null && "tabs" in result,
+		);
 		if (invalidFiles.length > 0) {
-			for (const file of invalidFiles) {
+			for (const { file } of invalidFiles) {
 				invalidFileIdentities.add(getFileIdentity(file));
 			}
 			return null;
@@ -976,6 +978,7 @@ export function createImportPureModule({
 		const fileArray = normalizeFiles(files);
 		const validFileArray = [];
 		const duplicateFileNames = [];
+		const invalidFiles = [];
 		const fileIdentities = new Set(pendingFiles.map(getFileIdentity));
 		for (const file of fileArray) {
 			if (isJsonFile(file) && !file?.isDirectory) {
@@ -987,9 +990,12 @@ export function createImportPureModule({
 				fileIdentities.add(identity);
 				validFileArray.push(file);
 			} else {
-				await showToast("import_invalid_file", toastError);
+				invalidFiles.push(file);
 			}
 		}
+		await Promise.all(
+			invalidFiles.map(() => showToast("import_invalid_file", toastError)),
+		);
 		await showDuplicateFilesToast(duplicateFileNames);
 		if (validFileArray.length === 0) {
 			return;
@@ -1018,8 +1024,10 @@ export function createImportPureModule({
 	 * @return {void}
 	 */
 	function markDropAreaAsActive(dropArea) {
-		dropArea?.classList.add(ids.importDragActiveClass);
-		dropArea?.classList.add("salesforce-import-drag-active");
+		dropArea?.classList.add(
+			ids.importDragActiveClass,
+			"salesforce-import-drag-active",
+		);
 	}
 
 	/**
@@ -1029,8 +1037,10 @@ export function createImportPureModule({
 	 * @return {void}
 	 */
 	function clearDropAreaActiveState(dropArea) {
-		dropArea?.classList.remove(ids.importDragActiveClass);
-		dropArea?.classList.remove("salesforce-import-drag-active");
+		dropArea?.classList.remove(
+			ids.importDragActiveClass,
+			"salesforce-import-drag-active",
+		);
 	}
 
 	/**
