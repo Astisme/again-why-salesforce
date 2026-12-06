@@ -10,6 +10,9 @@
  *   importCssId: string;
  *   importDragActiveClass: string;
  *   importDuplicateWarningClass: string;
+ *   importFileCountId: string;
+ *   importFileErrorId: string;
+ *   importFileListId: string;
  *   importFileId: string;
  *   importId: string;
  *   metadataId: string;
@@ -27,6 +30,9 @@ function buildImportIds(extensionName) {
 		importCssId: `${importId}-css`,
 		importDragActiveClass: `${importId}-drag-active`,
 		importDuplicateWarningClass: `${importId}-duplicate-warning`,
+		importFileCountId: `${importId}-file-count`,
+		importFileErrorId: `${importId}-file-error`,
+		importFileListId: `${importId}-file-list`,
 		importFileId: `${importId}-file`,
 		importId,
 		metadataId: `${importId}-metadata`,
@@ -111,6 +117,28 @@ function isJsonFile(file) {
 }
 
 /**
+ * Returns a stable identity for a selected file.
+ *
+ * @param {File} file File to identify.
+ * @return {string} File identity.
+ */
+function getFileIdentity(file) {
+	const fileWithPath =
+		/** @type {{ fullPath?: string; path?: string; webkitRelativePath?: string }} */ (
+			file
+		);
+	const path =
+		fileWithPath.path ??
+		fileWithPath.fullPath ??
+		fileWithPath.webkitRelativePath ??
+		"";
+	if (path !== "") {
+		return `path:${path}`;
+	}
+	return `file:${file?.name ?? ""}:${file?.size ?? ""}:${file?.lastModified ?? ""}`;
+}
+
+/**
  * Prevents default drag behavior.
  *
  * @param {Event} event Drag event.
@@ -160,6 +188,19 @@ function getFilesFromChangeOrDropEvent(event) {
 }
 
 /**
+ * Resets file input value so reselecting same file emits change.
+ *
+ * @param {Event} event File input event.
+ * @return {void}
+ */
+function resetFileInput(event) {
+	const target = event.target;
+	if (target != null && "value" in target) {
+		target.value = "";
+	}
+}
+
+/**
  * Creates the import module API with injected dependencies.
  *
  * @param {Object} [options={}] Runtime options and dependencies.
@@ -197,20 +238,25 @@ function getFilesFromChangeOrDropEvent(event) {
  *   fileInputWrapper: HTMLElement;
  *   inputContainer: HTMLInputElement;
  * }>} [options.generateSldsFileInput] File input generator.
- * @param {(options: { modalTitle: string }) => Promise<{
+ * @param {(options: { modalTitle: string; saveButtonLabel?: string }) => Promise<{
  *   modalParent: HTMLElement | null;
  *   article: HTMLElement;
  *   saveButton: HTMLElement;
  *   closeButton: HTMLElement;
+ *   buttonContainer?: HTMLElement;
+ *   cancelButton?: HTMLElement;
  * }>} [options.generateSldsModal] Modal generator.
  * @param {(tabContainer: unknown, options: {
  *   title: string;
  *   saveButtonLabel: string;
  *   explainer: string;
+ *   tabGroups?: Array<{ fileName: string; tabs: unknown[] }>;
+ *   backButtonLabel?: string;
  * }) => Promise<{
  *   modalParent: HTMLElement;
  *   saveButton: HTMLElement;
  *   closeButton: HTMLElement;
+ *   cancelButton?: HTMLElement;
  *   getSelectedTabs: () => { tabs: unknown[]; selectedAll: boolean };
  * }>} [options.generateSldsModalWithTabList] Tab-picker modal generator.
  * @param {(id: string, options: { css?: string; link?: string }) => unknown} [options.injectStyle] Style injector.
@@ -221,6 +267,7 @@ function getFilesFromChangeOrDropEvent(event) {
  * @param {() => { querySelector: (selector: string) => unknown } | null} [options.getSetupTabUl] Setup-tab UL resolver.
  * @param {{
  *   createElement: (tagName: string) => HTMLElement;
+ *   createElementNS: (namespace: string, tagName: string) => HTMLElement;
  *   getElementById: (id: string) => HTMLElement | null;
  * }} [options.documentRef=globalThis.document] Document-like object.
  * @return {{
@@ -242,6 +289,7 @@ function getFilesFromChangeOrDropEvent(event) {
  *   readFile: (files: FileList | File[] | File) => Promise<void>;
  *   showFileImport: () => Promise<void>;
  *   showTabSelectThenImport: (files?: File[], importConfig?: Record<string, boolean | string | null>) => Promise<void>;
+ *   getPendingFiles: () => File[];
  * }} Import module API.
  */
 export function createImportPureModule({
@@ -270,6 +318,140 @@ export function createImportPureModule({
 } = {}) {
 	const ids = buildImportIds(extensionName);
 	let inputModalParent;
+	let importButton;
+	let fileCountElement;
+	let fileErrorElement;
+	let fileListElement;
+	let removeFileLabel = "remove_file";
+	let invalidFilesMessage = "";
+	let pendingFiles = [];
+	const invalidFileIdentities = new Set();
+	let pendingRenderVersion = 0;
+	let preservePendingOnClose = false;
+	let isImporting = false;
+
+	/**
+	 * Renders current pending files and updates Import button state.
+	 *
+	 * @return {void}
+	 */
+	function renderPendingFiles() {
+		if (
+			fileCountElement == null ||
+			fileErrorElement == null ||
+			fileListElement == null
+		) {
+			return;
+		}
+		const renderVersion = ++pendingRenderVersion;
+		const invalidFiles = pendingFiles.filter((file) =>
+			invalidFileIdentities.has(getFileIdentity(file)),
+		);
+		fileErrorElement.textContent = "";
+		if (invalidFiles.length > 0) {
+			fileErrorElement.classList.remove(hiddenClass);
+			const errorMessage = documentRef.createElement("div");
+			errorMessage.textContent = invalidFilesMessage;
+			fileErrorElement.appendChild(errorMessage);
+			const errorFileList = documentRef.createElement("ul");
+			for (const file of invalidFiles) {
+				const errorFile = documentRef.createElement("li");
+				errorFile.textContent = file.name ?? "";
+				errorFileList.appendChild(errorFile);
+			}
+			fileErrorElement.appendChild(errorFileList);
+		} else {
+			fileErrorElement.classList.add(hiddenClass);
+		}
+		fileCountElement.textContent = "";
+		fileListElement.textContent = "";
+		if (pendingFiles.length === 0) {
+			fileCountElement.classList.add(hiddenClass);
+			fileListElement.classList.add(hiddenClass);
+		} else {
+			fileCountElement.classList.remove(hiddenClass);
+			fileListElement.classList.remove(hiddenClass);
+			void getTranslations(
+				pendingFiles.length === 1 ? "file" : "files",
+			).then(
+				(fileLabel) => {
+					if (
+						renderVersion === pendingRenderVersion &&
+						pendingFiles.length > 0
+					) {
+						fileCountElement.textContent = `${pendingFiles.length} ${fileLabel}`;
+					}
+				},
+				() => {},
+			);
+			for (const [index, file] of pendingFiles.entries()) {
+				const row = documentRef.createElement("li");
+				row.classList.add("salesforce-import-file-row");
+				if (invalidFileIdentities.has(getFileIdentity(file))) {
+					row.classList.add("salesforce-import-file-row-error");
+					row.setAttribute("aria-invalid", "true");
+					row.setAttribute("aria-describedby", ids.importFileErrorId);
+				}
+				const fileName = documentRef.createElement("span");
+				fileName.textContent = file.name ?? "";
+				fileName.title = file.name ?? "";
+				row.appendChild(fileName);
+				const removeButton = documentRef.createElement("button");
+				removeButton.type = "button";
+				removeButton.classList.add(
+					"slds-button",
+					"slds-button_icon",
+					"salesforce-import-remove-file",
+				);
+				removeButton.setAttribute("aria-label", removeFileLabel);
+				removeButton.title = removeFileLabel;
+				const svg = documentRef.createElementNS(
+					"http://www.w3.org/2000/svg",
+					"svg",
+				);
+				svg.setAttribute("viewBox", "0 0 24 24");
+				svg.setAttribute("aria-hidden", "true");
+				const path = documentRef.createElementNS(
+					"http://www.w3.org/2000/svg",
+					"path",
+				);
+				path.setAttribute(
+					"d",
+					"M6 7h12m-9 0V5h6v2m-7 0 1 13h6l1-13M10 10v7m4-7v7",
+				);
+				svg.appendChild(path);
+				removeButton.appendChild(svg);
+				removeButton.addEventListener("click", () => {
+					invalidFileIdentities.delete(getFileIdentity(file));
+					pendingFiles.splice(index, 1);
+					renderPendingFiles();
+				});
+				row.appendChild(removeButton);
+				fileListElement.appendChild(row);
+			}
+		}
+		if (importButton != null) {
+			importButton.disabled =
+				isImporting ||
+				pendingFiles.length === 0 ||
+				invalidFiles.length > 0;
+		}
+	}
+
+	/**
+	 * Shows one aggregated toast for duplicate files.
+	 *
+	 * @param {string[]} fileNames Duplicate filenames.
+	 * @return {Promise<void>}
+	 */
+	async function showDuplicateFilesToast(fileNames) {
+		if (fileNames.length > 0) {
+			await showToast(
+				["import_duplicate_files", ...fileNames],
+				toastWarning,
+			);
+		}
+	}
 
 	/**
 	 * Generates an SLDS import modal for importing tabs.
@@ -281,37 +463,96 @@ export function createImportPureModule({
 	 * }>} Modal controls.
 	 */
 	async function generateSldsImport() {
-		const [modalTitle, dupDesc0, dupDesc1] = await getTranslations([
+		const [
+			modalTitle,
+			dupDesc0,
+			dupDesc1,
+			translatedRemoveFile,
+			translatedInvalidFilesMessage,
+		] = await getTranslations([
 			"import_tabs",
 			"import_duplicate_description_0",
 			"import_duplicate_description_1",
+			"remove_file",
+			"import_invalid_files",
 		]);
-		const { modalParent, article, saveButton, closeButton } =
+		removeFileLabel = translatedRemoveFile;
+		invalidFilesMessage = translatedInvalidFilesMessage;
+		const { modalParent, article, saveButton, closeButton, cancelButton } =
 			await generateSldsModal({
 				modalTitle,
+				saveButtonLabel: "import",
 			});
 		inputModalParent = modalParent;
+		importButton = saveButton;
+		importButton.addEventListener("click", importPendingFiles);
 		closeButton.id = ids.closeModalId;
+		/**
+		 * Clears pending files when input modal closes outside picker navigation.
+		 *
+		 * @return {void}
+		 */
+		const clearPendingFilesOnClose = () => {
+			if (!preservePendingOnClose) {
+				pendingFiles = [];
+				invalidFileIdentities.clear();
+				renderPendingFiles();
+			}
+			preservePendingOnClose = false;
+		};
+		closeButton.addEventListener("click", clearPendingFilesOnClose);
+		cancelButton?.addEventListener("click", clearPendingFilesOnClose);
 		const { section, divParent } = await generateSection();
 		divParent.id = ids.importContainerId;
+		divParent.classList.add("salesforce-import-container");
 		article.appendChild(section);
-		const { fileInputWrapper, inputContainer } =
+		const { fileInputWrapper, inputContainer: generatedInputContainer } =
 			await generateSldsFileInput(
 				ids.importId,
 				ids.importFileId,
 				".json,application/json",
 			);
 		divParent.appendChild(fileInputWrapper);
+		fileInputWrapper.classList.add("salesforce-import-drop-area");
+		const fileSummary = documentRef.createElement("div");
+		fileSummary.classList.add("salesforce-import-file-summary");
+		fileErrorElement = documentRef.createElement("div");
+		fileErrorElement.id = ids.importFileErrorId;
+		fileErrorElement.classList.add(
+			hiddenClass,
+			"salesforce-import-file-error",
+		);
+		fileErrorElement.setAttribute("role", "alert");
+		fileErrorElement.setAttribute("aria-live", "assertive");
+		fileSummary.appendChild(fileErrorElement);
+		fileCountElement = documentRef.createElement("div");
+		fileCountElement.id = ids.importFileCountId;
+		fileCountElement.classList.add(hiddenClass);
+		fileSummary.appendChild(fileCountElement);
+		fileListElement = documentRef.createElement("ul");
+		fileListElement.id = ids.importFileListId;
+		fileListElement.classList.add(
+			hiddenClass,
+			"salesforce-import-file-list",
+		);
+		fileSummary.appendChild(fileListElement);
+		divParent.appendChild(fileSummary);
 		injectStyle(ids.importCssId, {
 			link: browserRef.runtime.getURL("/salesforce/css/import.css"),
 		});
 		const duplicateWarningPart0 = documentRef.createElement("div");
 		duplicateWarningPart0.textContent = dupDesc0;
-		duplicateWarningPart0.classList.add(ids.importDuplicateWarningClass);
+		duplicateWarningPart0.classList.add(
+			ids.importDuplicateWarningClass,
+			"salesforce-import-duplicate-warning",
+		);
 		divParent.append(duplicateWarningPart0);
 		const duplicateWarningPart1 = documentRef.createElement("div");
 		duplicateWarningPart1.textContent = dupDesc1;
-		duplicateWarningPart1.classList.add(ids.importDuplicateWarningClass);
+		duplicateWarningPart1.classList.add(
+			ids.importDuplicateWarningClass,
+			"salesforce-import-duplicate-warning",
+		);
 		divParent.append(duplicateWarningPart1);
 		const selectTabsCheckbox = await generateCheckboxWithLabel(
 			ids.selectTabsId,
@@ -347,7 +588,12 @@ export function createImportPureModule({
 		overwriteCheckbox.addEventListener("change", () =>
 			otherOrgCheckbox.classList.toggle(hiddenClass),
 		);
-		return { saveButton, closeButton, inputContainer };
+		renderPendingFiles();
+		return {
+			saveButton,
+			closeButton,
+			inputContainer: generatedInputContainer,
+		};
 	}
 
 	/**
@@ -371,28 +617,34 @@ export function createImportPureModule({
 				importConfig,
 			);
 		} else {
-			importedNum = await tabs.reduce(async (previous, file, index) => {
-				// Each import mutates shared tabs; finish it before reading the next file.
-				const count = await previous;
-				const jsonString = await file.text();
-				const fileImportConfig =
-					index === 0
-						? importConfig
-						: {
-								...importConfig,
-								currentOrg: null,
-								preserveOtherOrg: true,
-								resetTabs: false,
-							};
-				return (
-					count +
-					(await allTabs.importTabs(
-						normalizeImportJson(jsonString),
-						fileImportConfig,
-					))
-				);
-			}, Promise.resolve(0));
+			importedNum = await tabs.reduce(
+				async (previous, preparedFile, index) => {
+					// Each import mutates shared tabs; finish it before reading the next file.
+					const count = await previous;
+					const fileImportConfig =
+						index === 0
+							? importConfig
+							: {
+									...importConfig,
+									currentOrg: null,
+									preserveOtherOrg: true,
+									resetTabs: false,
+								};
+					return (
+						count +
+						(await allTabs.importTabs(
+							preparedFile.normalizedJson,
+							fileImportConfig,
+						))
+					);
+				},
+				Promise.resolve(0),
+			);
 		}
+		isImporting = false;
+		pendingFiles = [];
+		invalidFileIdentities.clear();
+		renderPendingFiles();
 		documentRef.getElementById(ids.closeModalId)?.click();
 		await showToast(["import_successful", importedNum, "tabs"]);
 		sfAfterSet({
@@ -422,13 +674,13 @@ export function createImportPureModule({
 	}
 
 	/**
-	 * Converts supported external JSON payloads into a native import payload.
+	 * Converts a parsed supported payload into native import JSON.
 	 *
-	 * @param {string} jsonString Raw JSON payload.
+	 * @param {unknown} parsedFile Parsed JSON payload.
+	 * @param {string} jsonString Original JSON payload.
 	 * @return {string} Native or original JSON payload.
 	 */
-	function normalizeImportJson(jsonString) {
-		const parsedFile = JSON.parse(jsonString);
+	function normalizeParsedImportJson(parsedFile, jsonString) {
 		const tabs = Array.isArray(parsedFile)
 			? getTabsFromJSON({ [tabContainerRef.keyTabs]: parsedFile })
 			: getTabsFromJSON(parsedFile);
@@ -440,6 +692,65 @@ export function createImportPureModule({
 				tabs,
 			}),
 		);
+	}
+
+	/**
+	 * Reads and validates all pending files before import mutation.
+	 *
+	 * @param {File[]} files Files to validate.
+	 * @return {Promise<Array<{ file: File; parsed: unknown; json: string; normalizedJson: string; tabs: unknown[] }> | null>} Prepared files or null on validation failure.
+	 */
+	async function prepareImportFiles(files) {
+		const results = await Promise.all(
+			files.map(async (file) => {
+				let json;
+				try {
+					json = await file.text();
+				} catch (error) {
+					await showToast(
+						["error_import", error?.message ?? String(error)],
+						toastError,
+					);
+					return null;
+				}
+				let parsed;
+				try {
+					parsed = JSON.parse(json);
+				} catch {
+					return { file };
+				}
+				try {
+					const tabs = Array.isArray(parsed)
+						? getTabsFromJSON({ [tabContainerRef.keyTabs]: parsed })
+						: getTabsFromJSON(parsed);
+					if (tabs.length === 0) {
+						return { file };
+					}
+					return {
+						file,
+						json,
+						normalizedJson: normalizeParsedImportJson(parsed, json),
+						parsed,
+						tabs,
+					};
+				} catch {
+					return { file };
+				}
+			}),
+		);
+		const invalidFiles = results.filter(
+			(result) => result != null && !("tabs" in result),
+		);
+		const preparedFiles = results.filter(
+			(result) => result != null && "tabs" in result,
+		);
+		if (invalidFiles.length > 0) {
+			for (const { file } of invalidFiles) {
+				invalidFileIdentities.add(getFileIdentity(file));
+			}
+			return null;
+		}
+		return preparedFiles;
 	}
 
 	/**
@@ -497,12 +808,32 @@ export function createImportPureModule({
 	}
 
 	/**
-	 * Shows an invalid-structure toast for unsupported import files.
+	 * Reads import options from current input modal controls.
 	 *
-	 * @return {void}
+	 * @return {Record<string, boolean | string | null>} Import options.
 	 */
-	function showToastBrokenImportFile() {
-		void showToast("error_unknown_file_structure", toastError);
+	function readImportConfig() {
+		const readChecked = (id) =>
+			inputModalParent?.querySelector(`#${id}`)?.checked ?? false;
+		const overwritePick = readChecked(ids.overwriteId);
+		const otherOrgPick = readChecked(ids.otherOrgId);
+		const importConfig = {
+			resetTabs: overwritePick,
+			preserveOtherOrg: otherOrgPick,
+			importMetadata: readChecked(ids.metadataId),
+			importPinnedTabs: readChecked(ids.pinnedId),
+		};
+		if (
+			overwritePick &&
+			otherOrgPick &&
+			typeof tabRef.extractOrgName === "function"
+		) {
+			const currentOrg = tabRef.extractOrgName(getCurrentHref());
+			if (currentOrg != null) {
+				importConfig.currentOrg = currentOrg;
+			}
+		}
+		return importConfig;
 	}
 
 	/**
@@ -510,44 +841,74 @@ export function createImportPureModule({
 	 *
 	 * @param {File[]} [files=[]] File list to parse.
 	 * @param {Object} [importConfig={}] Import options.
+	 * @param {Array<{ file: File; parsed: unknown; normalizedJson: string }>|null} [preparedFiles=null] Validated files.
 	 * @return {Promise<void>}
 	 */
-	async function showTabSelectThenImport(files = [], importConfig = {}) {
+	async function showTabSelectThenImport(
+		files = [],
+		importConfig = {},
+		preparedFiles = null,
+	) {
 		if (documentRef.getElementById(modalId) != null) {
+			preservePendingOnClose = true;
 			documentRef.getElementById(ids.closeModalId)?.click();
 		}
-		const fileTabs = await Promise.all(
-			files.map(async (file) => JSON.parse(await file.text())),
-		);
-		const fileTabsIsArray = Array.isArray(fileTabs) && fileTabs.length > 1;
+		const validatedFiles =
+			preparedFiles ?? (await prepareImportFiles(files)) ?? [];
+		if (validatedFiles.length === 0) return;
+		const fileTabs = validatedFiles.map(({ parsed }) => parsed);
+		const fileTabsIsArray = fileTabs.length > 1;
 		const availableTabs = [];
-		for (const fileTabsEntry of fileTabs) {
+		const tabGroups = [];
+		for (const [index, fileTabsEntry] of fileTabs.entries()) {
 			const tabs = Array.isArray(fileTabsEntry)
 				? getTabsFromJSON({ [tabContainerRef.keyTabs]: fileTabsEntry })
 				: getTabsFromJSON(fileTabsEntry);
-			if (tabs.length === 0) {
-				showToastBrokenImportFile();
-			} else {
-				availableTabs.push(...tabs);
-			}
+			availableTabs.push(...tabs);
+			tabGroups.push({
+				fileName: validatedFiles[index].file.name ?? "",
+				tabs,
+			});
 		}
 		const importTabs = tabContainerRef.getThrowawayInstance({
 			tabs: availableTabs,
 		});
-		importTabs.sort({ sortBy: "url" }, false);
-		const { modalParent, saveButton, closeButton, getSelectedTabs } =
-			await generateSldsModalWithTabList(importTabs, {
-				title: "import_tabs",
-				saveButtonLabel: "import",
-				explainer: "select_tabs_import",
-			});
+		const {
+			modalParent,
+			saveButton,
+			closeButton,
+			cancelButton,
+			getSelectedTabs,
+		} = await generateSldsModalWithTabList(importTabs, {
+			backButtonLabel: "back",
+			tabGroups,
+			title: "import_tabs",
+			saveButtonLabel: "import",
+			explainer: "select_tabs_import",
+		});
 		getModalHanger().appendChild(modalParent);
+		let pickerRestored = false;
+		const restoreImportModal = () => {
+			if (pickerRestored || isImporting) {
+				return;
+			}
+			pickerRestored = true;
+			if (inputModalParent != null) {
+				getModalHanger().appendChild(inputModalParent);
+			}
+			isImporting = false;
+			renderPendingFiles();
+		};
+		cancelButton?.addEventListener("click", restoreImportModal);
+		closeButton.addEventListener("click", restoreImportModal);
 		saveButton.addEventListener("click", async (event) => {
 			event.preventDefault();
 			const { tabs: pickedTabs, selectedAll } = getSelectedTabs();
 			if (pickedTabs.length === 0) {
 				return showToast("error_no_tabs_selected", toastWarning);
 			}
+			saveButton.disabled = true;
+			isImporting = true;
 			closeButton.click();
 			const selectedTabContainer = tabContainerRef.getThrowawayInstance({
 				tabs: pickedTabs,
@@ -556,8 +917,53 @@ export function createImportPureModule({
 						? 0
 						: fileTabs[0][tabContainerRef.keyPinnedTabsNo],
 			});
-			await launchImport(selectedTabContainer, importConfig);
+			try {
+				await launchImport(selectedTabContainer, importConfig);
+			} catch (error) {
+				isImporting = false;
+				restoreImportModal();
+				await showToast(["error_import", error.message], toastError);
+			}
 		});
+	}
+
+	/**
+	 * Validates pending files and starts selected import mode.
+	 *
+	 * @param {Event} event Import button event.
+	 * @return {Promise<void>}
+	 */
+	async function importPendingFiles(event) {
+		event.preventDefault?.();
+		if (isImporting || pendingFiles.length === 0) {
+			return;
+		}
+		isImporting = true;
+		renderPendingFiles();
+		const preparedFiles = await prepareImportFiles(pendingFiles);
+		if (preparedFiles == null) {
+			isImporting = false;
+			renderPendingFiles();
+			return;
+		}
+		const importConfig = readImportConfig();
+		if (inputModalParent?.querySelector(`#${ids.selectTabsId}`)?.checked) {
+			isImporting = false;
+			renderPendingFiles();
+			await showTabSelectThenImport(
+				pendingFiles,
+				importConfig,
+				preparedFiles,
+			);
+			return;
+		}
+		try {
+			await launchImport(preparedFiles, importConfig);
+		} catch (error) {
+			isImporting = false;
+			renderPendingFiles();
+			await showToast(["error_import", error.message], toastError);
+		}
 	}
 
 	/**
@@ -569,58 +975,33 @@ export function createImportPureModule({
 	async function readFile(files) {
 		const fileArray = normalizeFiles(files);
 		const validFileArray = [];
+		const duplicateFileNames = [];
+		const invalidFiles = [];
+		const fileIdentities = new Set(pendingFiles.map(getFileIdentity));
 		for (const file of fileArray) {
-			if (isJsonFile(file)) {
+			if (isJsonFile(file) && !file?.isDirectory) {
+				const identity = getFileIdentity(file);
+				if (fileIdentities.has(identity)) {
+					duplicateFileNames.push(file.name ?? "");
+					continue;
+				}
+				fileIdentities.add(identity);
 				validFileArray.push(file);
 			} else {
-				void showToast("import_invalid_file", toastError);
+				invalidFiles.push(file);
 			}
 		}
+		await Promise.all(
+			invalidFiles.map(() =>
+				Promise.resolve(showToast("import_invalid_file", toastError)),
+			),
+		);
+		await showDuplicateFilesToast(duplicateFileNames);
 		if (validFileArray.length === 0) {
 			return;
 		}
-		try {
-			const selectTabsPick = inputModalParent.querySelector(
-				`#${ids.selectTabsId}`,
-			).checked;
-			const metadataPick = inputModalParent.querySelector(
-				`#${ids.metadataId}`,
-			).checked;
-			const pinnedPick = inputModalParent.querySelector(
-				`#${ids.pinnedId}`,
-			).checked;
-			const overwritePick = inputModalParent.querySelector(
-				`#${ids.overwriteId}`,
-			).checked;
-			const otherOrgPick = inputModalParent.querySelector(
-				`#${ids.otherOrgId}`,
-			).checked;
-			const importConfig = {
-				resetTabs: overwritePick,
-				preserveOtherOrg: otherOrgPick,
-				importMetadata: metadataPick,
-				importPinnedTabs: pinnedPick,
-			};
-			if (
-				overwritePick &&
-				otherOrgPick &&
-				typeof tabRef.extractOrgName === "function"
-			) {
-				const currentOrg = tabRef.extractOrgName(getCurrentHref());
-				if (currentOrg != null) {
-					importConfig.currentOrg = currentOrg;
-				}
-			}
-			if (selectTabsPick) {
-				return await showTabSelectThenImport(
-					validFileArray,
-					importConfig,
-				);
-			}
-			return await launchImport(validFileArray, importConfig);
-		} catch (error) {
-			await showToast(["error_import", error.message], toastError);
-		}
+		pendingFiles.push(...validFileArray);
+		renderPendingFiles();
 	}
 
 	/**
@@ -630,8 +1011,10 @@ export function createImportPureModule({
 	 * @return {Promise<void>}
 	 */
 	function readChangeOrDropFiles(event) {
+		const files = getFilesFromChangeOrDropEvent(event);
+		resetFileInput(event);
 		event.preventDefault();
-		return readFile(getFilesFromChangeOrDropEvent(event));
+		return readFile(files);
 	}
 
 	/**
@@ -641,7 +1024,10 @@ export function createImportPureModule({
 	 * @return {void}
 	 */
 	function markDropAreaAsActive(dropArea) {
-		dropArea?.classList.add(ids.importDragActiveClass);
+		dropArea?.classList.add(
+			ids.importDragActiveClass,
+			"salesforce-import-drag-active",
+		);
 	}
 
 	/**
@@ -651,7 +1037,10 @@ export function createImportPureModule({
 	 * @return {void}
 	 */
 	function clearDropAreaActiveState(dropArea) {
-		dropArea?.classList.remove(ids.importDragActiveClass);
+		dropArea?.classList.remove(
+			ids.importDragActiveClass,
+			"salesforce-import-drag-active",
+		);
 	}
 
 	/**
@@ -737,8 +1126,7 @@ export function createImportPureModule({
 		) {
 			return showToast("error_close_other_modal", toastError);
 		}
-		const { saveButton } = await generateSldsImport();
-		saveButton.remove();
+		await generateSldsImport();
 		if (inputModalParent == null) {
 			return await showFileImport();
 		}
@@ -773,5 +1161,6 @@ export function createImportPureModule({
 		readFile,
 		showFileImport,
 		showTabSelectThenImport,
+		getPendingFiles: () => [...pendingFiles],
 	};
 }

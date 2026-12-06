@@ -51,6 +51,10 @@
 		"message": "Verfügbar",
 		"description": "Abschnittsüberschrift für Elemente, die hinzugefügt werden können"
 	},
+	"back": {
+		"message": "Zurück",
+		"description": "Schaltflächenbeschriftung zum Zurückkehren zum vorherigen Modalschritt"
+	},
 	"bold": {
 		"message": "Fett",
 		"description": "Schriftstiloption für fettgedruckten Text"
@@ -791,9 +795,17 @@
 		"message": "Zwei Tabs gelten als Duplikate, wenn sie dieselbe URL haben.",
 		"description": "[Import] Beschreibung des Importvorgangs Teil 1"
 	},
+	"import_duplicate_files": {
+		"message": "Doppelte Dateien wurden ignoriert:",
+		"description": "[Import] Warnung, die angezeigt wird, wenn ausgewählte Dateien ausstehende Dateien duplizieren"
+	},
 	"import_invalid_file": {
 		"message": "Ungültiger Dateityp.\nNur JSON-Dateien werden unterstützt.",
 		"description": "[error] Die für den Import verwendete Datei ist kein JSON."
+	},
+	"import_invalid_files": {
+		"message": "Diese Dateien enthalten ungültige oder leere Tab-Daten:",
+		"description": "[Import] Fehler, der angezeigt wird, wenn eine ausgewählte JSON-Datei nicht importiert werden kann"
 	},
 	"import_metadata": {
 		"message": "Tab-Metadaten importieren (\"Klickanzahl\", \"Klickdatum\" usw.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produkt2",
 		"description": "Die Seite bezogen auf ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Datei entfernen",
+		"description": "[Import] Barrierefreie Beschriftung zum Entfernen einer ausstehenden Datei"
 	},
 	"remove_tab": {
 		"message": "Tab entfernen",

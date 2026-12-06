@@ -51,6 +51,10 @@
 		"message": "Elérhető",
 		"description": "Szakaszfejléc a hozzáadható elemekhez"
 	},
+	"back": {
+		"message": "Vissza",
+		"description": "Gombcímke az előző modális lépésre való visszatéréshez"
+	},
 	"bold": {
 		"message": "Félkövér",
 		"description": "Betűstílus opció félkövér szöveghez"
@@ -791,9 +795,17 @@
 		"message": "Két Tab akkor számít duplikátumnak, ha ugyanaz az URL-címük.",
 		"description": "[importálás] az importálási folyamat leírása, 1. rész"
 	},
+	"import_duplicate_files": {
+		"message": "A duplikált fájlok figyelmen kívül lettek hagyva:",
+		"description": "[importálás] figyelmeztetés, amely akkor jelenik meg, ha a kiválasztott fájlok megegyeznek a függőben lévő fájlokkal"
+	},
 	"import_invalid_file": {
 		"message": "Érvénytelen fájltípus.\nCsak JSON fájlok támogatottak.",
 		"description": "[error] az importáláshoz használt fájl nem JSON típusú"
+	},
+	"import_invalid_files": {
+		"message": "Ezek a fájlok érvénytelen vagy üres Tab adatokat tartalmaznak:",
+		"description": "[importálás] hiba, amely akkor jelenik meg, ha egy kiválasztott JSON-fájl nem importálható"
 	},
 	"import_metadata": {
 		"message": "Tab metaadatok importálása (\"Kattintási Szám\", \"Kattintási Dátum\" stb.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Termék 2",
 		"description": "Az ObjectManager/Product2/FieldsAndRelationships/view oldallal kapcsolatos"
+	},
+	"remove_file": {
+		"message": "Fájl eltávolítása",
+		"description": "[importálás] akadálymentes címke a függőben lévő fájl eltávolításához"
 	},
 	"remove_tab": {
 		"message": "Tab eltávolítása",

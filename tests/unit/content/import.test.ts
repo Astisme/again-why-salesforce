@@ -2,8 +2,23 @@ import { test } from "#test";
 import "../../mocks.test.ts";
 import { assertEquals } from "#test";
 import { waitForNextTask } from "../../async.test.ts";
+import { EXTENSION_NAME } from "../../../src/core/constants.js";
 import { createImportModule } from "../../../src/salesforce/import.js";
 import { MockElement } from "../ui/mock-dom.test.ts";
+
+const importId = `${EXTENSION_NAME}-import`;
+
+/**
+ * Builds an import element id for tests.
+ *
+ * @param {string} suffix Id suffix.
+ * @return {string} Import element id.
+ */
+function importElementId(suffix: string) {
+	return `${importId}-${suffix}`;
+}
+
+let fileSequence = 0;
 
 type ImportModule = {
 	__getInputModalParent: () => MockElement | null | undefined;
@@ -20,6 +35,7 @@ type ImportModule = {
 	getTabsFromJSON: (
 		jsonWithTabs?: Record<string, unknown> | null,
 	) => unknown[];
+	getPendingFiles: () => FileLike[];
 	makeValidTabs: (
 		tabs?: Record<string, unknown>[] | null,
 		mapping?: { label?: string; org?: string; url?: string },
@@ -41,9 +57,23 @@ type ImportModule = {
 };
 
 type FileLike = {
+	fullPath?: string;
+	isDirectory?: boolean;
+	lastModified?: number;
 	name?: string;
+	path?: string;
+	size?: number;
 	text: () => Promise<string>;
 	type: string;
+	webkitRelativePath?: string;
+};
+
+type RenderedMockElement = MockElement & {
+	disabled: boolean;
+	files?: FileLike[];
+	textContent: string;
+	type: string;
+	value: string;
 };
 
 type SfAfterSetPayload = {
@@ -63,7 +93,12 @@ type ImportFixture = {
 	cleanup: () => void;
 	closeClicks: { value: number };
 	fileCheckboxes: Record<string, MockElement>;
+	getFileCount: () => RenderedMockElement | null;
+	getFileError: () => RenderedMockElement | null;
+	getFileRows: () => RenderedMockElement[];
+	getFileSummary: () => RenderedMockElement | null;
 	hangerChildren: MockElement[];
+	inputContainer: RenderedMockElement;
 	importCalls: {
 		config: Record<string, boolean | string | null>;
 		json: string;
@@ -72,11 +107,13 @@ type ImportFixture = {
 		id: string;
 		options: { css?: string; link?: string };
 	}[];
-	modalListCalls: Record<string, string>[];
+	modalListCalls: Record<string, unknown>[];
 	module: ImportModule;
 	modalBuildCount: { value: number };
-	saveButton: MockElement;
-	selectedSaveButton: MockElement;
+	saveButton: RenderedMockElement;
+	selectedCancelButton: RenderedMockElement;
+	selectedCloseButton: RenderedMockElement;
+	selectedSaveButton: RenderedMockElement;
 	setModalPresent: (value: boolean) => void;
 	setSetupImportPresent: (value: boolean) => void;
 	toasts: { message: string | unknown[]; status?: string }[];
@@ -160,11 +197,39 @@ class MockTabContainer {
  * @return {FileLike} File stub.
  */
 function createFile(type: string, contents: string, name = ""): FileLike {
+	const sequence = fileSequence++;
+	const fileName = name || `file-${sequence}.json`;
 	return {
-		name,
+		lastModified: sequence,
+		name: fileName,
+		size: contents.length,
 		text: () => Promise.resolve(contents),
 		type,
 	};
+}
+
+/**
+ * Creates a rendered mock element with mutable DOM properties used by import tests.
+ *
+ * @param {string} tagName Element tag name.
+ * @return {RenderedMockElement} Rendered element stub.
+ */
+function createRenderedElement(tagName: string): RenderedMockElement {
+	const element = new MockElement(tagName) as RenderedMockElement;
+	let textContent = "";
+	Object.defineProperty(element, "textContent", {
+		configurable: true,
+		get: () => textContent,
+		set: (value: string) => {
+			textContent = value;
+			element.children = [];
+		},
+	});
+	element.disabled = false;
+	element.textContent = "";
+	element.type = "";
+	element.value = "";
+	return element;
 }
 
 /**
@@ -206,7 +271,6 @@ function loadImportModule({
 	selectedAll?: boolean;
 	selectedTabs?: unknown[];
 }) {
-	const importId = "again-why-salesforce-import";
 	const selectTabsId = `${importId}-select-tabs`;
 	const metadataId = `${importId}-metadata`;
 	const overwriteId = `${importId}-overwrite`;
@@ -217,15 +281,18 @@ function loadImportModule({
 		querySelector: (selector: string) => MockElement | null;
 	};
 	const article = new MockElement("article");
-	const saveButton = new MockElement("button") as MockElement & {
+	const saveButton = createRenderedElement(
+		"button",
+	) as RenderedMockElement & {
 		remove: () => void;
 	};
 	const closeButton = new MockElement("button");
 	const fileInputWrapper = new MockElement("div");
-	const inputContainer = new MockElement("input");
+	const inputContainer = createRenderedElement("input");
 	const selectedModalParent = new MockElement("div");
-	const selectedSaveButton = new MockElement("button");
-	const selectedCloseButton = new MockElement("button");
+	const selectedSaveButton = createRenderedElement("button");
+	const selectedCloseButton = createRenderedElement("button");
+	const selectedCancelButton = createRenderedElement("button");
 	const modalHanger = new MockElement("div");
 	const changeTarget = new MockElement("div");
 	const toasts: { message: string | unknown[]; status?: string }[] = [];
@@ -237,7 +304,8 @@ function loadImportModule({
 	const hangerChildren: MockElement[] = [];
 	const appendCount = { value: 0 };
 	const closeClicks = { value: 0 };
-	const modalListCalls: Record<string, string>[] = [];
+	const modalListCalls: Record<string, unknown>[] = [];
+	const createdElements: RenderedMockElement[] = [];
 	const injectStyleCalls: {
 		id: string;
 		options: { css?: string; link?: string };
@@ -260,11 +328,11 @@ function loadImportModule({
 	closeButton.click = () => {
 		modalPresent = false;
 		closeClicks.value++;
-		return undefined;
+		return closeButton.dispatchEvent(new Event("click"));
 	};
 	selectedCloseButton.click = () => {
 		closeClicks.value++;
-		return undefined;
+		return selectedCloseButton.dispatchEvent(new Event("click"));
 	};
 	modalHanger.appendChild = (child) => {
 		hangerChildren.push(child);
@@ -289,7 +357,16 @@ function loadImportModule({
 		fileCheckboxes[id] = checkbox;
 	}
 	const mockDocument = {
-		createElement: () => new MockElement("div"),
+		createElement: (tagName: string) => {
+			const element = createRenderedElement(tagName);
+			createdElements.push(element);
+			return element;
+		},
+		createElementNS: (_namespace: string, tagName: string) => {
+			const element = createRenderedElement(tagName);
+			createdElements.push(element);
+			return element;
+		},
 		getElementById: (id: string) => {
 			if (id === importId) {
 				return changeTarget;
@@ -336,7 +413,7 @@ function loadImportModule({
 				getURL: (path: string) => `chrome-extension://unit${path}`,
 			},
 		},
-		EXTENSION_NAME: "again-why-salesforce",
+		EXTENSION_NAME,
 		HIDDEN_CLASS: "hidden",
 		MODAL_ID: "awsf-modal",
 		TOAST_ERROR: "error",
@@ -419,10 +496,11 @@ function loadImportModule({
 			}),
 		generateSldsModalWithTabList: (
 			_tabs: unknown,
-			options: Record<string, string>,
+			options: Record<string, unknown>,
 		) => {
 			modalListCalls.push(options);
 			return Promise.resolve({
+				cancelButton: selectedCancelButton,
 				closeButton: selectedCloseButton,
 				getSelectedTabs: () => ({
 					selectedAll,
@@ -476,7 +554,37 @@ function loadImportModule({
 		},
 		closeClicks,
 		fileCheckboxes,
+		getFileCount: () =>
+			createdElements.find(
+				(element) => element.id === importElementId("file-count"),
+			) ?? null,
+		getFileError: () =>
+			createdElements.find(
+				(element) => element.id === importElementId("file-error"),
+			) ?? null,
+		getFileRows: () => {
+			const fileList = createdElements.find(
+				(element) => element.id === importElementId("file-list"),
+			);
+			return (fileList?.children as RenderedMockElement[]) ?? [];
+		},
+		getFileSummary: () => {
+			const fileError = createdElements.find(
+				(element) => element.id === importElementId("file-error"),
+			);
+			const fileList = createdElements.find(
+				(element) => element.id === importElementId("file-list"),
+			);
+			return (
+				(createdElements.find(
+					(element) =>
+						element.children.includes(fileError as MockElement) &&
+						element.children.includes(fileList as MockElement),
+				) as RenderedMockElement | undefined) ?? null
+			);
+		},
 		hangerChildren,
+		inputContainer,
 		importCalls,
 		injectStyleCalls,
 		modalListCalls,
@@ -487,6 +595,8 @@ function loadImportModule({
 			},
 		},
 		saveButton,
+		selectedCancelButton,
+		selectedCloseButton,
 		selectedSaveButton,
 		setModalPresent: (value: boolean) => {
 			modalPresent = value;
@@ -537,7 +647,7 @@ test("import blocks opening when another modal element is already present", asyn
 test("import shows the file modal and imports valid JSON files directly", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-metadata": true,
+			[importElementId("metadata")]: true,
 		},
 		importCount: 3,
 	});
@@ -546,7 +656,7 @@ test("import shows the file modal and imports valid JSON files directly", async 
 		await fixture.module.createImportModal();
 		assertEquals(fixture.hangerChildren.length, 1);
 		assertEquals(fixture.injectStyleCalls[0], {
-			id: "again-why-salesforce-import-css",
+			id: `${importId}-css`,
 			options: {
 				link: "chrome-extension://unit/salesforce/css/import.css",
 			},
@@ -564,6 +674,7 @@ test("import shows the file modal and imports valid JSON files directly", async 
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, [
 			{
@@ -583,6 +694,8 @@ test("import shows the file modal and imports valid JSON files directly", async 
 				status: undefined,
 			},
 		]);
+		assertEquals(fixture.module.getPendingFiles(), []);
+		assertEquals(fixture.saveButton.disabled, true);
 	} finally {
 		fixture.cleanup();
 	}
@@ -624,6 +737,7 @@ test("import maps supported external formats without manual tab selection", asyn
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.modalListCalls, []);
 		assertEquals(fixture.importCalls, [
@@ -670,9 +784,9 @@ test("import toggles the other-org checkbox visibility when overwrite changes", 
 	try {
 		await fixture.module.generateSldsImport();
 		const overwriteCheckbox =
-			fixture.fileCheckboxes["again-why-salesforce-import-overwrite"];
+			fixture.fileCheckboxes[importElementId("overwrite")];
 		const otherOrgCheckbox =
-			fixture.fileCheckboxes["again-why-salesforce-import-other-org"];
+			fixture.fileCheckboxes[importElementId("other-org")];
 
 		assertEquals(otherOrgCheckbox.classList.contains("hidden"), true);
 		overwriteCheckbox.dispatchEvent(new Event("change"));
@@ -690,9 +804,9 @@ test("import pinned checkbox shows only when metadata import is unchecked", asyn
 	try {
 		await fixture.module.generateSldsImport();
 		const metadataCheckbox =
-			fixture.fileCheckboxes["again-why-salesforce-import-metadata"];
+			fixture.fileCheckboxes[importElementId("metadata")];
 		const pinnedCheckbox =
-			fixture.fileCheckboxes["again-why-salesforce-import-pinned"];
+			fixture.fileCheckboxes[importElementId("pinned")];
 
 		assertEquals(pinnedCheckbox.checked, false);
 		assertEquals(pinnedCheckbox.classList.contains("hidden"), false);
@@ -710,8 +824,8 @@ test("import pinned checkbox shows only when metadata import is unchecked", asyn
 test("import passes current org when preserving other orgs during overwrite", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-overwrite": true,
-			"again-why-salesforce-import-other-org": true,
+			[importElementId("overwrite")]: true,
+			[importElementId("other-org")]: true,
 		},
 		currentHref:
 			"https://current-org.lightning.force.com/lightning/setup/SetupOneHome/home",
@@ -731,6 +845,7 @@ test("import passes current org when preserving other orgs during overwrite", as
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, [
 			{
@@ -752,7 +867,7 @@ test("import passes current org when preserving other orgs during overwrite", as
 test("import can opt out of pinned count while metadata is unchecked", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-pinned": false,
+			[importElementId("pinned")]: false,
 		},
 	});
 
@@ -773,6 +888,7 @@ test("import can opt out of pinned count while metadata is unchecked", async () 
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls[0].config.importPinnedTabs, false);
 	} finally {
@@ -802,7 +918,7 @@ test("import rejects non-JSON files and surfaces the validation toast", async ()
 		await fixture.changeTarget.dispatchEvent({
 			preventDefault() {},
 			target: {
-				files: [createFile("text/plain", "not-json")],
+				files: [createFile("text/plain", "not-json", "not-json.txt")],
 			},
 			type: "change",
 		} as unknown as Event);
@@ -845,6 +961,7 @@ test("import reads dropped files from dataTransfer.items when files is empty", a
 			},
 			preventDefault() {},
 		});
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, [
 			{
@@ -871,9 +988,9 @@ test("import reads dropped files from dataTransfer.items when files is empty", a
 test("import resets only once across direct multi-file drop imports", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-overwrite": true,
-			"again-why-salesforce-import-other-org": true,
-			"again-why-salesforce-import-pinned": true,
+			[importElementId("overwrite")]: true,
+			[importElementId("other-org")]: true,
+			[importElementId("pinned")]: true,
 		},
 	});
 
@@ -922,6 +1039,7 @@ test("import resets only once across direct multi-file drop imports", async () =
 			preventDefault: () => void;
 			target?: { files?: FileLike[] };
 		});
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, [
 			{
@@ -956,96 +1074,81 @@ test("import resets only once across direct multi-file drop imports", async () =
 	}
 });
 
-test("import awaits each mutation before reading the next file and reporting success", async () => {
-	const events: string[] = [];
-	const firstImport = Promise.withResolvers<number>();
-	const started = Promise.withResolvers<void>();
-	const fixture = loadImportModule({
-		importResult: () => {
-			events.push("import");
-			started.resolve();
-			return events.length === 2
-				? firstImport.promise
-				: Promise.resolve(3);
-		},
-	});
-	let pending: Promise<void> | null = null;
+test("import imports queued files in upload order after explicit Import click", async () => {
+	const fixture = loadImportModule({ importCount: 3 });
 
 	try {
-		await fixture.module.createImportModal();
-		pending = fixture.module.readFile([
+		await fixture.module.generateSldsImport();
+		const first = createFile(
+			"application/json",
+			'[{"label":"First","url":"/first"}]',
+			"first.json",
+		);
+		const second = createFile(
+			"application/json",
+			'[{"label":"Second","url":"/second"}]',
+			"second.json",
+		);
+		await fixture.module.readFile([first, second]);
+		assertEquals(fixture.importCalls, []);
+
+		await fixture.saveButton.click();
+
+		assertEquals(
+			fixture.importCalls.map(({ json }) => json),
+			[
+				'[{"label":"First","url":"/first"}]',
+				'[{"label":"Second","url":"/second"}]',
+			],
+		);
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import reads every queued file and imports valid files after a read failure", async () => {
+	const fixture = loadImportModule({});
+	const reads: string[] = [];
+
+	try {
+		await fixture.module.generateSldsImport();
+		await fixture.module.readFile([
 			{
+				name: "first.json",
 				type: "application/json",
 				text: () => {
-					events.push("read-first");
+					reads.push("first");
 					return Promise.resolve(
 						'[{"label":"First","url":"/first"}]',
 					);
 				},
 			},
 			{
+				name: "broken.json",
 				type: "application/json",
 				text: () => {
-					events.push("read-second");
-					return Promise.resolve(
-						'[{"label":"Second","url":"/second"}]',
-					);
+					reads.push("broken");
+					return Promise.reject(new Error("file-read-failed"));
 				},
 			},
 		]);
-		await started.promise;
-		await waitForNextTask();
-		assertEquals(events, ["read-first", "import"]);
-		assertEquals(fixture.closeClicks.value, 0);
-		assertEquals(fixture.toasts, []);
 
-		firstImport.resolve(2);
-		await pending;
+		await fixture.saveButton.click();
 
-		assertEquals(events, ["read-first", "import", "read-second", "import"]);
+		assertEquals(reads, ["first", "broken"]);
+		assertEquals(
+			fixture.importCalls.map(({ json }) => json),
+			['[{"label":"First","url":"/first"}]'],
+		);
 		assertEquals(fixture.closeClicks.value, 1);
-		assertEquals(fixture.toasts, [
-			{
-				message: ["import_successful", 5, "tabs"],
-				status: undefined,
-			},
-		]);
-		assertEquals(fixture.importCalls[1].config.resetTabs, false);
-		assertEquals(fixture.importCalls[1].config.preserveOtherOrg, true);
-	} finally {
-		firstImport.resolve(2);
-		await pending;
-		fixture.cleanup();
-	}
-});
-
-test("import stops subsequent reads after a file rejects", async () => {
-	const fixture = loadImportModule({});
-	let secondRead = false;
-
-	try {
-		await fixture.module.createImportModal();
-		await fixture.module.readFile([
-			{
-				type: "application/json",
-				text: () => Promise.reject(new Error("file-read-failed")),
-			},
-			{
-				type: "application/json",
-				text: () => {
-					secondRead = true;
-					return Promise.resolve("[]");
-				},
-			},
-		]);
-
-		assertEquals(secondRead, false);
-		assertEquals(fixture.importCalls, []);
-		assertEquals(fixture.closeClicks.value, 0);
 		assertEquals(fixture.toasts, [
 			{
 				message: ["error_import", "file-read-failed"],
 				status: "error",
+			},
+			{
+				message: ["import_successful", 2, "tabs"],
+				status: undefined,
 			},
 		]);
 	} finally {
@@ -1056,9 +1159,9 @@ test("import stops subsequent reads after a file rejects", async () => {
 test("import reads single Firefox drop item with overwrite and pinned import", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-overwrite": true,
-			"again-why-salesforce-import-other-org": true,
-			"again-why-salesforce-import-pinned": true,
+			[importElementId("overwrite")]: true,
+			[importElementId("other-org")]: true,
+			[importElementId("pinned")]: true,
 		},
 	});
 
@@ -1089,6 +1192,7 @@ test("import reads single Firefox drop item with overwrite and pinned import", a
 			},
 			preventDefault() {},
 		});
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, [
 			{
@@ -1113,9 +1217,9 @@ test("import reads single Firefox drop item with overwrite and pinned import", a
 test("import lets the user pick tabs before importing and warns on empty selection", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
-			"again-why-salesforce-import-overwrite": true,
-			"again-why-salesforce-import-other-org": true,
+			[importElementId("select-tabs")]: true,
+			[importElementId("overwrite")]: true,
+			[importElementId("other-org")]: true,
 		},
 		selectedTabs: [],
 	});
@@ -1132,17 +1236,26 @@ test("import lets the user pick tabs before importing and warns on empty selecti
 							pinnedTabsNo: 2,
 							tabs: [{ label: "A", url: "/b", org: "org" }],
 						}),
+						"picker.json",
 					),
 				],
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 		await fixture.selectedSaveButton.click();
 
 		assertEquals(fixture.modalListCalls, [
 			{
+				backButtonLabel: "back",
 				explainer: "select_tabs_import",
 				saveButtonLabel: "import",
+				tabGroups: [
+					{
+						fileName: "picker.json",
+						tabs: [{ label: "A", url: "/b", org: "org" }],
+					},
+				],
 				title: "import_tabs",
 			},
 		]);
@@ -1159,7 +1272,7 @@ test("import lets the user pick tabs before importing and warns on empty selecti
 test("import maps supported external formats and imports the selected tabs", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
+			[importElementId("select-tabs")]: true,
 		},
 		selectedAll: true,
 		selectedTabs: [{ label: "Mapped", url: "/mapped", org: "org" }],
@@ -1188,6 +1301,7 @@ test("import maps supported external formats and imports the selected tabs", asy
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 		await fixture.selectedSaveButton.click();
 
 		assertEquals(fixture.closeClicks.value, 3);
@@ -1213,7 +1327,7 @@ test("import maps supported external formats and imports the selected tabs", asy
 test("import maps WhySalesforce tab arrays through the select flow", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
+			[importElementId("select-tabs")]: true,
 		},
 		selectedAll: false,
 		selectedTabs: [{ label: "Mapped", url: "/mapped", org: "org" }],
@@ -1240,6 +1354,7 @@ test("import maps WhySalesforce tab arrays through the select flow", async () =>
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 		await fixture.selectedSaveButton.click();
 
 		assertEquals(fixture.importCalls, [
@@ -1264,7 +1379,7 @@ test("import maps WhySalesforce tab arrays through the select flow", async () =>
 test("import closes the open file modal before showing the tab picker", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
+			[importElementId("select-tabs")]: true,
 		},
 		selectedTabs: [{ label: "Mapped", url: "/mapped", org: "org" }],
 	});
@@ -1293,6 +1408,7 @@ test("import closes the open file modal before showing the tab picker", async ()
 			},
 			type: "change",
 		} as unknown as Event);
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.closeClicks.value, 1);
 		assertEquals(fixture.modalListCalls.length, 1);
@@ -1304,7 +1420,7 @@ test("import closes the open file modal before showing the tab picker", async ()
 test("import surfaces unknown file structures through the drop handler", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
+			[importElementId("select-tabs")]: true,
 		},
 	});
 
@@ -1316,6 +1432,7 @@ test("import surfaces unknown file structures through the drop handler", async (
 					createFile(
 						"application/json",
 						JSON.stringify({ unsupported: true }),
+						"unsupported.json",
 					),
 				],
 			},
@@ -1323,17 +1440,33 @@ test("import surfaces unknown file structures through the drop handler", async (
 			type: "drop",
 		} as unknown as Event);
 
-		assertEquals(fixture.toasts.at(0), {
-			message: "error_unknown_file_structure",
-			status: "error",
-		});
-		assertEquals(fixture.modalListCalls, [
-			{
-				explainer: "select_tabs_import",
-				saveButtonLabel: "import",
-				title: "import_tabs",
-			},
-		]);
+		await fixture.saveButton.click();
+
+		assertEquals(fixture.toasts, []);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["unsupported.json"],
+		);
+		assertEquals(
+			fixture.getFileRows()[0].getAttribute("aria-invalid"),
+			"true",
+		);
+		assertEquals(
+			fixture
+				.getFileRows()[0]
+				.classList.contains("salesforce-import-file-row-error"),
+			true,
+		);
+		assertEquals(fixture.saveButton.disabled, true);
+		assertEquals(
+			fixture
+				.getFileError()
+				?.children[1]?.children.map(
+					(file) => (file as RenderedMockElement).textContent,
+				),
+			["unsupported.json"],
+		);
+		assertEquals(fixture.modalListCalls, []);
 	} finally {
 		fixture.cleanup();
 	}
@@ -1342,7 +1475,7 @@ test("import surfaces unknown file structures through the drop handler", async (
 test("import rejects null and unsupported bookmark payloads through getTabsFromJSON", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
+			[importElementId("select-tabs")]: true,
 		},
 	});
 
@@ -1362,7 +1495,7 @@ test("import rejects null and unsupported bookmark payloads through getTabsFromJ
 test("import maps WhySalesforce fallback tabs through getTabsFromJSON", async () => {
 	const fixture = await loadImportModule({
 		checkboxState: {
-			"again-why-salesforce-import-select-tabs": true,
+			[importElementId("select-tabs")]: true,
 		},
 	});
 
@@ -1450,6 +1583,7 @@ test("import attaches the drop reader directly", async () => {
 			},
 			preventDefault() {},
 		});
+		await fixture.saveButton.click();
 
 		assertEquals(fixture.importCalls, [
 			{
@@ -1490,7 +1624,7 @@ test("import prevents default drag behavior over the drop area", async () => {
 		assertEquals(propagationStopped, true);
 		assertEquals(
 			fixture.changeTarget.classList.contains(
-				"again-why-salesforce-import-drag-active",
+				"salesforce-import-drag-active",
 			),
 			true,
 		);
@@ -1502,7 +1636,7 @@ test("import prevents default drag behavior over the drop area", async () => {
 		} as unknown as Event);
 		assertEquals(
 			fixture.changeTarget.classList.contains(
-				"again-why-salesforce-import-drag-active",
+				"salesforce-import-drag-active",
 			),
 			false,
 		);
@@ -1511,7 +1645,7 @@ test("import prevents default drag behavior over the drop area", async () => {
 	}
 });
 
-test("import reads a single file object directly and surfaces read failures", async () => {
+test("import imports valid pending files after one file read fails", async () => {
 	const fixture = await loadImportModule({});
 
 	try {
@@ -1533,25 +1667,20 @@ test("import reads a single file object directly and surfaces read failures", as
 			type: "application/json",
 		});
 
-		assertEquals(fixture.importCalls[0], {
-			config: {
-				importMetadata: false,
-				importPinnedTabs: false,
-				preserveOtherOrg: false,
-				resetTabs: false,
+		await fixture.saveButton.click();
+
+		assertEquals(fixture.importCalls.length, 1);
+		assertEquals(fixture.module.getPendingFiles(), []);
+		assertEquals(fixture.toasts, [
+			{
+				message: ["error_import", "broken-file"],
+				status: "error",
 			},
-			json: JSON.stringify([
-				{
-					label: "Single",
-					url: "/single",
-					org: "org",
-				},
-			]),
-		});
-		assertEquals(fixture.toasts.at(-1), {
-			message: ["error_import", "broken-file"],
-			status: "error",
-		});
+			{
+				message: ["import_successful", 2, "tabs"],
+				status: undefined,
+			},
+		]);
 	} finally {
 		fixture.cleanup();
 	}
@@ -1565,7 +1694,7 @@ test("import retries file-modal rendering when the modal parent is cleared after
 	try {
 		await fixture.module.showFileImport();
 
-		assertEquals(fixture.appendCount.value, 2);
+		assertEquals(fixture.appendCount.value, 0);
 		assertEquals(fixture.hangerChildren.length, 1);
 	} finally {
 		fixture.cleanup();
@@ -1585,6 +1714,378 @@ test("import surfaces modal creation failures", async () => {
 			"boom",
 		);
 		assertEquals(fixture.toasts[0].status, "error");
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import accumulates picker and drop files, rejects duplicate identities, and renders removable rows", async () => {
+	const fixture = loadImportModule({});
+
+	try {
+		await fixture.module.generateSldsImport();
+		assertEquals(fixture.saveButton.disabled, true);
+		const first = createFile(
+			"application/json",
+			'[{"label":"First","url":"/first"}]',
+			"first.json",
+		);
+		first.path = "/exports/first.json";
+		const pathDuplicate = {
+			...first,
+			name: "renamed.json",
+			text: () =>
+				Promise.resolve('[{"label":"Duplicate","url":"/duplicate"}]'),
+		};
+		const fallback = createFile(
+			"application/json",
+			'[{"label":"Fallback","url":"/fallback"}]',
+			"fallback.json",
+		);
+		const fallbackDuplicate = { ...fallback };
+
+		await fixture.module.readFile(first);
+		await fixture.module.readChangeOrDropFiles({
+			dataTransfer: {
+				files: [pathDuplicate, fallback, fallbackDuplicate],
+			},
+			preventDefault() {},
+		});
+		await waitForNextTask();
+
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => ({
+				lastModified: file.lastModified,
+				name: file.name,
+				path: file.path,
+				size: file.size,
+			})),
+			[
+				{
+					lastModified: first.lastModified,
+					name: "first.json",
+					path: first.path,
+					size: first.size,
+				},
+				{
+					lastModified: fallback.lastModified,
+					name: "fallback.json",
+					path: undefined,
+					size: fallback.size,
+				},
+			],
+		);
+		assertEquals(fixture.toasts, [
+			{
+				message: [
+					"import_duplicate_files",
+					"renamed.json",
+					"fallback.json",
+				],
+				status: "warning",
+			},
+		]);
+		assertEquals(fixture.getFileCount()?.textContent, "2 translated:files");
+		const rows = fixture.getFileRows();
+		assertEquals(
+			rows.map(
+				(row) => (row.children[0] as RenderedMockElement).textContent,
+			),
+			["first.json", "fallback.json"],
+		);
+		assertEquals(
+			rows.map((row) => row.children[0].title),
+			["first.json", "fallback.json"],
+		);
+		assertEquals(
+			rows.map((row) => row.children[1].getAttribute("aria-label")),
+			["translated:remove_file", "translated:remove_file"],
+		);
+		assertEquals(fixture.saveButton.disabled, false);
+
+		await fixture.getFileRows()[0].children[1].click();
+		await waitForNextTask();
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["fallback.json"],
+		);
+		assertEquals(fixture.getFileCount()?.textContent, "1 translated:file");
+		await fixture.getFileRows()[0].children[1].click();
+		assertEquals(fixture.module.getPendingFiles(), []);
+		assertEquals(fixture.saveButton.disabled, true);
+		assertEquals(
+			fixture.getFileCount()?.classList.contains("hidden"),
+			true,
+		);
+		assertEquals(fixture.getFileRows(), []);
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import filters invalid files and directories and resets file input", async () => {
+	const fixture = loadImportModule({});
+
+	try {
+		await fixture.module.createImportModal();
+		const valid = createFile(
+			"application/json",
+			'[{"label":"Valid","url":"/valid"}]',
+			"valid.json",
+		);
+		const directory = {
+			...createFile(
+				"application/json",
+				'[{"label":"Directory","url":"/directory"}]',
+				"directory.json",
+			),
+			isDirectory: true,
+		};
+		const invalid = createFile("text/plain", "not-json", "notes.txt");
+		fixture.inputContainer.files = [valid, directory, invalid];
+		fixture.inputContainer.value = "selected";
+
+		await fixture.changeTarget.dispatchEvent({
+			preventDefault() {},
+			target: fixture.inputContainer,
+			type: "change",
+		} as unknown as Event);
+
+		assertEquals(fixture.inputContainer.value, "");
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json"],
+		);
+		assertEquals(fixture.toasts, [
+			{ message: "import_invalid_file", status: "error" },
+			{ message: "import_invalid_file", status: "error" },
+		]);
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import reads checkbox options when Import is clicked", async () => {
+	const fixture = loadImportModule({});
+
+	try {
+		await fixture.module.generateSldsImport();
+		await fixture.module.readFile(
+			createFile(
+				"application/json",
+				'[{"label":"Options","url":"/options"}]',
+				"options.json",
+			),
+		);
+		fixture.fileCheckboxes[importElementId("metadata")].checked = true;
+		fixture.fileCheckboxes[importElementId("pinned")].checked = true;
+		fixture.fileCheckboxes[importElementId("overwrite")].checked = true;
+		fixture.fileCheckboxes[importElementId("other-org")].checked = true;
+
+		await fixture.saveButton.click();
+
+		assertEquals(fixture.importCalls[0].config, {
+			currentOrg: "current-org",
+			importMetadata: true,
+			importPinnedTabs: true,
+			preserveOtherOrg: true,
+			resetTabs: true,
+		});
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import prevalidation blocks every queued file when one structure is malformed or empty", async () => {
+	const fixture = loadImportModule({});
+
+	try {
+		await fixture.module.generateSldsImport();
+		await fixture.module.readFile([
+			createFile(
+				"application/json",
+				'[{"label":"Valid","url":"/valid"}]',
+				"valid.json",
+			),
+			createFile("application/json", "{malformed", "malformed.json"),
+			createFile("application/json", "[]", "empty.json"),
+		]);
+
+		await fixture.saveButton.click();
+
+		assertEquals(fixture.importCalls, []);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json", "malformed.json", "empty.json"],
+		);
+		assertEquals(fixture.toasts, []);
+		assertEquals(
+			fixture.getFileSummary()?.children.map(({ id }) => id),
+			[
+				importElementId("file-error"),
+				importElementId("file-count"),
+				importElementId("file-list"),
+			],
+		);
+		assertEquals(
+			fixture
+				.getFileError()
+				?.children[1]?.children.map(
+					(file) => (file as RenderedMockElement).textContent,
+				),
+			["malformed.json", "empty.json"],
+		);
+		const rows = fixture.getFileRows();
+		assertEquals(
+			rows.map((row) => row.getAttribute("aria-invalid")),
+			[null, "true", "true"],
+		);
+		assertEquals(
+			rows.map((row) =>
+				row.classList.contains("salesforce-import-file-row-error"),
+			),
+			[false, true, true],
+		);
+		assertEquals(fixture.saveButton.disabled, true);
+
+		await rows[1].children[1].click();
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json", "empty.json"],
+		);
+		assertEquals(fixture.saveButton.disabled, true);
+
+		await fixture.getFileRows()[1].children[1].click();
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["valid.json"],
+		);
+		assertEquals(fixture.saveButton.disabled, false);
+		assertEquals(
+			fixture.getFileError()?.classList.contains("hidden"),
+			true,
+		);
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import groups row-picker tabs by source filename for separator rows", async () => {
+	const fixture = loadImportModule({
+		checkboxState: { [importElementId("select-tabs")]: true },
+		selectedTabs: [{ label: "First", url: "/first" }],
+	});
+
+	try {
+		await fixture.module.generateSldsImport();
+		await fixture.module.readFile([
+			createFile(
+				"application/json",
+				JSON.stringify({ tabs: [{ label: "First", url: "/first" }] }),
+				"first.json",
+			),
+			createFile(
+				"application/json",
+				JSON.stringify({ tabs: [{ label: "Second", url: "/second" }] }),
+				"second.json",
+			),
+		]);
+
+		await fixture.saveButton.click();
+
+		assertEquals(fixture.modalListCalls, [
+			{
+				backButtonLabel: "back",
+				explainer: "select_tabs_import",
+				saveButtonLabel: "import",
+				tabGroups: [
+					{
+						fileName: "first.json",
+						tabs: [{ label: "First", url: "/first" }],
+					},
+					{
+						fileName: "second.json",
+						tabs: [{ label: "Second", url: "/second" }],
+					},
+				],
+				title: "import_tabs",
+			},
+		]);
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import Back and X restore pending modal state", async () => {
+	const fixture = loadImportModule({
+		checkboxState: { [importElementId("select-tabs")]: true },
+		selectedTabs: [{ label: "Pending", url: "/pending" }],
+	});
+
+	try {
+		await fixture.module.generateSldsImport();
+		await fixture.module.readFile(
+			createFile(
+				"application/json",
+				JSON.stringify({
+					tabs: [{ label: "Pending", url: "/pending" }],
+				}),
+				"pending.json",
+			),
+		);
+		await fixture.saveButton.click();
+		await fixture.selectedCancelButton.click();
+
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["pending.json"],
+		);
+		assertEquals(fixture.saveButton.disabled, false);
+		await fixture.saveButton.click();
+		await fixture.selectedCloseButton.click();
+
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["pending.json"],
+		);
+		assertEquals(fixture.saveButton.disabled, false);
+	} finally {
+		fixture.cleanup();
+	}
+});
+
+test("import retains pending files after runtime failure", async () => {
+	const fixture = loadImportModule({
+		importResult: async () => {
+			throw new Error("runtime-failed");
+		},
+	});
+
+	try {
+		await fixture.module.generateSldsImport();
+		await fixture.module.readFile(
+			createFile(
+				"application/json",
+				'[{"label":"Retain","url":"/retain"}]',
+				"retain.json",
+			),
+		);
+
+		await fixture.saveButton.click();
+
+		assertEquals(fixture.importCalls.length, 1);
+		assertEquals(
+			fixture.module.getPendingFiles().map((file) => file.name),
+			["retain.json"],
+		);
+		assertEquals(fixture.saveButton.disabled, false);
+		assertEquals(fixture.closeClicks.value, 0);
+		assertEquals(fixture.toasts, [
+			{
+				message: ["error_import", "runtime-failed"],
+				status: "error",
+			},
+		]);
 	} finally {
 		fixture.cleanup();
 	}

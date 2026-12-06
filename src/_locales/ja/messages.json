@@ -51,6 +51,10 @@
 		"message": "利用可能",
 		"description": "追加できる項目のセクション見出し"
 	},
+	"back": {
+		"message": "戻る",
+		"description": "前のモーダルステップに戻るためのボタンラベル"
+	},
 	"bold": {
 		"message": "太字",
 		"description": "太字テキスト用のフォントスタイルオプション"
@@ -791,9 +795,17 @@
 		"message": "2つのTabが同じURLを持つ場合、重複と見なされます。",
 		"description": "[インポート] インポート プロセスの内容に関する説明パート1"
 	},
+	"import_duplicate_files": {
+		"message": "重複ファイルは無視されました:",
+		"description": "[インポート] 選択したファイルが保留中のファイルと重複する場合に表示される警告"
+	},
 	"import_invalid_file": {
 		"message": "無効なファイルタイプです。\nJSON ファイルのみがサポートされます。",
 		"description": "[error] インポートに使用されたファイルは JSON ではありません"
+	},
+	"import_invalid_files": {
+		"message": "これらのファイルには無効または空のTabデータが含まれています:",
+		"description": "[インポート] 選択したJSONファイルをインポートできない場合に表示されるエラー"
 	},
 	"import_metadata": {
 		"message": "Tabメタデータ（「クリック数」、「クリック日」など）をインポートします。",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "商品 2",
 		"description": "ObjectManager/Product2/FieldsAndRelationships/view に関連するページ"
+	},
+	"remove_file": {
+		"message": "ファイルを削除",
+		"description": "[インポート] 保留中のファイルを削除するためのアクセシブルなラベル"
 	},
 	"remove_tab": {
 		"message": "Tab を削除する",

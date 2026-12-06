@@ -15,7 +15,7 @@ export function createImportModal() {
  * Creates import helpers with runtime defaults.
  *
  * @param {Object} [overrides={}] Runtime overrides used by tests.
- * @return {Record<string, unknown>} Import module API.
+ * @return {ReturnType<typeof importRuntime.createImportModule>} Import module API.
  */
 export function createImportModule(overrides = {}) {
 	return importRuntime.createImportModule(overrides);

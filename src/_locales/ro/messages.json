@@ -51,6 +51,10 @@
 		"message": "Disponibil",
 		"description": "Antet de secțiune pentru elementele care pot fi adăugate"
 	},
+	"back": {
+		"message": "Înapoi",
+		"description": "Eticheta butonului pentru a reveni la pasul modal anterior"
+	},
 	"bold": {
 		"message": "Aldin",
 		"description": "Opțiune de stil pentru text aldin"
@@ -791,9 +795,17 @@
 		"message": "Două Tab-uri sunt considerate duplicate dacă au același URL.",
 		"description": "[import] descrierea a ceea ce face procesul de importare partea 1"
 	},
+	"import_duplicate_files": {
+		"message": "Fișierele duplicate au fost ignorate:",
+		"description": "[import] avertisment afișat când fișierele selectate duplică fișierele în așteptare"
+	},
 	"import_invalid_file": {
 		"message": "Tip de fișier invalid.\nSunt acceptate doar fișiere JSON.",
 		"description": "[eroare] fișierul utilizat pentru import nu este JSON"
+	},
+	"import_invalid_files": {
+		"message": "Aceste fișiere conțin date Tab nevalide sau goale:",
+		"description": "[import] eroare afișată atunci când un fișier JSON selectat nu poate fi importat"
 	},
 	"import_metadata": {
 		"message": "Importă metadatele Tab-ului (\"Număr de Click-uri\", \"Data Click-ului\" etc.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produs 2",
 		"description": "Pagina legată de ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Elimină fișierul",
+		"description": "[import] etichetă accesibilă pentru eliminarea unui fișier în așteptare"
 	},
 	"remove_tab": {
 		"message": "Eliminați Tab",

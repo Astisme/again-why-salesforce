@@ -686,7 +686,7 @@ export async function generateSldsToastMessage(
 		"slds-is-relative",
 	);
 	toastContainer.style.pointerEvents = "none";
-	toastContainer.style.zIndex = "9002";
+	toastContainer.style.zIndex = "10000";
 	const toast = document.createElement("div");
 	toast.setAttribute("role", "alertdialog");
 	toast.setAttribute("aria-describedby", "toastDescription7382:0");
@@ -1522,22 +1522,25 @@ function createSldsModalShell({
  *
  * @param {string} modalTitle - The title of the modal.
  * @param {string} [saveButtonLabel="continue"] The text to translate to use for the submit button
+ * @param {string} [cancelButtonLabel="cancel"] The text to translate to use for the cancel button.
  * @return {Promise<Object>} An object containing key elements of the modal:
  * - modalParent: The main modal container element.
  * - article: The content area within the modal.
  * - saveButton: The save button element for user actions.
  * - closeButton: The close button element for closing the modal.
+ * - cancelButton: The cancel button element for closing the modal.
  * - buttonContainer: The container for the footer of the modal
  */
 export async function generateSldsModal({
 	modalTitle = "",
 	saveButtonLabel = "continue",
+	cancelButtonLabel = "cancel",
 	explainer = null,
 } = {}) {
 	const [msg_cancelClose, msg_cancel, msg_continue, req_info, explainerKey] =
 		await getTranslations([
 			"cancel_close",
-			"cancel",
+			cancelButtonLabel,
 			saveButtonLabel,
 			"required_info",
 			explainer,
@@ -1547,6 +1550,7 @@ export async function generateSldsModal({
 		article,
 		saveButton,
 		closeButton,
+		cancelButton,
 		buttonContainer,
 		legend,
 	} = createSldsModalShell({
@@ -1573,6 +1577,7 @@ export async function generateSldsModal({
 		article,
 		saveButton,
 		closeButton,
+		cancelButton,
 		buttonContainer,
 	};
 }
@@ -2393,6 +2398,7 @@ function createTableRow(
  * @param {any[]} [tabs=[]] The Tabs to show in the Table
  * @param {Object{label,ariaLabel,classList[]}[]} [headers=[]] What should be displayed inside the each `th`
  * @param {() => void} [changeListener=() => {}] change listener to all checkboxes to update button states
+ * @param {Array<{ fileName: string; tabs: any[] }> | null} [tabGroups=null] Optional source-file groups.
  * @return {Promise<Object{checkboxes:HTMLInputElement[],table:HTMLTableElement}>}
  * all checkboxes created and the table generated
  */
@@ -2400,23 +2406,45 @@ async function generateTableWithCheckboxes(
 	tabs = [],
 	headers = [],
 	changeListener = () => {},
+	tabGroups = null,
 ) {
 	const msg_tabLabel = await getTranslations("tab_label");
 	const res = {
 		checkboxes: [],
 	};
 	const { table, tbody } = createTable(headers);
-	for (const i in tabs) {
-		const { tr, checkbox } = createTableRow(tabs[i], i, msg_tabLabel);
-		tr.addEventListener("click", (e) => {
-			if (e.target.tagName !== "INPUT" || e.target.type !== "checkbox") {
-				checkbox.checked = !checkbox.checked;
-				changeListener();
-			}
-		});
-		checkbox.addEventListener("click", changeListener);
-		tbody.appendChild(tr);
-		res.checkboxes.push(checkbox);
+	let tabIndex = 0;
+	const groups = tabGroups ?? [{ fileName: "", tabs }];
+	for (const group of groups) {
+		if (tabGroups != null) {
+			const sourceRow = document.createElement("tr");
+			sourceRow.classList.add("salesforce-import-source-row");
+			const sourceCell = document.createElement("td");
+			sourceCell.colSpan = headers.length;
+			sourceCell.textContent = group.fileName;
+			sourceRow.appendChild(sourceCell);
+			tbody.appendChild(sourceRow);
+		}
+		for (const tab of group.tabs) {
+			const { tr, checkbox } = createTableRow(
+				tab,
+				tabIndex,
+				msg_tabLabel,
+			);
+			tabIndex += 1;
+			tr.addEventListener("click", (e) => {
+				if (
+					e.target.tagName !== "INPUT" ||
+					e.target.type !== "checkbox"
+				) {
+					checkbox.checked = !checkbox.checked;
+					changeListener();
+				}
+			});
+			checkbox.addEventListener("click", changeListener);
+			tbody.appendChild(tr);
+			res.checkboxes.push(checkbox);
+		}
 	}
 	return Object.assign(res, { table });
 }
@@ -2482,6 +2510,8 @@ function createTableCell({
  * @param {string} [param1.title="export_tabs"] the title so that the modal can be recognized
  * @param {string} [param1.saveButtonLabel="export"] the label used for the submit button
  * @param {string} [param1.explainer="select_tabs_export"] a brief explanation of what the modal is supposed to do
+ * @param {Array<{ fileName: string; tabs: Tab[] }> | null} [param1.tabGroups=null] Source-file groups to display.
+ * @param {string | null} [param1.backButtonLabel=null] Label for the bottom-left back button.
  * @return {Promise<Object>} with these keys
  *  - modalParent: containing the element to append to show the modal,
  *  - saveButton: the submit button on which to add related submit logic,
@@ -2494,6 +2524,8 @@ export async function generateSldsModalWithTabList(
 		title = "export_tabs",
 		saveButtonLabel = "export",
 		explainer = "select_tabs_export",
+		tabGroups = null,
+		backButtonLabel = null,
 	} = {},
 ) {
 	const selectionState = {
@@ -2507,13 +2539,23 @@ export async function generateSldsModalWithTabList(
 		updateSelectAllButtonTextState(selectionState);
 	const [
 		[select_all, unselect_all],
-		{ modalParent, article, saveButton, closeButton, buttonContainer },
+		{
+			modalParent,
+			article,
+			saveButton,
+			closeButton,
+			cancelButton,
+			buttonContainer,
+		},
 		{ checkboxes, table: tabsListTable },
 	] = await Promise.all([
 		getTranslations(["select_all", "unselect_all"]),
 		generateSldsModal({
 			modalTitle: await getTranslations(title),
 			saveButtonLabel: await getTranslations(saveButtonLabel),
+			...(backButtonLabel == null
+				? {}
+				: { cancelButtonLabel: backButtonLabel }),
 			explainer,
 		}),
 		generateTableWithCheckboxes(
@@ -2522,6 +2564,7 @@ export async function generateSldsModalWithTabList(
 				await getTranslations(["", "tab_label", "tab_url", "tab_org"])
 			).map((label) => ({ label })),
 			updateSelectAllButtonText,
+			tabGroups,
 		),
 	]);
 	// counter for how many Tabs are selected
@@ -2578,6 +2621,7 @@ export async function generateSldsModalWithTabList(
 		modalParent,
 		saveButton,
 		closeButton,
+		cancelButton,
 		getSelectedTabs: () =>
 			getSelectedTabsFromModalSelection({
 				tabs,

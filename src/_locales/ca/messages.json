@@ -51,6 +51,10 @@
 		"message": "Disponible",
 		"description": "Capçalera de secció per als elements que es poden afegir"
 	},
+	"back": {
+		"message": "Enrere",
+		"description": "Etiqueta del botó per tornar al pas anterior del modal"
+	},
 	"bold": {
 		"message": "Negreta",
 		"description": "Opció d'estil de lletra per a text en negreta"
@@ -791,9 +795,17 @@
 		"message": "Dues Tab es consideren duplicades si tenen la mateixa URL.",
 		"description": "[importació] descripció del que fa el procés d'importació part 1"
 	},
+	"import_duplicate_files": {
+		"message": "S'han ignorat els fitxers duplicats:",
+		"description": "[importa] avís que es mostra quan els fitxers seleccionats dupliquen fitxers pendents"
+	},
 	"import_invalid_file": {
 		"message": "Tipus de fitxer no vàlid.\nNomés es permeten fitxers JSON.",
 		"description": "[error] el fitxer utilitzat per a la importació no és JSON"
+	},
+	"import_invalid_files": {
+		"message": "Aquests fitxers contenen dades de Tab no vàlides o buides:",
+		"description": "[importa] error que es mostra quan no es pot importar cap fitxer JSON seleccionat"
 	},
 	"import_metadata": {
 		"message": "Importa les metadades de la Tab (\"Compte de Clics\", \"Data de Clic\" etc.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Producte 2",
 		"description": "La pàgina relacionada amb ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Elimina el fitxer",
+		"description": "[importa] etiqueta accessible per eliminar un fitxer pendent"
 	},
 	"remove_tab": {
 		"message": "Eliminar Tab",

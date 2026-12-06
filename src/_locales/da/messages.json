@@ -51,6 +51,10 @@
 		"message": "Tilgængelig",
 		"description": "Sektionsoverskrift for elementer, der kan tilføjes"
 	},
+	"back": {
+		"message": "Tilbage",
+		"description": "Knapetiket til at vende tilbage til forrige modaltrin"
+	},
 	"bold": {
 		"message": "Fed",
 		"description": "Skrifttypemulighed for fed tekst"
@@ -791,9 +795,17 @@
 		"message": "To Tab betragtes som dubletter, hvis de har den samme URL.",
 		"description": "[importer] beskrivelse af, hvad importprocessen gør del 1"
 	},
+	"import_duplicate_files": {
+		"message": "Dublerede filer blev ignoreret:",
+		"description": "[importér] advarsel vist, når valgte filer dublerer ventende filer"
+	},
 	"import_invalid_file": {
 		"message": "Ugyldig filtype.\nKun JSON-filer understøttes.",
 		"description": "[error] filen til import er ikke en JSON-fil"
+	},
+	"import_invalid_files": {
+		"message": "Disse filer indeholder ugyldige eller tomme Tab-data:",
+		"description": "[importér] fejl vist, når en valgt JSON-fil ikke kan importeres"
 	},
 	"import_metadata": {
 		"message": "Importer Tab metadata (\"Klikantal\", \"Klikdato\" osv.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produkt 2",
 		"description": "Siden relateret til ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Fjern fil",
+		"description": "[importér] tilgængelig etiket til fjernelse af en ventende fil"
 	},
 	"remove_tab": {
 		"message": "Fjern Tab",

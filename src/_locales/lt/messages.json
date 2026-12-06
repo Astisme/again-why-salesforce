@@ -51,6 +51,10 @@
 		"message": "Galimi",
 		"description": "Skyriaus antraštė elementams, kuriuos galima pridėti"
 	},
+	"back": {
+		"message": "Atgal",
+		"description": "Mygtuko etiketė, skirta grįžti į ankstesnį modalinio lango žingsnį"
+	},
 	"bold": {
 		"message": "Paryškintas",
 		"description": "Šrifto stiliaus parinktis paryškintam tekstui"
@@ -791,9 +795,17 @@
 		"message": "Du Tab laikomi dublikatais, jei jų URL yra toks pat.",
 		"description": "[importuoti] aprašymas, ką atlieka importavimo procesas, 1 dalis"
 	},
+	"import_duplicate_files": {
+		"message": "Pasikartojantys failai buvo praleisti:",
+		"description": "[importavimas] įspėjimas, rodomas, kai pasirinkti failai dubliuoja laukiančius failus"
+	},
 	"import_invalid_file": {
 		"message": "Neteisingas failo tipas.\nPalaikomi tik JSON failai.",
 		"description": "[klaida] importavimui naudojamas failas nėra JSON"
+	},
+	"import_invalid_files": {
+		"message": "Šiuose failuose yra netinkamų arba tuščių Tab duomenų:",
+		"description": "[importavimas] klaida, rodoma, kai pasirinkto JSON failo negalima importuoti"
 	},
 	"import_metadata": {
 		"message": "Importuoti Tab metaduomenis (\"Paspaudimų Skaičius\", \"Paspaudimo Data\" ir t.t.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produktas 2",
 		"description": "Puslapis, susijęs su ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Pašalinti failą",
+		"description": "[importavimas] prieinama etiketė laukiančiam failui pašalinti"
 	},
 	"remove_tab": {
 		"message": "Pašalinti Tab",

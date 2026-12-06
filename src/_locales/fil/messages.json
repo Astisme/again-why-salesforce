@@ -51,6 +51,10 @@
 		"message": "Magagamit",
 		"description": "Pamagat ng seksyon para sa mga item na maaaring idagdag"
 	},
+	"back": {
+		"message": "Bumalik",
+		"description": "Label ng button para bumalik sa nakaraang modal na hakbang"
+	},
 	"bold": {
 		"message": "Bold",
 		"description": "Pagpipilian ng estilo ng font para sa bold na teksto"
@@ -791,9 +795,17 @@
 		"message": "Itinuturing na mga duplicate ang dalawang tab kung pareho ang kanilang URL.",
 		"description": "[import] paglalarawan ng kung ano ang ginagawa ng proseso ng pag-import bahagi 1"
 	},
+	"import_duplicate_files": {
+		"message": "Binalewala ang mga duplicate na file:",
+		"description": "[i-import] babalang ipinapakita kapag ang mga napiling file ay kapareho ng mga nakabinbing file"
+	},
 	"import_invalid_file": {
 		"message": "Hindi balidong uri ng file.\nTanging mga JSON file ang suportado.",
 		"description": "[error] ang file na ginamit para sa pag-import ay hindi isang JSON"
+	},
+	"import_invalid_files": {
+		"message": "Ang mga file na ito ay naglalaman ng hindi wasto o walang laman na data ng Tab:",
+		"description": "[i-import] error na ipinapakita kapag hindi ma-import ang alinmang napiling JSON file"
 	},
 	"import_metadata": {
 		"message": "I-import ang metadata ng Tab (\"Click Count\", \"Click Date\" atbp.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produkto2",
 		"description": "Ang pahinang may kaugnayan sa ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Alisin ang file",
+		"description": "[i-import] accessible na label para sa pag-alis ng nakabinbing file"
 	},
 	"remove_tab": {
 		"message": "Alisin ang Tab",

@@ -51,6 +51,10 @@
 		"message": "Disponible",
 		"description": "En-tête de section pour les éléments qui peuvent être ajoutés"
 	},
+	"back": {
+		"message": "Retour",
+		"description": "Libellé du bouton pour revenir à l'étape modale précédente"
+	},
 	"bold": {
 		"message": "Gras",
 		"description": "Option de style de police pour le texte en gras"
@@ -791,9 +795,17 @@
 		"message": "Deux Tab sont considérés comme des doublons s'ils ont la même URL.",
 		"description": "[importer] description de ce que fait le processus d'importation partie 1"
 	},
+	"import_duplicate_files": {
+		"message": "Les fichiers en double ont été ignorés :",
+		"description": "[importer] avertissement affiché lorsque les fichiers sélectionnés dupliquent des fichiers en attente"
+	},
 	"import_invalid_file": {
 		"message": "Type de fichier invalide.\nSeuls les fichiers JSON sont supportés.",
 		"description": "[error] Le fichier utilisé pour l'importation n'est pas un JSON."
+	},
+	"import_invalid_files": {
+		"message": "Ces fichiers contiennent des données Tab non valides ou vides :",
+		"description": "[importer] erreur affichée lorsqu'un fichier JSON sélectionné ne peut pas être importé"
 	},
 	"import_metadata": {
 		"message": "Importer les métadonnées Tab (\"Compte de Clics\", \"Date de Clic\" etc.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produit 2",
 		"description": "La page relative à ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Supprimer le fichier",
+		"description": "[importer] libellé accessible pour supprimer un fichier en attente"
 	},
 	"remove_tab": {
 		"message": "Supprimer le Tab",

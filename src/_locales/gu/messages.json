@@ -51,6 +51,10 @@
 		"message": "ઉપલબ્ધ",
 		"description": "ઉપલબ્ધમાં ઉમેરી શકાય તેવી વસ્તુઓ માટે વિભાગ શીર્ષક"
 	},
+	"back": {
+		"message": "પાછા જાઓ",
+		"description": "અગાઉના મોડલ પગલા પર પાછા ફરવા માટેનું બટન લેબલ"
+	},
 	"bold": {
 		"message": "બોલ્ડ",
 		"description": "મોટા ટેક્સ્ટ માટે ફોન્ટ શૈલી વિકલ્પ"
@@ -791,9 +795,17 @@
 		"message": "જો બે Tab નું URL સરખું હોય તો તેને ડુપ્લિકેટ ગણવામાં આવે છે.",
 		"description": "[આયાત] આયાત પ્રક્રિયા શું કરે છે તેનું વર્ણન ભાગ 1"
 	},
+	"import_duplicate_files": {
+		"message": "ડુપ્લિકેટ ફાઇલોને અવગણવામાં આવી:",
+		"description": "[આયાત કરો] પસંદ કરેલી ફાઇલો બાકી રહેલી ફાઇલોની નકલ હોય ત્યારે દેખાતી ચેતવણી"
+	},
 	"import_invalid_file": {
 		"message": "Invalid file type.\nOnly JSON files are supported.",
 		"description": "[error] આયાત માટે ઉપયોગમાં આવેલા ફાઇલ JSON નથી"
+	},
+	"import_invalid_files": {
+		"message": "આ ફાઇલોમાં અમાન્ય અથવા ખાલી Tab ડેટા છે:",
+		"description": "[આયાત કરો] કોઈપણ પસંદ કરેલી JSON ફાઇલ આયાત ન થઈ શકે ત્યારે દેખાતી ભૂલ"
 	},
 	"import_metadata": {
 		"message": "Tab મેટાડેટા આયાત કરો (\"ક્લિક ગણતરી\", \"ક્લિક તારીખ\" વગેરે).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "પ્રોડક્ટ 2",
 		"description": "ObjectManager/Product2/FieldsAndRelationships/view ને સંબંધિત પૃષ્ઠ"
+	},
+	"remove_file": {
+		"message": "ફાઇલ દૂર કરો",
+		"description": "[આયાત કરો] બાકી રહેલી ફાઇલ દૂર કરવા માટે સુલભ લેબલ"
 	},
 	"remove_tab": {
 		"message": "Remove Tab",

@@ -51,6 +51,10 @@
 		"message": "Saadaval",
 		"description": "Jaotise pealkiri elementidele, mida saab lisada"
 	},
+	"back": {
+		"message": "Tagasi",
+		"description": "Nupu silt eelmisse modaalsesse sammu naasmiseks"
+	},
 	"bold": {
 		"message": "Paks",
 		"description": "Fondi stiili valik paksu teksti jaoks"
@@ -791,9 +795,17 @@
 		"message": "Kaks Tab loetakse duplikaatideks, kui neil on sama URL.",
 		"description": "[import] kirjeldus impordiprotsessi tegevusest, osa 1"
 	},
+	"import_duplicate_files": {
+		"message": "Topeltfailid jäeti tähelepanuta:",
+		"description": "[import] hoiatus, mis kuvatakse, kui valitud failid dubleerivad ootel faile"
+	},
 	"import_invalid_file": {
 		"message": "Kehtetu failitüüp.\nToetatud on ainult JSON-failid.",
 		"description": "[viga] importimiseks kasutatud fail ei ole JSON"
+	},
+	"import_invalid_files": {
+		"message": "Need failid sisaldavad vigaseid või tühje Tab-andmeid:",
+		"description": "[import] tõrge, mis kuvatakse, kui valitud JSON-faili ei saa importida"
 	},
 	"import_metadata": {
 		"message": "Impordi Tabi metaandmed (\"Klõpsude arv\", \"Klõpsamise kuupäev\" jne).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Toode 2",
 		"description": "Leht, mis on seotud ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Eemalda fail",
+		"description": "[import] juurdepääsetav silt ootel faili eemaldamiseks"
 	},
 	"remove_tab": {
 		"message": "Eemalda Tab",

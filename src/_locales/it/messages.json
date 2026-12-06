@@ -51,6 +51,10 @@
 		"message": "Disponibile",
 		"description": "Intestazione di sezione per gli elementi che possono essere aggiunti"
 	},
+	"back": {
+		"message": "Indietro",
+		"description": "Etichetta del pulsante per tornare al passaggio modale precedente"
+	},
 	"bold": {
 		"message": "Grassetto",
 		"description": "Opzione di stile del carattere per il testo in grassetto"
@@ -791,9 +795,17 @@
 		"message": "Due Tab sono considerate duplicate se hanno lo stesso URL.",
 		"description": "[importa] descrizione di ciò che fa il processo di importazione parte 1"
 	},
+	"import_duplicate_files": {
+		"message": "I file duplicati sono stati ignorati:",
+		"description": "[importa] avviso mostrato quando i file selezionati duplicano i file in sospeso"
+	},
 	"import_invalid_file": {
 		"message": "Tipo di file non valido.\nSono supportati solo file JSON.",
 		"description": "[error] il file utilizzato per l'importazione non è un JSON"
+	},
+	"import_invalid_files": {
+		"message": "Questi file contengono dati Tab non validi o vuoti:",
+		"description": "[importa] errore mostrato quando non è possibile importare un file JSON selezionato"
 	},
 	"import_metadata": {
 		"message": "Importa metadati Tab (\"Conteggio Clic\", \"Data Clic\", ecc.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Prodotto2",
 		"description": "La pagina relativa a ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Rimuovi file",
+		"description": "[importa] etichetta accessibile per rimuovere un file in sospeso"
 	},
 	"remove_tab": {
 		"message": "Rimuovi Tab",

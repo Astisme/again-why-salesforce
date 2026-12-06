@@ -51,6 +51,10 @@
 		"message": "متاح",
 		"description": "رأس قسم للعناصر التي يمكن إضافتها"
 	},
+	"back": {
+		"message": "رجوع",
+		"description": "تسمية زر للعودة إلى الخطوة السابقة في النافذة المنبثقة"
+	},
 	"bold": {
 		"message": "عريض",
 		"description": "خيار نمط الخط للنص العريض"
@@ -791,9 +795,17 @@
 		"message": "تُعتبر علامتا Tab مكررتين إذا كان لهما نفس عنوان URL.",
 		"description": "[استيراد] وصف لما تقوم به عملية الاستيراد الجزء 1"
 	},
+	"import_duplicate_files": {
+		"message": "تم تجاهل الملفات المكررة:",
+		"description": "[استيراد] تحذير يظهر عندما تكرر الملفات المحددة الملفات المعلقة"
+	},
 	"import_invalid_file": {
 		"message": "نوع الملف غير صالح.\nيدعم فقط ملفات JSON.",
 		"description": "[error] الملف المستخدم للاستيراد ليس JSON"
+	},
+	"import_invalid_files": {
+		"message": "تحتوي هذه الملفات على بيانات Tab غير صالحة أو فارغة:",
+		"description": "[استيراد] خطأ يظهر عندما يتعذر استيراد أي ملف JSON محدد"
 	},
 	"import_metadata": {
 		"message": "استيراد بيانات تعريف Tab (مثل \"عدد النقرات\"، \"تاريخ النقر\" وما إلى ذلك).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "المنتج2",
 		"description": "الصفحة المتعلقة بـ ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "إزالة الملف",
+		"description": "[استيراد] تسمية يسهل الوصول إليها لإزالة ملف معلق"
 	},
 	"remove_tab": {
 		"message": "إزالة الـ Tab",

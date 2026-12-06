@@ -51,6 +51,10 @@
 		"message": "Dostępne",
 		"description": "Nagłówek sekcji dla elementów, które można dodać"
 	},
+	"back": {
+		"message": "Wstecz",
+		"description": "Etykieta przycisku umożliwiająca powrót do poprzedniego kroku modalnego"
+	},
 	"bold": {
 		"message": "Pogrubienie",
 		"description": "Opcja stylu czcionki dla pogrubionego tekstu"
@@ -791,9 +795,17 @@
 		"message": "Dwie karty Tab są uważane za duplikaty, jeśli mają ten sam adres URL.",
 		"description": "[import] opis działania procesu importu, część 1"
 	},
+	"import_duplicate_files": {
+		"message": "Zduplikowane pliki zostały zignorowane:",
+		"description": "[import] ostrzeżenie wyświetlane, gdy wybrane pliki duplikują oczekujące pliki"
+	},
 	"import_invalid_file": {
 		"message": "Nieprawidłowy typ pliku.\nObsługiwane są tylko pliki JSON.",
 		"description": "[błąd] plik użyty do importu nie jest plikiem JSON"
+	},
+	"import_invalid_files": {
+		"message": "Te pliki zawierają nieprawidłowe lub puste dane Tab:",
+		"description": "[import] błąd wyświetlany, gdy wybranego pliku JSON nie można zaimportować"
 	},
 	"import_metadata": {
 		"message": "Importuj metadane Tab (\"Liczba Kliknięć\", \"Data Kliknięcia\" itd.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produkt 2",
 		"description": "Strona powiązana z ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Usuń plik",
+		"description": "[import] dostępna etykieta do usuwania oczekującego pliku"
 	},
 	"remove_tab": {
 		"message": "Usuń Tab",

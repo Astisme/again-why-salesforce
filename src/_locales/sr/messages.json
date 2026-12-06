@@ -51,6 +51,10 @@
 		"message": "Доступно",
 		"description": "Заглавље одељка за ставке које се могу додати"
 	},
+	"back": {
+		"message": "Назад",
+		"description": "Ознака дугмета за повратак на претходни модални корак"
+	},
 	"bold": {
 		"message": "Подебљано",
 		"description": "Опција стила фонта за подебљани текст"
@@ -791,9 +795,17 @@
 		"message": "Два Tab картице се сматрају дупликатима ако имају исти УРЛ.",
 		"description": "[увоз] опис шта ради процес увоза, 1. део"
 	},
+	"import_duplicate_files": {
+		"message": "Дуплиране датотеке су занемарене:",
+		"description": "[увоз] упозорење које се приказује када изабране датотеке дуплирају датотеке на чекању"
+	},
 	"import_invalid_file": {
 		"message": "Nevažeći tip fajla.\nPodržani su samo JSON fajlovi.",
 		"description": "[error] fajl korišćen za uvoz nije JSON"
+	},
+	"import_invalid_files": {
+		"message": "Ове датотеке садрже неважеће или празне Tab податке:",
+		"description": "[увоз] грешка која се приказује када није могуће увести било коју изабрану JSON датотеку"
 	},
 	"import_metadata": {
 		"message": "Увези метаподатке Tab-а (\"Број Кликова\", \"Датум Клика\" итд.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Proizvod 2",
 		"description": "Stranica povezana sa ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Уклони датотеку",
+		"description": "[увоз] приступачна ознака за уклањање датотеке на чекању"
 	},
 	"remove_tab": {
 		"message": "Ukloni Tab",

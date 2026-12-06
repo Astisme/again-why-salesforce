@@ -51,6 +51,10 @@
 		"message": "Disponível",
 		"description": "Cabeçalho de secção para itens que podem ser adicionados"
 	},
+	"back": {
+		"message": "Voltar",
+		"description": "Etiqueta do botão para regressar ao passo modal anterior"
+	},
 	"bold": {
 		"message": "Negrito",
 		"description": "Opção de estilo de fonte para texto em negrito"
@@ -791,9 +795,17 @@
 		"message": "Dois Tab são considerados duplicados se tiverem o mesmo URL.",
 		"description": "[importar] descrição do que o processo de importação faz, parte 1"
 	},
+	"import_duplicate_files": {
+		"message": "Os ficheiros duplicados foram ignorados:",
+		"description": "[importar] aviso apresentado quando os ficheiros selecionados duplicam ficheiros pendentes"
+	},
 	"import_invalid_file": {
 		"message": "Tipo de ficheiro inválido.\nSão suportados apenas ficheiros JSON.",
 		"description": "[erro] o ficheiro usado para importação não é um JSON"
+	},
+	"import_invalid_files": {
+		"message": "Estes ficheiros contêm dados de Tab inválidos ou vazios:",
+		"description": "[importar] erro apresentado quando não é possível importar qualquer ficheiro JSON selecionado"
 	},
 	"import_metadata": {
 		"message": "Importar metadados do Tab (\"Contagem de Cliques\", \"Data do Clique\" etc.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Produto 2",
 		"description": "Página relacionada com ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Remover ficheiro",
+		"description": "[importar] etiqueta acessível para remover um ficheiro pendente"
 	},
 	"remove_tab": {
 		"message": "Remover Tab",

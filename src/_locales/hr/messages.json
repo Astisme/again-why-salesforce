@@ -51,6 +51,10 @@
 		"message": "Dostupno",
 		"description": "Naslov odjeljka za stavke koje se mogu dodati"
 	},
+	"back": {
+		"message": "Natrag",
+		"description": "Oznaka gumba za povratak na prethodni modalni korak"
+	},
 	"bold": {
 		"message": "Podebljano",
 		"description": "Opcija stila fonta za podebljani tekst"
@@ -791,9 +795,17 @@
 		"message": "Dva Tab se smatraju duplikatima ako imaju isti URL.",
 		"description": "[uvoz] opis onoga što proces uvoza radi, 1. dio"
 	},
+	"import_duplicate_files": {
+		"message": "Duplicirane datoteke su zanemarene:",
+		"description": "[uvoz] upozorenje koje se prikazuje kada odabrane datoteke dupliciraju datoteke na čekanju"
+	},
 	"import_invalid_file": {
 		"message": "Nevažeći tip datoteke.\nPodržani su samo JSON datoteke.",
 		"description": "[error] datoteka korištena za uvoz nije JSON"
+	},
+	"import_invalid_files": {
+		"message": "Ove datoteke sadrže nevažeće ili prazne Tab podatke:",
+		"description": "[uvoz] pogreška koja se prikazuje kada se bilo koja odabrana JSON datoteka ne može uvesti"
 	},
 	"import_metadata": {
 		"message": "Uvezi Tab metapodatke (\"Broj Klikova\", \"Datum Klika\" itd.).",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "Proizvod 2",
 		"description": "Stranica koja se odnosi na ObjectManager/Product2/FieldsAndRelationships/view"
+	},
+	"remove_file": {
+		"message": "Ukloni datoteku",
+		"description": "[uvoz] pristupačna oznaka za uklanjanje datoteke na čekanju"
 	},
 	"remove_tab": {
 		"message": "Ukloni Tab",

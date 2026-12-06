@@ -51,6 +51,10 @@
 		"message": "उपलब्ध",
 		"description": "ऐसे आइटम्स के लिए अनुभाग शीर्षक जिन्हें जोड़ा जा सकता है"
 	},
+	"back": {
+		"message": "वापस",
+		"description": "पिछले मोडल चरण पर लौटने के लिए बटन लेबल"
+	},
 	"bold": {
 		"message": "बोल्ड",
 		"description": "बोल्ड टेक्स्ट के लिए फ़ॉन्ट शैली विकल्प"
@@ -791,9 +795,17 @@
 		"message": "दो Tab को डुप्लीकेट माना जाता है यदि उनका URL समान हो।",
 		"description": "[आयात] आयात प्रक्रिया क्या करती है इसका विवरण भाग 1"
 	},
+	"import_duplicate_files": {
+		"message": "डुप्लिकेट फ़ाइलों को अनदेखा किया गया:",
+		"description": "[आयात करें] चेतावनी जो तब दिखती है जब चुनी गई फ़ाइलें लंबित फ़ाइलों से मेल खाती हैं"
+	},
 	"import_invalid_file": {
 		"message": "अमान्य फाइल प्रकार।\nकेवल JSON फाइलें समर्थित हैं।",
 		"description": "[error] आयात के लिए उपयोग की गई फाइल JSON नहीं है।"
+	},
+	"import_invalid_files": {
+		"message": "इन फ़ाइलों में अमान्य या खाली Tab डेटा है:",
+		"description": "[आयात करें] त्रुटि जो तब दिखती है जब कोई चुनी गई JSON फ़ाइल आयात नहीं की जा सकती"
 	},
 	"import_metadata": {
 		"message": "Tab मेटाडेटा आयात करें (\"क्लिक गणना\", \"क्लिक तारीख\" आदि)।",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "उत्पाद 2",
 		"description": "ObjectManager/Product2/FieldsAndRelationships/view से संबंधित पृष्ठ"
+	},
+	"remove_file": {
+		"message": "फ़ाइल हटाएं",
+		"description": "[आयात करें] लंबित फ़ाइल हटाने के लिए सुलभ लेबल"
 	},
 	"remove_tab": {
 		"message": "Tab हटाएं",

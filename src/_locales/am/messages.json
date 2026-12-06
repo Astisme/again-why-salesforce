@@ -51,6 +51,10 @@
 		"message": "ይገኛል",
 		"description": "ሊታካል የሚችሉ ንጥሎች የክፍል ርዕሰ መልዕክት"
 	},
+	"back": {
+		"message": "ተመለስ",
+		"description": "ወደ ቀዳሚው የሞዳል ደረጃ ለመመለስ የአዝራር መለያ"
+	},
 	"bold": {
 		"message": "ብልጥግና",
 		"description": "ብልጥግና ጽሑፍ የፊደል አወታት አማራጭ"
@@ -791,9 +795,17 @@
 		"message": "ሁለት Tabዎች አንድ አይነት ዩአርኤል ካላቸው እንደ ቅጂ ይቆጠራሉ።",
 		"description": "[ማስመጣት] የማስመጣት ሂደቱ ምን እንደሚሰራ የሚገልጽ መግለጫ ክፍል 1"
 	},
+	"import_duplicate_files": {
+		"message": "የተባዙ ፋይሎች ተዘልለዋል፦",
+		"description": "[ማስመጣት] የተመረጡ ፋይሎች በመጠባበቅ ላይ ያሉ ፋይሎችን ሲያባዙ የሚታይ ማስጠንቀቂያ"
+	},
 	"import_invalid_file": {
 		"message": "ልክ ያልሆነ የፋይል አይነት።\nየJSON ፋይሎች ብቻ ነው የሚደገፉት።",
 		"description": "[ስህተት] ለማስመጣት ያገለገለው ፋይል JSON አይደለም"
+	},
+	"import_invalid_files": {
+		"message": "እነዚህ ፋይሎች ልክ ያልሆነ ወይም ባዶ የTab ውሂብ ይዘዋል፦",
+		"description": "[ማስመጣት] ማንኛውም የተመረጠ የJSON ፋይል ማስመጣት ሳይቻል ሲቀር የሚታይ ስህተት"
 	},
 	"import_metadata": {
 		"message": "የ Tab ሜታዳታ አስመጣ (\"የመጫን ብዛት\"፣ \"የመጫን ቀን\" ወዘተ)።",
@@ -1078,6 +1090,10 @@
 	"product2": {
 		"message": "ምርት2",
 		"description": "ከ ObjectManager/Product2/FieldsAndRelationships/view ጋር የተያያዘ ገጽ"
+	},
+	"remove_file": {
+		"message": "ፋይል አስወግድ",
+		"description": "[ማስመጣት] በመጠባበቅ ላይ ያለ ፋይል ለማስወገድ ተደራሽ መለያ"
 	},
 	"remove_tab": {
 		"message": "Tab አስወግድ",
