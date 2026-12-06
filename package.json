@@ -40,7 +40,7 @@
 		"@types/bun": "latest",
 		"@typescript-eslint/parser": "latest",
 		"eslint": "^9.39.5",
-		"eslint-plugin-jsdoc": "^61.7.1",
+		"eslint-plugin-jsdoc": "^65.6.3",
 		"esbuild": "^0.25.0",
 		"happy-dom": "^18.0.1",
 		"prettier": "^3.6.2",
