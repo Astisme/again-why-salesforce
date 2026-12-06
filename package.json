@@ -39,7 +39,7 @@
 	"devDependencies": {
 		"@types/bun": "latest",
 		"@typescript-eslint/parser": "latest",
-		"eslint": "^9.39.5",
+		"eslint": "^10.16.0",
 		"eslint-plugin-jsdoc": "^61.7.1",
 		"esbuild": "^0.25.0",
 		"happy-dom": "^18.0.1",
