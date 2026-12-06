@@ -44,6 +44,6 @@
 		"esbuild": "^0.25.0",
 		"happy-dom": "^18.0.1",
 		"prettier": "^3.6.2",
-		"puppeteer": "^24.17.0"
+		"puppeteer": "^26.0.0"
 	}
 }
