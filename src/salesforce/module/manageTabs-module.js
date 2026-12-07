@@ -463,7 +463,7 @@ async function addTr(tabAppendElement = null) {
 	const index = managedLoggers.length;
 	managedLoggers.push(logger);
 	attachOrgAutocomplete(logger.org, () =>
-		getSavedOrgSuggestions(allTabsForSuggestions, Tab),
+		getSavedOrgSuggestions(allTabsForSuggestions ?? [], Tab),
 	);
 	for (const el of [
 		{ element: logger.label, type: "label", index },

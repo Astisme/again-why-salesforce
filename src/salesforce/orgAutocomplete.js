@@ -85,7 +85,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			list.appendChild(option);
 		}
 		const modal = input.closest("section") || input.closest('[role="dialog"]');
-		list.style.maxWidth = modal ? "75%" : "75vw";
+		list.style.maxWidth = modal ? `${modal.getBoundingClientRect().width * 0.75}px` : "75vw";
 		list.style.display = "block";
 		open = true;
 	};
