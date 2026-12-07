@@ -70,6 +70,10 @@ jobs:
               continue-on-error: true
               run: bun run test > test-error.log 2>&1
 
+            - name: Run autocomplete integration tests in isolation
+              continue-on-error: true
+              run: bun test tests/unit/content/openOtherOrg.test.ts tests/unit/content/orgAutocomplete.test.ts
+
             - name: Print test group diagnostics
               if: always()
               run: |
