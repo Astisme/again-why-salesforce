@@ -70,6 +70,10 @@ jobs:
               continue-on-error: true
               run: bun run test > test-error.log 2>&1
 
+            - name: Print failed test names
+              if: always()
+              run: grep -n -B 10 -A 30 -F '(fail)' test-error.log || true
+
             - name: Comment on PR if any test fails
               uses: actions/github-script@v7
               with:
