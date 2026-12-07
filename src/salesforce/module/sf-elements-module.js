@@ -143,9 +143,8 @@ export function createSfElementsModule({
 		if (modalHanger != null) {
 			return modalHanger;
 		}
-		modalHanger = documentRef.querySelector(
-			"div.DESKTOP.uiContainerManager",
-		);
+		modalHanger =
+			documentRef.querySelector?.("div.DESKTOP.uiContainerManager") ?? null;
 		return modalHanger;
 	}
 
