@@ -98,6 +98,22 @@ module.exports = async function commentOnPr({
 		return;
 	}
 
+	// Keep PR comments below GitHub's 65,536-character limit.
+	// Preserve both the beginning (command/context) and the end (final failures).
+	const MAX_COMMENT_BODY_CHARS = 60_000;
+	const COMMENT_HEADER = `<!-- pr-tests-comment -->\n<!-- pr-tests-title:${slugify(title)} -->\n## ${title}:\n\\`\\`\\`\n`;
+	const COMMENT_FOOTER = "\\n\\`\\`\\`";
+	const availableLogChars = MAX_COMMENT_BODY_CHARS - COMMENT_HEADER.length - COMMENT_FOOTER.length;
+	if (clean.length > availableLogChars) {
+		const omittedChars = clean.length - availableLogChars;
+		const marker = `\\n... [${omittedChars.toLocaleString()} characters omitted] ...\\n`;
+		const retainedChars = availableLogChars - marker.length;
+		const headChars = Math.floor(retainedChars * 0.25);
+		const tailChars = retainedChars - headChars;
+		clean = `${clean.slice(0, headChars)}${marker}${clean.slice(-tailChars)}`;
+		core.warning(`PR comment output truncated by ${omittedChars} characters.`);
+	}
+
 	// post the comment
 	await github.rest.issues.createComment({
 		owner: context.repo.owner,
