@@ -37,7 +37,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const doc = input.ownerDocument;
 	const wrapper = input.parentElement;
 	if (!doc || !wrapper) return;
-	const wrapperPosition = doc.defaultView?.getComputedStyle(wrapper)?.position;
+	const wrapperPosition = doc.defaultView?.getComputedStyle?.(wrapper)?.position;
 	if (!wrapperPosition || wrapperPosition === "static") {
 		wrapper.style.position = "relative";
 	}
