@@ -73,8 +73,8 @@ jobs:
             - name: Print failed test diagnostics
               if: always()
               run: |
-                  if grep -qE '\\b[1-9][0-9]* fail\\b' test-error.log; then
-                      grep -n -B 8 -A 20 -Ei '^\\(fail\\)|^✗|^not ok|AssertionError|error: expect|failed:' test-error.log | tail -n 260 || true
+                  if grep -q '1 fail' test-error.log; then
+                      grep -n -B 8 -A 20 -Ei 'fail|AssertionError|error: expect|not ok|^✗' test-error.log | tail -n 260 || true
                   fi
 
             - name: Comment on PR if any test fails
