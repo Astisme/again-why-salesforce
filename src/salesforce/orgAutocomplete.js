@@ -37,7 +37,9 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const doc = input.ownerDocument;
 	const wrapper = input.parentElement;
 	if (!doc || !wrapper) return;
-	if (getComputedStyle(wrapper).position === "static") wrapper.style.position = "relative";
+	if (doc.defaultView?.getComputedStyle(wrapper).position !== "absolute") {
+		wrapper.style.position = "relative";
+	}
 
 	const list = doc.createElement("div");
 	list.className = "awsf-org-autocomplete";
