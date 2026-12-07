@@ -70,14 +70,6 @@ jobs:
               continue-on-error: true
               run: bun run test > test-error.log 2>&1
 
-            - name: Print failed test diagnostics
-              if: always()
-              run: |
-                  if grep -q '1 fail' test-error.log; then
-                      grep -n -B 10 -A 30 -F '(fail)' test-error.log || true
-                      grep -n -B 5 -A 20 -E '^[[:space:]]*error:|^not ok' test-error.log | tail -n 180 || true
-                  fi
-
             - name: Comment on PR if any test fails
               uses: actions/github-script@v7
               with:
