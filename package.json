@@ -4,7 +4,7 @@
 		"#test": "./tests/test-helpers.ts"
 	},
 	"scripts": {
-		"test": "bun test --parallel --coverage tests",
+		"test": "bun test --coverage tests",
 		"test-this": "bun test --parallel --coverage",
 		"test-unit": "bun test --parallel --coverage tests/unit",
 		"test-int": "bun test --parallel --coverage tests/integration",
