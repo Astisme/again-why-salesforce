@@ -70,21 +70,6 @@ jobs:
               continue-on-error: true
               run: bun run test > test-error.log 2>&1
 
-            - name: Run autocomplete integration tests in isolation
-              continue-on-error: true
-              run: bun test tests/unit/content/openOtherOrg.test.ts tests/unit/content/orgAutocomplete.test.ts
-
-            - name: Print test group diagnostics
-              if: always()
-              run: |
-                  awk '
-                    /^::group::tests\// { group = $0; passes = 0; failures = 0; errors = 0 }
-                    /\(pass\)/ { passes++ }
-                    /\(fail\)/ { failures++ }
-                    /error:/ { errors++ }
-                    /^::endgroup::/ { print group, "passes=" passes, "failures=" failures, "errors=" errors }
-                  ' test-error.log
-
             - name: Comment on PR if any test fails
               uses: actions/github-script@v7
               with:
