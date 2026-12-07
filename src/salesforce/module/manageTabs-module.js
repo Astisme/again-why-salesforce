@@ -95,6 +95,7 @@ const actionButtons = [];
 let closeButton = null;
 let manage_InvalidateSort = false;
 let wasSomethingUpdated = false;
+let allTabsForSuggestions = null;
 
 /**
  * Updates all the indexes on every tr after index fromIndex
@@ -461,6 +462,9 @@ async function addTr(tabAppendElement = null) {
 	// update loggers
 	const index = managedLoggers.length;
 	managedLoggers.push(logger);
+	attachOrgAutocomplete(logger.org, () =>
+		getSavedOrgSuggestions(allTabsForSuggestions, Tab),
+	);
 	for (const el of [
 		{ element: logger.label, type: "label", index },
 		{ element: logger.url, type: "url", index },
@@ -861,6 +865,7 @@ export async function createManageTabsModal() {
 	}
 	await generateStyleFromSettings({ surface: "manage-tabs" });
 	const allTabs = await ensureAllTabsAvailability({ reset: true });
+	allTabsForSuggestions = allTabs;
 	const {
 		modalParent,
 		closeButton: modalCloseBtn,
@@ -1064,6 +1069,7 @@ export function createManageTabsModule(overrides = {}) {
 	closeButton = null;
 	manage_InvalidateSort = false;
 	wasSomethingUpdated = false;
+	allTabsForSuggestions = null;
 
 	return {
 		__getState: () => ({
