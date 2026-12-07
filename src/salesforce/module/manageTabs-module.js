@@ -1,4 +1,6 @@
 "use strict";
+
+import { attachOrgAutocomplete, getSavedOrgSuggestions } from "../orgAutocomplete.js";
 import {
 	CXM_PIN_TAB as _CXM_PIN_TAB,
 	CXM_REMOVE_TAB as _CXM_REMOVE_TAB,
@@ -882,6 +884,11 @@ export async function createManageTabsModal() {
 		".hide_other_org_tabs",
 	);
 	getModalHanger().appendChild(modalParent);
+	for (const logger of loggers) {
+		attachOrgAutocomplete(logger.org, () =>
+			getSavedOrgSuggestions(allTabs, Tab),
+		);
+	}
 	updateModalBodyOverflow(modalParent.querySelector("article"));
 	// Setup drag functionality for the manage tabs table
 	setupDragForTable(reorderTabsTable);

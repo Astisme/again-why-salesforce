@@ -1,5 +1,7 @@
 "use strict";
 
+import { attachOrgAutocomplete, getSavedOrgSuggestions } from "../orgAutocomplete.js";
+
 /**
  * Tests an org target against validation regex without leaking regex cursor state.
  *
@@ -166,6 +168,9 @@ export function createOpenOtherOrgModule({
 			org,
 		});
 		getModalHanger?.()?.appendChild(modalParent);
+		attachOrgAutocomplete(inputContainer, () =>
+			getSavedOrgSuggestions(allTabs, tabRef, org),
+		);
 		let lastInput = "";
 		inputContainer.addEventListener("input", (e) => {
 			const target = e.target;
