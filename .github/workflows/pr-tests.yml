@@ -74,7 +74,7 @@ jobs:
               if: always()
               run: |
                   if grep -q '1 fail' test-error.log; then
-                      grep -n -B 5 -A 15 -Ei 'error:|fail|AssertionError|not ok|^✗' test-error.log | head -n 400 || true
+                      grep -n -B 100 -A 12 '1 tests failed' test-error.log || true
                   fi
 
             - name: Comment on PR if any test fails
