@@ -104,7 +104,8 @@ module.exports = async function commentOnPr({
 	const codeFence = String.fromCharCode(96).repeat(3);
 	const commentHeader = `${COMMENT_MARKER}\n<!-- pr-tests-title:${slugify(title)} -->\n## ${title}:\n${codeFence}\n`;
 	const commentFooter = `\n${codeFence}`;
-	const availableLogChars = MAX_COMMENT_BODY_CHARS - commentHeader.length - commentFooter.length;
+	const availableLogChars =
+		MAX_COMMENT_BODY_CHARS - commentHeader.length - commentFooter.length;
 	if (clean.length > availableLogChars) {
 		const omittedChars = clean.length - availableLogChars;
 		const marker = `\n... [${omittedChars.toLocaleString()} characters omitted] ...\n`;
@@ -112,7 +113,9 @@ module.exports = async function commentOnPr({
 		const headChars = Math.floor(retainedChars * 0.25);
 		const tailChars = retainedChars - headChars;
 		clean = `${clean.slice(0, headChars)}${marker}${clean.slice(-tailChars)}`;
-		core.warning(`PR comment output truncated by ${omittedChars} characters.`);
+		core.warning(
+			`PR comment output truncated by ${omittedChars} characters.`,
+		);
 	}
 	// post the comment
 	await github.rest.issues.createComment({

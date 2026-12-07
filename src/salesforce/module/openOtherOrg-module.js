@@ -1,6 +1,9 @@
 "use strict";
 
-import { attachOrgAutocomplete, getSavedOrgSuggestions } from "../orgAutocomplete.js";
+import {
+	attachOrgAutocomplete,
+	getSavedOrgSuggestions,
+} from "../orgAutocomplete.js";
 
 /**
  * Tests an org target against validation regex without leaking regex cursor state.

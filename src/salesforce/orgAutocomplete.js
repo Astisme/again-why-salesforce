@@ -33,11 +33,13 @@ export function getSavedOrgSuggestions(tabs = [], TabRef, excludedOrg = null) {
  * @return {void}
  */
 export function attachOrgAutocomplete(input, getSuggestions) {
-	if (!input?.addEventListener || typeof getSuggestions !== "function") return;
+	if (!input?.addEventListener || typeof getSuggestions !== "function")
+		return;
 	const doc = input.ownerDocument;
 	const wrapper = input.parentElement;
 	if (!doc || !wrapper) return;
-	const wrapperPosition = doc.defaultView?.getComputedStyle?.(wrapper)?.position;
+	const wrapperPosition =
+		doc.defaultView?.getComputedStyle?.(wrapper)?.position;
 	if (!wrapperPosition || wrapperPosition === "static") {
 		wrapper.style.position = "relative";
 	}
@@ -45,7 +47,8 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const list = doc.createElement("div");
 	list.className = "awsf-org-autocomplete";
 	list.setAttribute("role", "listbox");
-	list.style.cssText = "position:absolute;z-index:10000;left:0;top:100%;display:none;overflow-y:auto;max-height:7.4rem;min-width:max-content;max-width:75%;background:var(--lwc-colorBackgroundAlt,rgb(255,255,255));border:1px solid #c9c9c9;border-radius:.25rem;box-shadow:0 2px 4px rgba(0,0,0,.2);";
+	list.style.cssText =
+		"position:absolute;z-index:10000;left:0;top:100%;display:none;overflow-y:auto;max-height:7.4rem;min-width:max-content;max-width:75%;background:var(--lwc-colorBackgroundAlt,rgb(255,255,255));border:1px solid #c9c9c9;border-radius:.25rem;box-shadow:0 2px 4px rgba(0,0,0,.2);";
 	wrapper.appendChild(list);
 
 	let values = [];
@@ -60,7 +63,9 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	};
 	const render = () => {
 		const query = input.value.toLocaleLowerCase();
-		const matches = values.filter((value) => value.toLocaleLowerCase().includes(query));
+		const matches = values.filter((value) =>
+			value.toLocaleLowerCase().includes(query),
+		);
 		list.replaceChildren();
 		if (!matches.length) {
 			close();
@@ -73,12 +78,19 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			option.title = value;
 			option.setAttribute("role", "option");
 			option.setAttribute("aria-selected", String(index === activeIndex));
-			option.style.cssText = "display:block;width:100%;padding:.4rem .65rem;border:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:" + (index === activeIndex ? "var(--lwc-colorBackgroundRowHover,#eef4ff)" : "transparent") + ";cursor:pointer;";
+			option.style.cssText =
+				"display:block;width:100%;padding:.4rem .65rem;border:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:" +
+				(index === activeIndex
+					? "var(--lwc-colorBackgroundRowHover,#eef4ff)"
+					: "transparent") +
+				";cursor:pointer;";
 			option.addEventListener("mouseenter", () => {
 				activeIndex = index;
 				render();
 			});
-			option.addEventListener("mousedown", (event) => event.preventDefault());
+			option.addEventListener("mousedown", (event) =>
+				event.preventDefault(),
+			);
 			option.addEventListener("click", () => {
 				input.value = value;
 				input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -87,8 +99,11 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			});
 			list.appendChild(option);
 		}
-		const modal = input.closest("section") || input.closest('[role="dialog"]');
-		list.style.maxWidth = modal ? `${modal.getBoundingClientRect().width * 0.75}px` : "75vw";
+		const modal =
+			input.closest("section") || input.closest('[role="dialog"]');
+		list.style.maxWidth = modal
+			? `${modal.getBoundingClientRect().width * 0.75}px`
+			: "75vw";
 		list.style.display = "block";
 		open = true;
 	};
@@ -110,7 +125,8 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			close();
 			return;
 		}
-		if (!open || !["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
+		if (!open || !["ArrowDown", "ArrowUp", "Enter"].includes(event.key))
+			return;
 		const options = Array.from(list.querySelectorAll('[role="option"]'));
 		if (event.key === "Enter") {
 			if (activeIndex >= 0) {
@@ -120,7 +136,11 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			return;
 		}
 		event.preventDefault();
-		activeIndex = (activeIndex + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
+		activeIndex =
+			(activeIndex +
+				(event.key === "ArrowDown" ? 1 : -1) +
+				options.length) %
+			options.length;
 		render();
 		list.children[activeIndex]?.scrollIntoView?.({ block: "nearest" });
 	});

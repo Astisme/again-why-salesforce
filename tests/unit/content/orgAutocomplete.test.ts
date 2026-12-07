@@ -4,7 +4,10 @@ import { getSavedOrgSuggestions } from "../../../src/salesforce/orgAutocomplete.
 
 const tabRef = {
 	extractOrgName(value: string) {
-		const match = /^(?:https?:\/\/)?([a-z0-9-]+)(?:\.lightning\.force\.com)?(?:\/|$)/i.exec(value);
+		const match =
+			/^(?:https?:\/\/)?([a-z0-9-]+)(?:\.lightning\.force\.com)?(?:\/|$)/i.exec(
+				value,
+			);
 		if (match == null) throw new Error("invalid organization");
 		return match[1];
 	},
@@ -17,7 +20,11 @@ test("saved organization suggestions are unique and preserve first-seen order", 
 		{ org: "acme", url: "three" },
 		{ url: "https://third.lightning.force.com/lightning/page" },
 	];
-	assertEquals(getSavedOrgSuggestions(tabs, tabRef), ["acme", "other", "third"]);
+	assertEquals(getSavedOrgSuggestions(tabs, tabRef), [
+		"acme",
+		"other",
+		"third",
+	]);
 });
 
 test("saved organization suggestions can exclude the current organization", () => {
@@ -26,5 +33,11 @@ test("saved organization suggestions can exclude the current organization", () =
 });
 
 test("tabs without a usable organization are ignored", () => {
-	assertEquals(getSavedOrgSuggestions([{ org: "" }, { url: "not a valid url" }], tabRef), []);
+	assertEquals(
+		getSavedOrgSuggestions(
+			[{ org: "" }, { url: "not a valid url" }],
+			tabRef,
+		),
+		[],
+	);
 });

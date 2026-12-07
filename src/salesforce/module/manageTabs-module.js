@@ -1,6 +1,9 @@
 "use strict";
 
-import { attachOrgAutocomplete, getSavedOrgSuggestions } from "../orgAutocomplete.js";
+import {
+	attachOrgAutocomplete,
+	getSavedOrgSuggestions,
+} from "../orgAutocomplete.js";
 import {
 	CXM_PIN_TAB as _CXM_PIN_TAB,
 	CXM_REMOVE_TAB as _CXM_REMOVE_TAB,
