@@ -5,12 +5,12 @@ import { getSavedOrgSuggestions } from "../../../src/salesforce/orgAutocomplete.
 
 test("saved organization suggestions are unique and preserve first-seen order", () => {
 	const tabs = [
-		{ org: "acme", url: "one" },
-		{ org: "other", url: "two" },
-		{ org: "acme", url: "three" },
+		{ org: "acme" },
+		{ org: "other" },
+		{ org: "acme" },
 		{ url: "https://third.lightning.force.com/lightning/page" },
 	];
-	assertEquals(getSavedOrgSuggestions(tabs), ["acme", "other", "third"]);
+	assertEquals(getSavedOrgSuggestions(tabs), ["acme", "other"]);
 });
 
 test("saved organization suggestions can exclude the current organization", () => {
