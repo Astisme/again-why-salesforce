@@ -84,6 +84,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const list = doc.createElement("div");
 	list.className = "awsf-org-autocomplete";
 	list.setAttribute("role", "listbox");
+	list.hidden = true;
 	wrapper.appendChild(list);
 
 	let values = [];
