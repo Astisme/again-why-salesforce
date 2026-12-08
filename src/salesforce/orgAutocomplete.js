@@ -1,28 +1,61 @@
 "use strict";
 
+import { injectStyle } from "../core/functions.js";
+import Tab from "../core/tab.js";
+
+const AUTOCOMPLETE_STYLE_ID = "awsf-org-autocomplete-style";
+
 /**
  * Derives unique saved organizations in their first-seen order.
  * @param {Array<{ org?: string; url?: string }>} tabs Saved tabs.
- * @param {{ extractOrgName: (value: string) => string }} TabRef Tab helper.
  * @param {string|null} [excludedOrg=null] Organization to exclude.
  * @return {string[]} Unique organization names.
  */
-export function getSavedOrgSuggestions(tabs = [], TabRef, excludedOrg = null) {
-	const seen = new Set();
-	const suggestions = [];
+export function getSavedOrgSuggestions(tabs = [], excludedOrg = null) {
+	const suggestions = new Set();
 	for (const tab of tabs) {
-		const source = tab?.org || tab?.url;
-		if (!source) continue;
-		try {
-			const org = TabRef.extractOrgName(source);
-			if (!org || org === excludedOrg || seen.has(org)) continue;
-			seen.add(org);
-			suggestions.push(org);
-		} catch {
-			// Ignore malformed saved-tab URLs.
-		}
+		const source = tab?.org ?? tab?.url;
+		if (source == null || source === "") continue;
+		const org = Tab.extractOrgName(source);
+		if (org && org !== excludedOrg) suggestions.add(org);
 	}
-	return suggestions;
+	return [...suggestions];
+}
+
+/**
+ * Creates one autocomplete option.
+ *
+ * @param {Document} doc Owner document.
+ * @param {string} value Organization name.
+ * @param {number} index Option index.
+ * @param {number} activeIndex Currently active option.
+ * @param {(index: number) => void} onHover Hover callback.
+ * @param {(value: string) => void} onSelect Selection callback.
+ * @return {HTMLButtonElement} Option element.
+ */
+function createAutocompleteOption(
+	doc,
+	value,
+	index,
+	activeIndex,
+	onHover,
+	onSelect,
+) {
+	const option = doc.createElement("button");
+	option.type = "button";
+	option.className = "awsf-org-autocomplete__option";
+	option.textContent = value;
+	option.title = value;
+	option.setAttribute("role", "option");
+	option.setAttribute("aria-selected", String(index === activeIndex));
+	option.classList.toggle(
+		"awsf-org-autocomplete__option--active",
+		index === activeIndex,
+	);
+	option.addEventListener("mouseenter", () => onHover(index));
+	option.addEventListener("mousedown", (event) => event.preventDefault());
+	option.addEventListener("click", () => onSelect(value));
+	return option;
 }
 
 /**
@@ -38,8 +71,12 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const doc = input.ownerDocument;
 	const wrapper = input.parentElement;
 	if (!doc || !wrapper) return;
-	const wrapperPosition =
-		doc.defaultView?.getComputedStyle?.(wrapper)?.position;
+
+	injectStyle(AUTOCOMPLETE_STYLE_ID, {
+		link: chrome.runtime.getURL("src/salesforce/css/orgAutocomplete.css"),
+	});
+
+	const wrapperPosition = doc.defaultView?.getComputedStyle?.(wrapper)?.position;
 	if (!wrapperPosition || wrapperPosition === "static") {
 		wrapper.style.position = "relative";
 	}
@@ -47,8 +84,6 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const list = doc.createElement("div");
 	list.className = "awsf-org-autocomplete";
 	list.setAttribute("role", "listbox");
-	list.style.cssText =
-		"position:absolute;z-index:10000;left:0;top:100%;display:none;overflow-y:auto;max-height:7.4rem;min-width:max-content;max-width:75%;background:var(--lwc-colorBackgroundAlt,rgb(255,255,255));border:1px solid #c9c9c9;border-radius:.25rem;box-shadow:0 2px 4px rgba(0,0,0,.2);";
 	wrapper.appendChild(list);
 
 	let values = [];
@@ -58,8 +93,14 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const close = () => {
 		open = false;
 		activeIndex = -1;
-		list.style.display = "none";
+		list.hidden = true;
 		list.replaceChildren();
+	};
+	const select = (value) => {
+		input.value = value;
+		input.dispatchEvent(new Event("input", { bubbles: true }));
+		close();
+		input.focus();
 	};
 	const render = () => {
 		const query = input.value.toLocaleLowerCase();
@@ -72,39 +113,25 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			return;
 		}
 		for (const [index, value] of matches.entries()) {
-			const option = doc.createElement("button");
-			option.type = "button";
-			option.textContent = value;
-			option.title = value;
-			option.setAttribute("role", "option");
-			option.setAttribute("aria-selected", String(index === activeIndex));
-			option.style.cssText =
-				"display:block;width:100%;padding:.4rem .65rem;border:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:" +
-				(index === activeIndex
-					? "var(--lwc-colorBackgroundRowHover,#eef4ff)"
-					: "transparent") +
-				";cursor:pointer;";
-			option.addEventListener("mouseenter", () => {
-				activeIndex = index;
-				render();
-			});
-			option.addEventListener("mousedown", (event) =>
-				event.preventDefault(),
+			list.appendChild(
+				createAutocompleteOption(
+					doc,
+					value,
+					index,
+					activeIndex,
+					(nextIndex) => {
+						activeIndex = nextIndex;
+						render();
+					},
+					select,
+				),
 			);
-			option.addEventListener("click", () => {
-				input.value = value;
-				input.dispatchEvent(new Event("input", { bubbles: true }));
-				close();
-				input.focus();
-			});
-			list.appendChild(option);
 		}
-		const modal =
-			input.closest("section") || input.closest('[role="dialog"]');
+		const modal = input.closest("section") || input.closest('[role="dialog"]');
 		list.style.maxWidth = modal
 			? `${modal.getBoundingClientRect().width * 0.75}px`
 			: "75vw";
-		list.style.display = "block";
+		list.hidden = false;
 		open = true;
 	};
 	const refresh = () => {
@@ -112,6 +139,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		activeIndex = -1;
 		render();
 	};
+
 	input.addEventListener("focus", refresh);
 	input.addEventListener("input", () => {
 		if (open) {
@@ -120,8 +148,8 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		}
 	});
 	input.addEventListener("keydown", (event) => {
-		if (event.key === "Escape" && open) {
-			event.preventDefault();
+		if (event.key === "Escape") {
+			if (open) event.preventDefault();
 			close();
 			return;
 		}
@@ -137,9 +165,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		}
 		event.preventDefault();
 		activeIndex =
-			(activeIndex +
-				(event.key === "ArrowDown" ? 1 : -1) +
-				options.length) %
+			(activeIndex + (event.key === "ArrowDown" ? 1 : -1) + options.length) %
 			options.length;
 		render();
 		list.children[activeIndex]?.scrollIntoView?.({ block: "nearest" });
