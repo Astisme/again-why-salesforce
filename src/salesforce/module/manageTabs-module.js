@@ -466,7 +466,7 @@ async function addTr(tabAppendElement = null) {
 	const index = managedLoggers.length;
 	managedLoggers.push(logger);
 	attachOrgAutocomplete(logger.org, () =>
-		getSavedOrgSuggestions(allTabsForSuggestions ?? [], Tab),
+		getSavedOrgSuggestions(allTabsForSuggestions ?? []),
 	);
 	for (const el of [
 		{ element: logger.label, type: "label", index },
@@ -894,7 +894,7 @@ export async function createManageTabsModal() {
 	getModalHanger().appendChild(modalParent);
 	for (const logger of loggers) {
 		attachOrgAutocomplete(logger.org, () =>
-			getSavedOrgSuggestions(allTabs, Tab),
+			getSavedOrgSuggestions(allTabs),
 		);
 	}
 	updateModalBodyOverflow(modalParent.querySelector("article"));
