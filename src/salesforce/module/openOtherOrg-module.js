@@ -172,7 +172,7 @@ export function createOpenOtherOrgModule({
 		});
 		getModalHanger?.()?.appendChild(modalParent);
 		attachOrgAutocomplete(inputContainer, () =>
-			getSavedOrgSuggestions(allTabs, tabRef, org),
+			getSavedOrgSuggestions(allTabs, org),
 		);
 		let lastInput = "";
 		inputContainer.addEventListener("input", (e) => {
