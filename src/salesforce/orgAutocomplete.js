@@ -7,16 +7,15 @@ const AUTOCOMPLETE_STYLE_ID = "awsf-org-autocomplete-style";
 
 /**
  * Derives unique saved organizations in their first-seen order.
- * @param {Array<{ org?: string; url?: string }>} tabs Saved tabs.
+ * @param {Array<{ org?: string }>} tabs Saved tabs.
  * @param {string|null} [excludedOrg=null] Organization to exclude.
  * @return {string[]} Unique organization names.
  */
 export function getSavedOrgSuggestions(tabs = [], excludedOrg = null) {
 	const suggestions = new Set();
 	for (const tab of tabs) {
-		const source = tab?.org ?? tab?.url;
-		if (source == null || source === "") continue;
-		const org = Tab.extractOrgName(source);
+		if (!tab?.org) continue;
+		const org = Tab.extractOrgName(tab.org);
 		if (org && org !== excludedOrg) suggestions.add(org);
 	}
 	return [...suggestions];
