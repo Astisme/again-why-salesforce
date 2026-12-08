@@ -1,0 +1,35 @@
+.awsf-org-autocomplete {
+	position: absolute;
+	z-index: 10000;
+	left: 0;
+	top: 100%;
+	overflow-y: auto;
+	max-height: 7.4rem;
+	min-width: max-content;
+	max-width: 75%;
+	background: var(--lwc-colorBackgroundAlt, rgb(255, 255, 255));
+	border: 1px solid #c9c9c9;
+	border-radius: 0.25rem;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.awsf-org-autocomplete[hidden] {
+	display: none;
+}
+
+.awsf-org-autocomplete__option {
+	display: block;
+	width: 100%;
+	padding: 0.4rem 0.65rem;
+	border: 0;
+	text-align: left;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: transparent;
+	cursor: pointer;
+}
+
+.awsf-org-autocomplete__option--active {
+	background: var(--lwc-colorBackgroundRowHover, #eef4ff);
+}
