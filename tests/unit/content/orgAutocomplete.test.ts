@@ -1,5 +1,6 @@
 import { test } from "#test";
 import { assertEquals } from "#test";
+import "../../mocks.test.ts";
 import { getSavedOrgSuggestions } from "../../../src/salesforce/orgAutocomplete.js";
 
 test("saved organization suggestions are unique and preserve first-seen order", () => {
