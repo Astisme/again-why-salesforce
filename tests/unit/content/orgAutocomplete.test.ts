@@ -10,11 +10,7 @@ test("saved organization suggestions are unique and preserve first-seen order", 
 		{ org: "acme", url: "three" },
 		{ url: "https://third.lightning.force.com/lightning/page" },
 	];
-	assertEquals(getSavedOrgSuggestions(tabs), [
-		"acme",
-		"other",
-		"third",
-	]);
+	assertEquals(getSavedOrgSuggestions(tabs), ["acme", "other", "third"]);
 });
 
 test("saved organization suggestions can exclude the current organization", () => {

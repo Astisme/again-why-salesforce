@@ -76,7 +76,8 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		link: chrome.runtime.getURL("salesforce/css/orgAutocomplete.css"),
 	});
 
-	const wrapperPosition = doc.defaultView?.getComputedStyle?.(wrapper)?.position;
+	const wrapperPosition =
+		doc.defaultView?.getComputedStyle?.(wrapper)?.position;
 	if (!wrapperPosition || wrapperPosition === "static") {
 		wrapper.style.position = "relative";
 	}
@@ -128,7 +129,8 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 				),
 			);
 		}
-		const modal = input.closest("section") || input.closest('[role="dialog"]');
+		const modal =
+			input.closest("section") || input.closest('[role="dialog"]');
 		list.style.maxWidth = modal
 			? `${modal.getBoundingClientRect().width * 0.75}px`
 			: "75vw";
@@ -166,7 +168,9 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		}
 		event.preventDefault();
 		activeIndex =
-			(activeIndex + (event.key === "ArrowDown" ? 1 : -1) + options.length) %
+			(activeIndex +
+				(event.key === "ArrowDown" ? 1 : -1) +
+				options.length) %
 			options.length;
 		render();
 		list.children[activeIndex]?.scrollIntoView?.({ block: "nearest" });
