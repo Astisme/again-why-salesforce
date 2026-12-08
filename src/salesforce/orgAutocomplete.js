@@ -73,7 +73,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	if (!doc || !wrapper) return;
 
 	injectStyle(AUTOCOMPLETE_STYLE_ID, {
-		link: chrome.runtime.getURL("src/salesforce/css/orgAutocomplete.css"),
+		link: chrome.runtime.getURL("salesforce/css/orgAutocomplete.css"),
 	});
 
 	const wrapperPosition = doc.defaultView?.getComputedStyle?.(wrapper)?.position;
