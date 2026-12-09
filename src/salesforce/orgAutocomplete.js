@@ -28,7 +28,6 @@ export function getSavedOrgSuggestions(tabs = [], excludedOrg = null) {
  * @param {string} value Organization name.
  * @param {number} index Option index.
  * @param {number} activeIndex Currently active option.
- * @param {(index: number) => void} onHover Hover callback.
  * @param {(value: string) => void} onSelect Selection callback.
  * @return {HTMLButtonElement} Option element.
  */
@@ -37,7 +36,6 @@ function createAutocompleteOption(
 	value,
 	index,
 	activeIndex,
-	onHover,
 	onSelect,
 ) {
 	const option = doc.createElement("button");
@@ -51,8 +49,6 @@ function createAutocompleteOption(
 		"awsf-org-autocomplete__option--active",
 		index === activeIndex,
 	);
-	option.addEventListener("mouseenter", () => onHover(index));
-	option.addEventListener("mousedown", (event) => event.preventDefault());
 	option.addEventListener("click", () => onSelect(value));
 	return option;
 }
@@ -100,8 +96,8 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 	const select = (value) => {
 		input.value = value;
 		input.dispatchEvent(new Event("input", { bubbles: true }));
-		close();
 		input.focus();
+		close();
 	};
 	const render = () => {
 		const query = input.value.toLocaleLowerCase();
@@ -109,7 +105,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 			value.toLocaleLowerCase().includes(query),
 		);
 		list.replaceChildren();
-		if (!matches.length) {
+		if (!matches.length || (matches.length === 1 && matches[0] === query)) {
 			close();
 			return;
 		}
@@ -120,10 +116,6 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 					value,
 					index,
 					activeIndex,
-					(nextIndex) => {
-						activeIndex = nextIndex;
-						render();
-					},
 					select,
 				),
 			);
@@ -137,6 +129,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		open = true;
 	};
 	const refresh = () => {
+    if(open) return;
 		values = getSuggestions();
 		activeIndex = -1;
 		render();
@@ -147,7 +140,7 @@ export function attachOrgAutocomplete(input, getSuggestions) {
 		if (open) {
 			activeIndex = -1;
 			render();
-		}
+		} else refresh();
 	});
 	input.addEventListener("keydown", (event) => {
 		if (event.key === "Escape") {
