@@ -238,7 +238,6 @@ type GeneratorModule = {
 	}>;
 	generateOpenOtherOrgModal: (options?: {
 		label?: string | null;
-		org?: string | null;
 		url?: string | null;
 	}) => Promise<{
 		closeButton: HTMLButtonElement;
@@ -1487,7 +1486,6 @@ test("generator covers open-other-org, update-tab, and help popup builders", asy
 	try {
 		const otherOrgModal = await fixture.module.generateOpenOtherOrgModal({
 			label: "Accounts",
-			org: "sandbox",
 			url: "Users/home",
 		});
 		assertStringIncludes(
@@ -1498,12 +1496,11 @@ test("generator covers open-other-org, update-tab, and help popup builders", asy
 			otherOrgModal.modalParent.textContent ?? "",
 			".lightning.force.com/lightning/setup/Users/home",
 		);
-		assertEquals(otherOrgModal.inputContainer.value, "sandbox");
+		assertEquals(otherOrgModal.inputContainer.value, undefined);
 		assertEquals(otherOrgModal.getSelectedRadioButtonValue(), "_blank");
 
 		const rootUrlModal = await fixture.module.generateOpenOtherOrgModal({
 			label: "Accounts",
-			org: "sandbox",
 			url: "/setup/home",
 		});
 		assertStringIncludes(
@@ -1512,7 +1509,6 @@ test("generator covers open-other-org, update-tab, and help popup builders", asy
 		);
 
 		const nullLabelModal = await fixture.module.generateOpenOtherOrgModal({
-			org: "sandbox",
 			url: "Users/home",
 		});
 		assertStringIncludes(
@@ -1884,7 +1880,6 @@ test("generator top-level wrappers exercise singleton exports", async () => {
 
 		const openOtherOrgModal = await generateOpenOtherOrgModalWrapper({
 			label: "Setup",
-			org: "acme",
 			url: "Users/home",
 		});
 		assertExists(openOtherOrgModal.modalParent);

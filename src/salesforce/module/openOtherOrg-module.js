@@ -168,7 +168,6 @@ export function createOpenOtherOrgModule({
 		} = await generateOpenOtherOrgModal({
 			label,
 			url,
-			org,
 		});
 		getModalHanger?.()?.appendChild(modalParent);
 		attachOrgAutocomplete(inputContainer, () =>

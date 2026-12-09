@@ -1732,7 +1732,6 @@ export function generateRadioButtons(
 export async function generateOpenOtherOrgModal({
 	label = null,
 	url = null,
-	org = null,
 } = {}) {
 	const [modalTitle, open_here, open_new_tab] = await getTranslations([
 		label ?? "where_to",
@@ -1755,7 +1754,6 @@ export async function generateOpenOtherOrgModal({
 			placeholder: "other_org_placeholder",
 			style: "width: 100%; height: 3em; resize: horizontal; word-break: break-all; overflow-y: hidden; white-space: nowrap;",
 			isTextArea: true,
-			value: org,
 		}),
 	]);
 	divParent.style.width = "100%"; // makes the elements inside have full width
