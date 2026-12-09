@@ -1,8 +1,8 @@
 import { test } from "#test";
 import { assertEquals, assertExists } from "#test";
 import { installMockDom } from "../../happydom.test.ts";
-import { createOpenOtherOrgModule } from "../../../src/salesforce/module/openOtherOrg-module.js";
 import { type InternalMessage, mockBrowser } from "../../mocks.test.ts";
+import { createOpenOtherOrgModule } from "../../../src/salesforce/module/openOtherOrg-module.js";
 
 type Listener = (event: {
 	preventDefault: () => void;

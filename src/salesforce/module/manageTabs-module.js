@@ -1,4 +1,9 @@
 "use strict";
+
+import {
+	attachOrgAutocomplete,
+	getSavedOrgSuggestions,
+} from "../orgAutocomplete.js";
 import {
 	CXM_PIN_TAB as _CXM_PIN_TAB,
 	CXM_REMOVE_TAB as _CXM_REMOVE_TAB,
@@ -93,6 +98,7 @@ const actionButtons = [];
 let closeButton = null;
 let manage_InvalidateSort = false;
 let wasSomethingUpdated = false;
+let allTabsForSuggestions = null;
 
 /**
  * Updates all the indexes on every tr after index fromIndex
@@ -459,6 +465,9 @@ async function addTr(tabAppendElement = null) {
 	// update loggers
 	const index = managedLoggers.length;
 	managedLoggers.push(logger);
+	attachOrgAutocomplete(logger.org, () =>
+		getSavedOrgSuggestions(allTabsForSuggestions ?? []),
+	);
 	for (const el of [
 		{ element: logger.label, type: "label", index },
 		{ element: logger.url, type: "url", index },
@@ -859,6 +868,7 @@ export async function createManageTabsModal() {
 	}
 	await generateStyleFromSettings({ surface: "manage-tabs" });
 	const allTabs = await ensureAllTabsAvailability({ reset: true });
+	allTabsForSuggestions = allTabs;
 	const {
 		modalParent,
 		closeButton: modalCloseBtn,
@@ -882,6 +892,11 @@ export async function createManageTabsModal() {
 		".hide_other_org_tabs",
 	);
 	getModalHanger().appendChild(modalParent);
+	for (const logger of loggers) {
+		attachOrgAutocomplete(logger.org, () =>
+			getSavedOrgSuggestions(allTabs),
+		);
+	}
 	updateModalBodyOverflow(modalParent.querySelector("article"));
 	// Setup drag functionality for the manage tabs table
 	setupDragForTable(reorderTabsTable);
@@ -1057,6 +1072,7 @@ export function createManageTabsModule(overrides = {}) {
 	closeButton = null;
 	manage_InvalidateSort = false;
 	wasSomethingUpdated = false;
+	allTabsForSuggestions = null;
 
 	return {
 		__getState: () => ({
